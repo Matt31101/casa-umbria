@@ -4,6 +4,8 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ParticleRays from "@/components/backgrounds/ParticleRays/ParticleRays";
+import Magnet from "@/components/reactbits/Magnet/Magnet";
+import BlurText from "@/components/reactbits/BlurText/BlurText";
 import type { OpeningPeriod, RestaurantSettings } from "@/lib/types";
 import { formatTimeRange } from "@/lib/utils";
 
@@ -20,7 +22,7 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[82svh] flex-col overflow-hidden bg-[#080605] text-[#efe7db] md:min-h-[82svh]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#080605] text-[#efe7db]"
     >
       {/* Fondo gastronómico oscuro */}
       <Image
@@ -96,24 +98,45 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
             <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/70">
               {settings.hero_kicker || "Cocina de mercado y brasa de encina · Madrid"}
             </p>
-            <p className="mt-3 max-w-xl text-[1.02rem] leading-[1.65] text-[#efe7db]/85 sm:text-[1.16rem]">
-              {settings.hero_subtitle ||
+            <BlurText
+              text={
+                settings.hero_subtitle ||
                 settings.hero_title ||
-                "Producto de temporada, fuego lento y una sala pensada para quedarse."}
-            </p>
+                "Producto de temporada, fuego lento y una sala pensada para quedarse."
+              }
+              animateBy="words"
+              direction="top"
+              delay={55}
+              stepDuration={0.22}
+              blur={5}
+              distance={10}
+              effect="blur"
+              trigger="load"
+              className="mt-3 max-w-xl text-[1.02rem] leading-[1.65] text-[#efe7db]/85 sm:text-[1.16rem]"
+            />
           </div>
 
           <div className="flex flex-col items-start gap-3 md:col-span-5 md:items-end">
-            <a
-              href="#reserva"
-              className="group inline-flex w-full items-center justify-between gap-8 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#fff7ef] transition-colors duration-300 hover:bg-[#c13e25] sm:w-auto sm:min-w-[280px]"
+            <Magnet
+              padding={26}
+              magnetStrength={22}
+              maxOffset={9}
+              tilt={5}
+              scale={1.025}
+              wrapperClassName="w-full sm:w-auto"
+              innerClassName="w-full"
             >
-              Reservar mesa
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden
-              />
-            </a>
+              <a
+                href="#reserva"
+                className="group inline-flex w-full items-center justify-between gap-8 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#fff7ef] transition-colors duration-300 hover:bg-[#c13e25] sm:w-auto sm:min-w-[280px]"
+              >
+                Reservar mesa
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              </a>
+            </Magnet>
             <p className="text-[0.7rem] leading-relaxed text-[#efe7db]/55 md:text-right">
               {todayPeriods.length > 0 ? (
                 <>

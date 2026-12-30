@@ -10,6 +10,16 @@ const eslintConfig = defineConfig([
       "@next/next/no-img-element": "off",
     },
   },
+  {
+    // Componentes traídos tal cual del registro de React Bits: sus patrones de
+    // refs/efectos son válidos en runtime, pero chocan con las reglas nuevas
+    // del compilador de React. No se reescriben para poder actualizarlos.
+    files: ["src/components/reactbits/**/*.tsx"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
   globalIgnores([
     ".next/**",
     "out/**",

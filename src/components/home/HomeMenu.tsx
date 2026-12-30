@@ -50,7 +50,7 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
   return (
     <section
       id="carta"
-      className="relative scroll-mt-20 overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
+      className="relative scroll-mt-[72px] md:scroll-mt-[84px] overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
     >
       <div className="container-x">
         <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">

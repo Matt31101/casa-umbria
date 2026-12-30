@@ -14,6 +14,9 @@ import { GalleryGrid } from "@/components/home/GalleryGrid";
 import { HomeMenu } from "@/components/home/HomeMenu";
 import { MetricsBand } from "@/components/home/MetricsBand";
 import { BookingWizard } from "@/components/booking/BookingWizard";
+import Magnet from "@/components/reactbits/Magnet/Magnet";
+import SpotlightCard from "@/components/reactbits/SpotlightCard/SpotlightCard";
+import BlurText from "@/components/reactbits/BlurText/BlurText";
 import { MapIllustration } from "@/components/site/MapIllustration";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { getTodayPeriods, getWeeklyHours, type SiteData } from "@/lib/data/public";
@@ -156,7 +159,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         <Hero settings={settings} todayPeriods={today.periods} />
 
         {/* 01 — Reserva (primero en la página) */}
-        <section id="reserva" className="relative scroll-mt-20 bg-[#0e0c0a]">
+        <section id="reserva" className="relative scroll-mt-[72px] md:scroll-mt-[84px] bg-[#0e0c0a]">
           <div className="relative overflow-hidden bg-[#d9472b] text-[#0e0c0a]">
             <div
               className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border border-[#0e0c0a]/15"
@@ -209,7 +212,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 03 — La casa */}
         <section
           id="historia"
-          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
+          className="scroll-mt-[72px] md:scroll-mt-[84px] border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
             <Reveal y={12}>
@@ -307,7 +310,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 04 — El chef */}
         <section
           id="chef"
-          className="relative scroll-mt-20 overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] text-[#efe7db]"
+          className="relative scroll-mt-[72px] md:scroll-mt-[84px] overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] text-[#efe7db]"
         >
           <div className="grid lg:grid-cols-12">
             <div className="relative min-h-[360px] sm:min-h-[460px] lg:col-span-5 lg:min-h-[680px]">
@@ -364,7 +367,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 05 — Los espacios */}
         <section
           id="ambiente"
-          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
+          className="scroll-mt-[72px] md:scroll-mt-[84px] border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
             <Reveal y={12}>
@@ -399,8 +402,18 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                 const image = AREA_IMAGES[index % AREA_IMAGES.length];
                 return (
                   <Reveal key={area.id} delay={0.05 * index}>
-                    <article className="group">
-                      <div className="relative aspect-[4/3] overflow-hidden bg-[#17130f]">
+                    <SpotlightCard
+                      className="group !rounded-none !border !border-[#efe7db]/10 !bg-[#100d0b] !p-0 !shadow-none"
+                      spotlightColor="#e2684d"
+                      intensity={0.3}
+                      spotlightSize={360}
+                      softness={0.72}
+                      borderGlow={0.75}
+                      proximity={120}
+                      smoothing={0.35}
+                    >
+                      <article>
+                        <div className="relative aspect-[4/3] overflow-hidden bg-[#17130f]">
                         <Image
                           src={image.src}
                           alt={image.alt}
@@ -412,26 +425,29 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                           0{index + 1}
                         </span>
                       </div>
-                      <div className="mt-5 flex items-baseline justify-between gap-3 border-b border-[#efe7db]/15 pb-3">
-                        <h3 className="font-sans text-[1.15rem] font-medium tracking-[-0.01em] text-[#efe7db]">
-                          {area.name}
-                        </h3>
-                        <span className="shrink-0 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-[#efe7db]/40">
-                          {area.features[0] ? FEATURE_LABELS[area.features[0]] || area.features[0] : "Casa"}
-                        </span>
-                      </div>
-                      <p className="mt-3 text-[0.86rem] leading-[1.7] text-[#a39a8d]">
-                        {area.description}
-                      </p>
-                      {area.features.length > 1 && (
-                        <p className="mt-3 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-[#e2684d]/85">
-                          {area.features
-                            .slice(0, 3)
-                            .map((feature) => FEATURE_LABELS[feature] || feature)
-                            .join(" · ")}
-                        </p>
-                      )}
-                    </article>
+                        <div className="px-5 pb-6 pt-5">
+                          <div className="flex items-baseline justify-between gap-3 border-b border-[#efe7db]/15 pb-3">
+                            <h3 className="font-sans text-[1.15rem] font-medium tracking-[-0.01em] text-[#efe7db]">
+                              {area.name}
+                            </h3>
+                            <span className="shrink-0 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-[#efe7db]/40">
+                              {area.features[0] ? FEATURE_LABELS[area.features[0]] || area.features[0] : "Casa"}
+                            </span>
+                          </div>
+                          <p className="mt-3 text-[0.86rem] leading-[1.7] text-[#a39a8d]">
+                            {area.description}
+                          </p>
+                          {area.features.length > 1 && (
+                            <p className="mt-3 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-[#e2684d]/85">
+                              {area.features
+                                .slice(0, 3)
+                                .map((feature) => FEATURE_LABELS[feature] || feature)
+                                .join(" · ")}
+                            </p>
+                          )}
+                        </div>
+                      </article>
+                    </SpotlightCard>
                   </Reveal>
                 );
               })}
@@ -454,7 +470,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 06 — La galería */}
         <section
           id="galeria"
-          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
+          className="scroll-mt-[72px] md:scroll-mt-[84px] border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
             <Reveal y={12}>
@@ -482,7 +498,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 07 — Visita */}
         <section
           id="visita"
-          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
+          className="scroll-mt-[72px] md:scroll-mt-[84px] border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
             <Reveal y={12}>
@@ -645,7 +661,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 08 — Hablemos */}
         <section
           id="contacto"
-          className="relative scroll-mt-20 overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
+          className="relative scroll-mt-[72px] md:scroll-mt-[84px] overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div
             className="pointer-events-none absolute -right-32 -top-40 h-[500px] w-[500px] rounded-full border border-[#efe7db]/[0.06]"
@@ -666,19 +682,39 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                   <span className="block text-[#efe7db]">Su mesa</span>
                   <span className="block text-[#efe7db]/38">le espera.</span>
                 </h2>
-                <p className="mt-7 max-w-xl text-[0.96rem] leading-[1.85] text-[#efe7db]/60">
-                  Reserve online en menos de un minuto y elija exactamente dónde quiere sentarse.
-                  Si prefiere que le ayudemos, llámenos o escríbanos: nos encanta preparar cada
-                  visita con calma.
-                </p>
+                <BlurText
+                  text="Reserve online en menos de un minuto y elija exactamente dónde quiere sentarse. Si prefiere que le ayudemos, llámenos o escríbanos: nos encanta preparar cada visita con calma."
+                  animateBy="words"
+                  direction="top"
+                  delay={32}
+                  stepDuration={0.24}
+                  blur={6}
+                  distance={12}
+                  effect="blur"
+                  trigger="view"
+                  className="mt-7 max-w-xl text-[0.96rem] leading-[1.85] text-[#efe7db]/60"
+                />
                 <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <a
-                    href="#reserva"
-                    className="inline-flex items-center gap-2 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
+                  <Magnet
+                    padding={22}
+                    magnetStrength={20}
+                    maxOffset={8}
+                    tilt={4}
+                    scale={1.02}
+                    wrapperClassName="inline-block"
+                    innerClassName="inline-block"
                   >
-                    Reservar una mesa
-                    <ArrowUpRight className="h-4 w-4" aria-hidden />
-                  </a>
+                    <a
+                      href="#reserva"
+                      className="group inline-flex items-center gap-2 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
+                    >
+                      Reservar una mesa
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </a>
+                  </Magnet>
                   {settings.phone && (
                     <a
                       href={`tel:${settings.phone.replace(/\s/g, "")}`}
