@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# testing
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# env
+.env
+.env*.local
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+.vercel
+
+# typescript
+*.tsbuildinfo
