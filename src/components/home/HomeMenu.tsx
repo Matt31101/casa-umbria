@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { TAG_LABELS } from "@/lib/constants";
 import { formatPrice, pluralize } from "@/lib/utils";
@@ -14,7 +15,10 @@ interface HomeMenuProps {
   currency: string;
 }
 
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
+  const reduce = useReducedMotion();
   const groups = useMemo(() => {
     const ordered = [...categories]
       .filter((category) => category.is_active !== false)
@@ -36,7 +40,6 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
       "",
   );
   const activeGroup = groups.find((group) => group.category.slug === activeSlug) ?? groups[0];
-  const totalItems = groups.reduce((total, group) => total + group.items.length, 0);
 
   if (!activeGroup) return null;
 
@@ -51,10 +54,9 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
     >
       <div className="container-x">
         <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-          <span>02 — La carta</span>
-          <span>
-            {totalItems} {pluralize(totalItems, "plato", "platos")} · {groups.length}{" "}
-            {pluralize(groups.length, "apartado", "apartados")}
+          <span className="whitespace-nowrap">02 — La carta</span>
+          <span className="hidden text-right text-[#efe7db]/38 sm:block">
+            Selección de temporada
           </span>
         </div>
 
@@ -71,10 +73,13 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
             </p>
             <Link
               href="/carta"
-              className="mt-5 inline-flex items-center gap-2 border-b border-[#efe7db]/35 pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
+              className="group mt-5 inline-flex items-center gap-2 border-b border-[#efe7db]/35 pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
             >
               Ver la carta completa
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden
+              />
             </Link>
           </div>
         </div>
@@ -93,23 +98,36 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveSlug(group.category.slug)}
-                className={`-mb-px shrink-0 border-b-2 pb-4 text-[0.95rem] font-medium transition-colors ${
-                  active
-                    ? "border-[#d9472b] text-[#efe7db]"
-                    : "border-transparent text-[#efe7db]/45 hover:text-[#efe7db]/85"
+                className={`relative -mb-px shrink-0 pb-4 text-[0.95rem] font-medium transition-colors duration-300 ${
+                  active ? "text-[#efe7db]" : "text-[#efe7db]/45 hover:text-[#efe7db]/85"
                 }`}
               >
                 {group.category.name}
                 <span className="ml-1.5 align-super text-[0.58rem] font-semibold tabular-nums text-[#efe7db]/40">
                   {group.items.length}
                 </span>
+                {active && (
+                  <motion.span
+                    layoutId="home-menu-active-tab"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#d9472b]"
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activeGroup.category.id}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: reduce ? 0 : 0.32, ease: EASE }}
+            className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-4">
             <h3 className="font-display text-[clamp(2.7rem,4.2vw,3.8rem)] font-normal leading-[0.92] tracking-[-0.04em] text-[#efe7db]">
               {activeGroup.category.name}
             </h3>
@@ -194,14 +212,18 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
               <span>Seleccione un plato para ver su ficha completa.</span>
               <Link
                 href="/carta"
-                className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.18em] text-[#efe7db]/70 transition-colors hover:text-[#e2684d]"
+                className="group inline-flex items-center gap-2 font-semibold uppercase tracking-[0.18em] text-[#efe7db]/70 transition-colors hover:text-[#e2684d]"
               >
-                Explorar los {totalItems} platos
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                Explorar la carta completa
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
               </Link>
             </div>
           </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

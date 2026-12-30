@@ -12,6 +12,7 @@ import { Hero } from "@/components/home/Hero";
 import { Reveal } from "@/components/home/Reveal";
 import { GalleryGrid } from "@/components/home/GalleryGrid";
 import { HomeMenu } from "@/components/home/HomeMenu";
+import { MetricsBand } from "@/components/home/MetricsBand";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { MapIllustration } from "@/components/site/MapIllustration";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
@@ -41,6 +42,29 @@ const AREA_IMAGES = [
   { src: "/images/interior-guests.jpg", alt: "Comensales compartiendo una comida en el salón reservado" },
 ];
 
+function SectionBar({
+  index,
+  label,
+  aside,
+}: {
+  index: string;
+  label: string;
+  aside?: string;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4">
+      <span className="whitespace-nowrap text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+        {index} — {label}
+      </span>
+      {aside && (
+        <span className="hidden text-right text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/38 sm:block">
+          {aside}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
   const { settings, periods, areas, categories, items } = data;
   const today = getTodayPeriods(periods, settings.timezone);
@@ -50,6 +74,10 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
     .split(/\n\n+/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
+  const activeSections = categories.filter(
+    (category) =>
+      category.is_active !== false && items.some((item) => item.category_id === category.id),
+  ).length;
 
   const chefName = settings.chef_name || "Mateo Aranda";
   const currentYear = new Date().getFullYear();
@@ -140,8 +168,8 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
             />
             <div className="container-x relative z-10 pb-10 pt-11 md:pb-12 md:pt-14">
               <div className="flex items-center justify-between gap-4 border-b border-[#0e0c0a]/25 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#0e0c0a]/75">
-                <span>01 — Reserva</span>
-                <span className="text-right">Elija día, pase y mesa</span>
+                <span className="whitespace-nowrap">01 — Reserva</span>
+                <span className="hidden text-right sm:block">Elija día, pase y mesa</span>
               </div>
               <div className="mt-8 grid items-end gap-7 lg:grid-cols-12">
                 <div className="lg:col-span-7">
@@ -170,16 +198,27 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 02 — La carta */}
         <HomeMenu categories={categories} items={items} currency={settings.currency || "EUR"} />
 
+        {/* Métricas · cifras de la casa */}
+        <MetricsBand
+          seats={settings.room_capacity}
+          spaces={areas.length}
+          dishes={items.length}
+          sections={activeSections}
+        />
+
         {/* 03 — La casa */}
         <section
           id="historia"
           className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
-            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-              <span>03 — La casa</span>
-              <span className="text-right">{shortAddress || `Casa Umbría · ${currentYear}`}</span>
-            </div>
+            <Reveal y={12}>
+              <SectionBar
+                index="03"
+                label="La casa"
+                aside={shortAddress || `Casa Umbría · ${currentYear}`}
+              />
+            </Reveal>
 
             <Reveal>
               <h2 className="mt-12 max-w-[22ch] font-display text-[clamp(2.7rem,5.8vw,5.8rem)] font-normal leading-[1.02] tracking-[-0.045em]">
@@ -282,12 +321,13 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a] via-[#0e0c0a]/10 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0e0c0a]" />
             </div>
             <div className="flex flex-col justify-center px-5 py-14 sm:px-10 md:px-14 lg:col-span-7 lg:py-24 lg:pl-14 lg:pr-[max(2.5rem,calc((100vw-1440px)/2+3.75rem))]">
-              <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-                <span>04 — El chef</span>
-                <span className="text-right text-[#e2684d]">
-                  {settings.chef_role || "Chef ejecutivo"}
-                </span>
-              </div>
+              <Reveal y={12}>
+                <SectionBar
+                  index="04"
+                  label="El chef"
+                  aside={settings.chef_role || "Chef ejecutivo"}
+                />
+              </Reveal>
 
               <Reveal>
                 <blockquote className="mt-9">
@@ -327,10 +367,13 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
-            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-              <span>05 — Los espacios</span>
-              <span className="text-right">Salón · Mirador · Terraza · Reservado</span>
-            </div>
+            <Reveal y={12}>
+              <SectionBar
+                index="05"
+                label="Los espacios"
+                aside="Salón · Mirador · Terraza · Reservado"
+              />
+            </Reveal>
 
             <div className="mt-12 grid items-end gap-8 lg:grid-cols-12">
               <Reveal className="lg:col-span-7">
@@ -346,7 +389,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                   rincón tiene su propio carácter y todos comparten la misma mesa.
                 </p>
                 <p className="mt-4 text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#e2684d]">
-                  {settings.room_capacity} plazas · {areas.length} espacios
+                  Una mesa, cuatro formas de vivirla
                 </p>
               </Reveal>
             </div>
@@ -414,10 +457,9 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
-            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-              <span>06 — La galería</span>
-              <span className="text-right">Un paseo por la casa</span>
-            </div>
+            <Reveal y={12}>
+              <SectionBar index="06" label="La galería" aside="Un paseo por la casa" />
+            </Reveal>
 
             <div className="mt-12 grid gap-6 md:grid-cols-12 md:items-end">
               <Reveal className="md:col-span-7">
@@ -443,10 +485,13 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
-            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-              <span>07 — Visita</span>
-              <span className="text-right">{shortAddress || `Centro de ${settings.city || "Madrid"}`}</span>
-            </div>
+            <Reveal y={12}>
+              <SectionBar
+                index="07"
+                label="Visita"
+                aside={shortAddress || `Centro de ${settings.city || "Madrid"}`}
+              />
+            </Reveal>
 
             <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
@@ -607,10 +652,13 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
             aria-hidden
           />
           <div className="container-x relative z-10">
-            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-              <span>08 — Hablemos</span>
-              <span className="text-right">Reservas · Celebraciones · Grupos</span>
-            </div>
+            <Reveal y={12}>
+              <SectionBar
+                index="08"
+                label="Hablemos"
+                aside="Reservas · Celebraciones · Grupos"
+              />
+            </Reveal>
 
             <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-end">
               <Reveal className="lg:col-span-7">
