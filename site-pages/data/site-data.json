@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:32:26.586Z",
+  "generated_at": "2026-12-30T18:56:30.391Z",
   "settings": {
     "id": 1,
     "name": "Casa Umbría",
@@ -38,7 +38,7 @@
     "min_advance_minutes": 30,
     "advance_booking_days": 60,
     "cancellation_policy": "Cancelación gratuita hasta 24 horas antes de la reserva. Para grupos de 6 o más personas, nuestro equipo te contactará para ultimar los detalles.",
-    "updated_at": "2026-12-30T06:31:28.327124+00:00",
+    "updated_at": "2026-12-30T18:55:23.664975+00:00",
     "room_capacity": 56
   },
   "periods": [

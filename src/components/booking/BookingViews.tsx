@@ -186,7 +186,7 @@ export function ProgressSidebar({
                     !current && !done && "border-line bg-warmwhite text-muted/65",
                   )}
                 >
-                  {done ? <Check className="h-4 w-4" aria-hidden /> : String(item.n).padStart(2, "0")}
+                  {done ? <Check className="h-4 w-4" aria-hidden /> : item.n}
                 </span>
                 <span className="min-w-0">
                   <span

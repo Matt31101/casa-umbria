@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 
   --color-forest: #142820;
   --color-forest-deep: #0c1a14;
@@ -183,7 +183,6 @@
 
   .italic-accent {
     font-style: italic;
-    font-variation-settings: "SOFT" 80, "WONK" 1;
   }
 
   /* -------------------------------------------------------------------------- */

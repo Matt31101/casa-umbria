@@ -52,7 +52,7 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
     >
       <div className="container-x">
         <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-          <span className="whitespace-nowrap">02 — La carta</span>
+          <span className="whitespace-nowrap">La carta</span>
           <span className="hidden text-right text-[#efe7db]/38 sm:block">
             Selección de temporada
           </span>
@@ -108,9 +108,6 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
                 }`}
               >
                 {group.category.name}
-                <span className="ml-1.5 align-super text-[0.58rem] font-semibold tabular-nums text-[#efe7db]/40">
-                  {group.items.length}
-                </span>
               </FxAction>
             );
           })}

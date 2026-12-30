@@ -24,33 +24,6 @@ function isDrinkCategory(category?: MenuCategory) {
   return !!category && DRINK_CATEGORIES.has(category.slug);
 }
 
-function toRoman(value: number) {
-  const map: [number, string][] = [
-    [1000, "M"],
-    [900, "CM"],
-    [500, "D"],
-    [400, "CD"],
-    [100, "C"],
-    [90, "XC"],
-    [50, "L"],
-    [40, "XL"],
-    [10, "X"],
-    [9, "IX"],
-    [5, "V"],
-    [4, "IV"],
-    [1, "I"],
-  ];
-  let n = Math.max(1, Math.floor(value));
-  let out = "";
-  for (const [num, symbol] of map) {
-    while (n >= num) {
-      out += symbol;
-      n -= num;
-    }
-  }
-  return out;
-}
-
 export function MenuExplorer({ categories, items, currency, initialSlug }: MenuExplorerProps) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [query, setQuery] = useState("");
@@ -333,7 +306,7 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
 
           {groupedView ? (
             <div className="space-y-24 md:space-y-32">
-              {grouped.map((group, groupIndex) => {
+              {grouped.map((group) => {
                 const drinkGroup = isDrinkCategory(group.category);
                 return (
                   <section
@@ -343,27 +316,21 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                     aria-labelledby={`cat-title-${group.category.slug}`}
                   >
                     <div className="mb-9 grid gap-5 border-b border-[#efe7db]/12 pb-7 md:mb-11 md:grid-cols-12 md:items-end md:gap-6">
-                      <div className="flex items-start gap-5 md:col-span-8 md:gap-7">
-                        <span className="mt-2.5 shrink-0 font-display text-[1.4rem] italic leading-none text-[#e2684d] md:text-[1.7rem]">
-                          {toRoman(groupIndex + 1)}.
-                        </span>
-                        <div>
-                          <h2
-                            id={`cat-title-${group.category.slug}`}
-                            className="font-display text-[clamp(2.6rem,4.8vw,4.6rem)] font-normal leading-[0.92] tracking-[-0.04em] text-[#efe7db]"
-                          >
-                            {group.category.name}
-                          </h2>
-                          {group.category.description && (
-                            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#efe7db]/55">
-                              {group.category.description}
-                            </p>
-                          )}
-                        </div>
+                      <div className="md:col-span-8">
+                        <h2
+                          id={`cat-title-${group.category.slug}`}
+                          className="font-display text-[clamp(2.6rem,4.8vw,4.6rem)] font-normal leading-[0.92] tracking-[-0.04em] text-[#efe7db]"
+                        >
+                          {group.category.name}
+                        </h2>
+                        {group.category.description && (
+                          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#efe7db]/55">
+                            {group.category.description}
+                          </p>
+                        )}
                       </div>
-                      <p className="pl-10 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#efe7db]/38 md:col-span-4 md:pl-0 md:text-right">
-                        {String(group.items.length).padStart(2, "0")}{" "}
-                        {pluralize(group.items.length, "plato", "platos")}
+                      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#efe7db]/38 md:col-span-4 md:text-right">
+                        {group.items.length} {pluralize(group.items.length, "plato", "platos")}
                       </p>
                     </div>
 
@@ -395,7 +362,7 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                               currency={currency}
                               onOpen={() => openItem(item)}
                               index={index}
-                              eager={groupIndex === 0 && index === 0}
+                              eager={group.category.id === grouped[0]?.category.id && index === 0}
                               className="w-[78vw] max-w-[330px] shrink-0 snap-start sm:w-auto sm:max-w-none"
                             />
                           ))}

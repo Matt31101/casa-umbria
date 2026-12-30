@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const manrope = Manrope({
+const jost = Jost({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-jost",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -77,7 +79,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${manrope.variable} ${fraunces.variable}`}>
+    <html lang="es" className={`${jost.variable} ${cormorant.variable}`}>
       <body>
         <a
           href="#contenido"
@@ -94,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               color: "#142820",
               border: "1px solid #ddd7ca",
               borderRadius: "4px",
-              fontFamily: "var(--font-manrope)",
+              fontFamily: "var(--font-jost)",
             },
           }}
         />

@@ -47,18 +47,16 @@ const AREA_IMAGES = [
 ];
 
 function SectionBar({
-  index,
   label,
   aside,
 }: {
-  index: string;
   label: string;
   aside?: string;
 }) {
   return (
     <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4">
       <span className="whitespace-nowrap text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
-        {index} — {label}
+        {label}
       </span>
       {aside && (
         <span className="hidden text-right text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/38 sm:block">
@@ -172,7 +170,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
             />
             <div className="container-x relative z-10 pb-10 pt-11 md:pb-12 md:pt-14">
               <div className="flex items-center justify-between gap-4 border-b border-[#0e0c0a]/25 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#0e0c0a]/75">
-                <span className="whitespace-nowrap">01 — Reserva</span>
+                <span className="whitespace-nowrap">Reserva</span>
                 <span className="hidden text-right sm:block">Elija día, pase y mesa</span>
               </div>
               <div className="mt-8 grid items-end gap-7 lg:grid-cols-12">
@@ -218,7 +216,6 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           <div className="container-x">
             <Reveal y={12}>
               <SectionBar
-                index="03"
                 label="La casa"
                 aside={shortAddress || `Casa Umbría · ${currentYear}`}
               />
@@ -336,7 +333,6 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
             <div className="flex flex-col justify-center px-5 py-14 sm:px-10 md:px-14 lg:col-span-7 lg:py-24 lg:pl-14 lg:pr-[max(2.5rem,calc((100vw-1440px)/2+3.75rem))]">
               <Reveal y={12}>
                 <SectionBar
-                  index="04"
                   label="El chef"
                   aside={settings.chef_role || "Chef ejecutivo"}
                 />
@@ -382,7 +378,6 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           <div className="container-x">
             <Reveal y={12}>
               <SectionBar
-                index="05"
                 label="Los espacios"
                 aside="Salón · Mirador · Terraza · Reservado"
               />
@@ -488,7 +483,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         >
           <div className="container-x">
             <Reveal y={12}>
-              <SectionBar index="06" label="La galería" aside="Un paseo por la casa" />
+              <SectionBar label="La galería" aside="Un paseo por la casa" />
             </Reveal>
 
             <div className="mt-12 grid gap-6 md:grid-cols-12 md:items-end">
@@ -517,7 +512,6 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           <div className="container-x">
             <Reveal y={12}>
               <SectionBar
-                index="07"
                 label="Visita"
                 aside={shortAddress || `Centro de ${settings.city || "Madrid"}`}
               />
@@ -696,7 +690,6 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           <div className="container-x relative z-10">
             <Reveal y={12}>
               <SectionBar
-                index="08"
                 label="Hablemos"
                 aside="Reservas · Celebraciones · Grupos"
               />
