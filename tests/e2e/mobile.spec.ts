@@ -86,14 +86,20 @@ test.describe("Experiencia móvil", () => {
     await page.waitForSelector('[data-testid^="table-"]', { timeout: 20_000 });
     await expectNoHorizontalOverflow(page);
 
-    // El plano tiene su propio desplazamiento horizontal y controles de zoom
+    // Al 100 % el plano se ve completo; solo aparece desplazamiento al ampliar
     const viewport = page.locator(".plan-viewport");
     await expect(viewport).toBeVisible();
-    const scrollable = await viewport.evaluate((el) => el.scrollWidth > el.clientWidth + 10);
-    expect(scrollable).toBe(true);
+    const fitsComplete = await viewport.evaluate(
+      (el) => el.scrollWidth <= el.clientWidth + 2 && el.scrollHeight <= el.clientHeight + 2,
+    );
+    expect(fitsComplete).toBe(true);
 
     await page.getByRole("button", { name: "Ampliar zoom del plano" }).click();
     await expect(page.getByText("125%", { exact: true })).toBeVisible();
+    const scrollableZoomed = await viewport.evaluate(
+      (el) => el.scrollWidth > el.clientWidth + 10,
+    );
+    expect(scrollableZoomed).toBe(true);
     await page.getByRole("button", { name: "Reducir zoom del plano" }).click();
     await expect(page.getByText("100%", { exact: true })).toBeVisible();
 

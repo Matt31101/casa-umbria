@@ -116,10 +116,16 @@ export function FloorPlan({
         </div>
       </div>
 
-      <div className="plan-viewport relative" style={{ maxHeight: "min(74vh, 760px)" }}>
+      <div
+        className="plan-viewport relative"
+        style={{ maxHeight: zoom > 1 ? "min(78vh, 800px)" : undefined }}
+      >
         <div
           className="relative mx-auto"
-          style={{ width: `${zoom * 100}%`, minWidth: `${zoom * 620}px` }}
+          style={{
+            width: `${zoom * 100}%`,
+            minWidth: zoom > 1 ? `${zoom * 620}px` : undefined,
+          }}
         >
           <FloorPlanSvg
             tables={tables}

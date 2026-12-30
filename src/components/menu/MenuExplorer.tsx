@@ -2,7 +2,6 @@
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeftRight, ArrowUpRight, Search, SearchX, X } from "lucide-react";
 import { DishModal } from "@/components/menu/DishModal";
 import { TagIcon } from "@/components/ui/TagIcon";
@@ -18,7 +17,6 @@ interface MenuExplorerProps {
   initialSlug?: string | null;
 }
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DRINK_CATEGORIES = new Set(["bebidas", "vinos", "cocteles"]);
 
 function isDrinkCategory(category?: MenuCategory) {
@@ -53,7 +51,6 @@ function toRoman(value: number) {
 }
 
 export function MenuExplorer({ categories, items, currency, initialSlug }: MenuExplorerProps) {
-  const reduce = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
@@ -385,7 +382,6 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                               currency={currency}
                               onOpen={() => openItem(item)}
                               index={index}
-                              reduce={!!reduce}
                               eager={groupIndex === 0 && index === 0}
                               className="w-[78vw] max-w-[330px] shrink-0 snap-start sm:w-auto sm:max-w-none"
                             />
@@ -438,23 +434,19 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
               ))}
             </div>
           ) : (
-            <motion.div layout className="grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              <AnimatePresence mode="popLayout">
-                {filteredItems.map((item, index) => (
-                  <DishCard
-                    key={item.id}
-                    item={item}
-                    category={categoryMap.get(item.category_id)}
-                    currency={currency}
-                    onOpen={() => openItem(item)}
-                    index={index}
-                    reduce={!!reduce}
-                    animateIn
-                    eager={index === 0}
-                  />
-                ))}
-              </AnimatePresence>
-            </motion.div>
+            <div className="grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredItems.map((item, index) => (
+                <DishCard
+                  key={item.id}
+                  item={item}
+                  category={categoryMap.get(item.category_id)}
+                  currency={currency}
+                  onOpen={() => openItem(item)}
+                  index={index}
+                  eager={index === 0}
+                />
+              ))}
+            </div>
           )}
         </div>
       </div>
@@ -524,9 +516,6 @@ function DishCard({
   category,
   currency,
   onOpen,
-  index,
-  reduce,
-  animateIn = false,
   eager = false,
   className,
 }: {
@@ -534,25 +523,12 @@ function DishCard({
   category?: MenuCategory;
   currency: string;
   onOpen: () => void;
-  index: number;
-  reduce: boolean;
-  animateIn?: boolean;
+  index?: number;
   eager?: boolean;
   className?: string;
 }) {
-  const Wrapper = animateIn ? motion.article : "article";
-  const wrapperProps = animateIn
-    ? {
-        layout: true,
-        initial: reduce ? false : { opacity: 0, y: 14 },
-        animate: { opacity: 1, y: 0 },
-        exit: reduce ? undefined : { opacity: 0, transition: { duration: 0.15 } },
-        transition: { duration: 0.45, ease: EASE, delay: Math.min(index, 5) * 0.035 },
-      }
-    : {};
-
   return (
-    <Wrapper {...wrapperProps} className={cn("group", className)}>
+    <article className={cn("group", className)}>
       <button
         type="button"
         onClick={onOpen}
@@ -630,7 +606,7 @@ function DishCard({
           </div>
         )}
       </button>
-    </Wrapper>
+    </article>
   );
 }
 

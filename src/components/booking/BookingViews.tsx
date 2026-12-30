@@ -881,7 +881,7 @@ export function StepTable({
       )}
 
       {!loading && validFloor && (
-        <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_292px]">
+        <div className="mt-6 space-y-5">
           <div className="min-w-0">
             <FloorPlan
               tables={validFloor.tables as PlanTable[]}
@@ -892,123 +892,141 @@ export function StepTable({
             />
             <p className="mt-3 text-xs leading-relaxed text-muted">
               Las mesas atenuadas no coinciden con los filtros seleccionados. Las mesas ocupadas,
-              bloqueadas o demasiado pequeñas para tu grupo no se pueden seleccionar.
+              bloqueadas o demasiado pequeñas para tu grupo no se pueden seleccionar. Use los
+              controles del plano para ampliar si necesita ver el detalle.
             </p>
           </div>
 
-          <div className="xl:sticky xl:top-28 xl:self-start">
+          <div>
             {selectedTable ? (
-              <div className="overflow-hidden rounded-[4px] border border-line bg-warmwhite shadow-[0_20px_50px_-40px_rgba(20,40,32,0.5)]">
+              <div className="overflow-hidden border border-line bg-warmwhite">
                 <div className="h-1 w-full bg-gold" aria-hidden />
-                <div className="p-5">
-                  <p className="eyebrow text-gold-deep">Tu selección</p>
-                  <div className="mt-3 flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-[2.35rem] leading-none text-forest">
-                      Mesa {selectedTable.number}
-                    </h3>
-                    <span className="shrink-0 rounded-full border border-line px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-muted">
-                      {selectedTable.code}
-                    </span>
+                <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,1fr)_280px] md:items-start md:p-6">
+                  <div>
+                    <p className="eyebrow text-gold-deep">Tu selección</p>
+                    <div className="mt-3 flex items-baseline justify-between gap-3">
+                      <h3 className="font-display text-[2.35rem] leading-none text-forest">
+                        Mesa {selectedTable.number}
+                      </h3>
+                      <span className="shrink-0 rounded-full border border-line px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                        {selectedTable.code}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm text-muted">{selectedTable.location_label}</p>
+
+                    <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
+                      <div className="flex items-center justify-between gap-3 py-2.5">
+                        <dt className="text-muted">Capacidad</dt>
+                        <dd className="font-semibold text-forest">
+                          {selectedTable.capacity}{" "}
+                          {pluralize(selectedTable.capacity, "plaza", "plazas")}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3 py-2.5">
+                        <dt className="text-muted">Tipo de mesa</dt>
+                        <dd className="font-semibold text-forest">
+                          {SHAPE_LABELS[selectedTable.shape]}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3 py-2.5">
+                        <dt className="text-muted">Ubicación</dt>
+                        <dd className="text-right font-semibold text-forest">
+                          {selectedTable.area_name}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    {selectedTable.features.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {selectedTable.features.map((feature) => (
+                          <span
+                            key={feature}
+                            className="rounded-full border border-line bg-cream/60 px-2.5 py-1 text-[0.66rem] font-medium text-[#4d4c45]"
+                          >
+                            {FEATURE_LABELS[feature] || feature}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#2f6148]">
+                      <span className="h-2 w-2 rounded-full bg-[#D9472B]" aria-hidden />
+                      Disponible para tu reserva
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-sm text-muted">{selectedTable.location_label}</p>
 
-                  <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
-                    <div className="flex items-center justify-between gap-3 py-2.5">
-                      <dt className="text-muted">Capacidad</dt>
-                      <dd className="font-semibold text-forest">
-                        {selectedTable.capacity} {pluralize(selectedTable.capacity, "plaza", "plazas")}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3 py-2.5">
-                      <dt className="text-muted">Tipo de mesa</dt>
-                      <dd className="font-semibold text-forest">{SHAPE_LABELS[selectedTable.shape]}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3 py-2.5">
-                      <dt className="text-muted">Ubicación</dt>
-                      <dd className="text-right font-semibold text-forest">{selectedTable.area_name}</dd>
-                    </div>
-                  </dl>
-
-                  {selectedTable.features.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {selectedTable.features.map((feature) => (
-                        <span
-                          key={feature}
-                          className="rounded-full border border-line bg-cream/60 px-2.5 py-1 text-[0.66rem] font-medium text-[#4d4c45]"
-                        >
-                          {FEATURE_LABELS[feature] || feature}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#2f6148]">
-                    <span className="h-2 w-2 rounded-full bg-[#D9472B]" aria-hidden />
-                    Disponible para tu reserva
-                  </p>
-
-                  <button type="button" onClick={onContinue} className="btn btn-forest mt-5 w-full">
-                    Continuar con esta mesa
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onClearSelection}
-                    className="mt-2 w-full rounded-full py-2 text-xs font-medium text-muted transition-colors hover:text-forest"
-                  >
-                    Quitar selección
-                  </button>
+                  <div className="flex flex-col gap-2.5 md:border-l md:border-line md:pl-6 md:pt-7">
+                    <button type="button" onClick={onContinue} className="btn btn-forest w-full">
+                      Continuar con esta mesa
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onClearSelection}
+                      className="w-full rounded-full py-2 text-xs font-medium text-muted transition-colors hover:text-forest"
+                    >
+                      Quitar selección
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
-              <div className="rounded-[4px] border border-dashed border-line bg-cream/45 p-6">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-warmwhite text-gold-deep">
-                  <Table2 className="h-4.5 w-4.5" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-display text-[1.8rem] leading-tight text-forest">
-                  Elige tu mesa
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Toca una mesa disponible del plano para ver su ficha y seleccionarla. También puedes
-                  elegirla desde aquí:
-                </p>
-
-                {compatible.length > 0 ? (
-                  <>
-                    <p className="mt-5 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted">
-                      Disponibles ahora · {compatible.length}
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {compatible.map((table) => (
-                        <button
-                          key={table.id}
-                          type="button"
-                          onClick={() => onSelectTable(table)}
-                          className="rounded-full border border-line bg-warmwhite px-2.5 py-1 text-[0.7rem] font-semibold text-forest transition-colors hover:border-forest hover:bg-cream"
-                          aria-label={`Seleccionar mesa ${table.number}, ${table.capacity} plazas, ${table.area_name}`}
-                        >
-                          Mesa {table.number} · {table.capacity}p
-                        </button>
-                      ))}
+              <div className="border border-dashed border-line bg-cream/45 p-6">
+                <div className="grid gap-6 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-8">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-warmwhite text-gold-deep">
+                        <Table2 className="h-4.5 w-4.5" aria-hidden />
+                      </span>
+                      <h3 className="font-display text-[1.8rem] leading-tight text-forest">
+                        Elige tu mesa
+                      </h3>
                     </div>
-                  </>
-                ) : (
-                  <div className="mt-5 rounded-[3px] border border-line bg-warmwhite p-4 text-xs leading-relaxed text-muted">
-                    Ninguna mesa disponible coincide con estos filtros.{" "}
-                    <button
-                      type="button"
-                      onClick={onClearFilters}
-                      className="font-semibold text-forest underline decoration-gold underline-offset-4"
-                    >
-                      Limpiar filtros
-                    </button>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      Toca una mesa disponible del plano para ver su ficha y seleccionarla. También
+                      puedes elegirla desde aquí:
+                    </p>
                   </div>
-                )}
 
-                <p className="mt-5 flex items-start gap-2 text-[0.7rem] leading-relaxed text-muted">
-                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden />
-                  La disponibilidad se vuelve a comprobar en el servidor al confirmar la reserva.
-                </p>
+                  <div className="md:border-l md:border-line md:pl-8">
+                    {compatible.length > 0 ? (
+                      <>
+                        <p className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted">
+                          Disponibles ahora · {compatible.length}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {compatible.map((table) => (
+                            <button
+                              key={table.id}
+                              type="button"
+                              onClick={() => onSelectTable(table)}
+                              className="rounded-full border border-line bg-warmwhite px-3 py-1.5 text-[0.72rem] font-semibold text-forest transition-colors hover:border-forest hover:bg-cream"
+                              aria-label={`Seleccionar mesa ${table.number}, ${table.capacity} plazas, ${table.area_name}`}
+                            >
+                              Mesa {table.number} · {table.capacity}p
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <div className="rounded-[3px] border border-line bg-warmwhite p-4 text-xs leading-relaxed text-muted">
+                        Ninguna mesa disponible coincide con estos filtros.{" "}
+                        <button
+                          type="button"
+                          onClick={onClearFilters}
+                          className="font-semibold text-forest underline decoration-gold underline-offset-4"
+                        >
+                          Limpiar filtros
+                        </button>
+                      </div>
+                    )}
+
+                    <p className="mt-4 flex items-start gap-2 text-[0.7rem] leading-relaxed text-muted">
+                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden />
+                      La disponibilidad se vuelve a comprobar en el servidor al confirmar la reserva.
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
           </div>

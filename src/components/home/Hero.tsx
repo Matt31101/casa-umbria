@@ -79,9 +79,9 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
       <div className="container-x relative z-10 flex flex-1 flex-col pb-7 pt-28 md:pb-9 md:pt-32">
         <div className="flex flex-1 items-center justify-center py-10 md:py-12">
           <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduce ? 0 : 1, ease: EASE, delay: 0.18 }}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduce ? 0 : 0.9, ease: EASE, delay: 0.12 }}
             className="text-center font-display text-[clamp(4rem,13.2vw,13rem)] font-normal leading-[0.84] tracking-[-0.045em] text-[#f5eee3] [text-shadow:0_6px_46px_rgba(0,0,0,0.65)]"
           >
             {settings.name}
@@ -89,9 +89,9 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
         </div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduce ? 0 : 0.9, ease: EASE, delay: 0.38 }}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduce ? 0 : 0.8, ease: EASE, delay: 0.24 }}
           className="grid items-end gap-7 border-t border-[#efe7db]/15 pt-6 md:grid-cols-12 md:gap-8"
         >
           <div className="md:col-span-7">
@@ -109,7 +109,7 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
               delay={55}
               stepDuration={0.22}
               blur={5}
-              distance={10}
+              distance={0}
               effect="blur"
               trigger="load"
               className="mt-3 max-w-xl text-[1.02rem] leading-[1.65] text-[#efe7db]/85 sm:text-[1.16rem]"

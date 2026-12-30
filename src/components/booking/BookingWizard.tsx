@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ConfirmationResult,
   CustomerForm,
@@ -40,8 +39,6 @@ import type {
   RestaurantSettings,
 } from "@/lib/types";
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 interface BookingWizardProps {
   settings: RestaurantSettings;
   periods: OpeningPeriod[];
@@ -55,7 +52,6 @@ function addMinutesToTime(hhmm: string, minutes: number) {
 }
 
 export function BookingWizard({ settings, periods, mode = "page" }: BookingWizardProps) {
-  const reduce = useReducedMotion();
   const maxParty = settings.max_party_size;
   const today = useMemo(() => getTodayInTimeZone(settings.timezone), [settings.timezone]);
   const maxDate = useMemo(
@@ -614,17 +610,7 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
               <div className="min-w-0">
                 <MobileProgress step={step} />
                 <div className="rounded-[5px] border border-line bg-warmwhite p-5 shadow-[0_26px_70px_-52px_rgba(20,40,32,0.5)] sm:p-8 md:p-10">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={step}
-                      initial={reduce ? false : { opacity: 0, x: 14 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={reduce ? undefined : { opacity: 0, x: -10 }}
-                      transition={{ duration: reduce ? 0 : 0.26, ease: EASE }}
-                    >
-                      {stepContent}
-                    </motion.div>
-                  </AnimatePresence>
+                  <div key={step}>{stepContent}</div>
                 </div>
 
                 <p className="mt-5 text-center text-xs leading-relaxed text-muted">

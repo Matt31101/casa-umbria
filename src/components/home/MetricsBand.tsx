@@ -1,9 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import CountUp from "@/components/reactbits/CountUp/CountUp";
-
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface MetricsBandProps {
   seats: number;
@@ -13,8 +10,6 @@ interface MetricsBandProps {
 }
 
 export function MetricsBand({ seats, spaces, dishes, sections }: MetricsBandProps) {
-  const reduce = useReducedMotion();
-
   const metrics = [
     { label: "Plazas", value: seats },
     { label: "Espacios", value: spaces },
@@ -36,16 +31,8 @@ export function MetricsBand({ seats, spaces, dishes, sections }: MetricsBandProp
         </p>
         <dl className="mt-9 grid grid-cols-2 gap-y-10 md:grid-cols-4 md:gap-y-0 md:divide-x md:divide-[#efe7db]/10">
           {metrics.map((metric, index) => (
-            <motion.div
+            <div
               key={metric.label}
-              initial={reduce ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-70px" }}
-              transition={{
-                duration: reduce ? 0 : 0.7,
-                delay: reduce ? 0 : index * 0.08,
-                ease: EASE,
-              }}
               className="flex flex-col-reverse items-center justify-center px-3 text-center"
             >
               <dt className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#e2684d]">
@@ -61,7 +48,7 @@ export function MetricsBand({ seats, spaces, dishes, sections }: MetricsBandProp
                   trigger="view"
                 />
               </dd>
-            </motion.div>
+            </div>
           ))}
         </dl>
       </div>

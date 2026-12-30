@@ -637,21 +637,6 @@
     animation: spin 0.9s linear infinite;
   }
 
-  @keyframes page-enter {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .page-enter {
-    animation: page-enter 520ms var(--ease-out-expo) both;
-  }
-
   @keyframes selected-halo {
     0%,
     100% {
@@ -724,7 +709,7 @@
   }
 
   .sheet-content[data-state="open"] {
-    animation: sheet-in 300ms var(--ease-out-expo) both;
+    animation: overlay-in 200ms ease both;
   }
 
   /* Reduced motion */

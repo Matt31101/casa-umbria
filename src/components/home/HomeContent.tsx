@@ -753,7 +753,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                   delay={32}
                   stepDuration={0.24}
                   blur={6}
-                  distance={12}
+                  distance={0}
                   effect="blur"
                   trigger="view"
                   className="mt-7 max-w-xl text-[0.96rem] leading-[1.85] text-[#efe7db]/60"
