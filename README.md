@@ -36,16 +36,28 @@ npm run test:e2e    # 16 pruebas Playwright (requiere build previo)
 | `RESEND_API_KEY` | Servidor | No | Activa el envío real de confirmaciones con Resend |
 | `RESEND_FROM_EMAIL` | Servidor | No | Remitente verificado en Resend |
 | `SUPABASE_SERVICE_ROLE_KEY` | Servidor | No | Permite actualizar `notification_outbox` tras enviar el correo. Nunca se expone al navegador |
+| `E2E_ADMIN_EMAIL` | Solo pruebas | No | Correo del administrador para Playwright (por defecto `admin@casaumbria.es`) |
+| `E2E_ADMIN_PASSWORD` | Solo pruebas | Sí para E2E | Contraseña del administrador para Playwright. Se define en `.env.local`, nunca en Git |
 
-En este entorno `.env.local` ya está configurado con el proyecto Supabase activo y vacío `agencia` (`qvjefsequuzjplpbfeva`). La publishable key nueva (`sb_publishable_…`) devolvía `Invalid API key` en este proyecto, por lo que se usa su **anon key JWT** (clave pública equivalente). Si mueves la base de datos a otro proyecto, actualiza la URL, la clave y el `hostname` en `next.config.ts` (`images.remotePatterns`) para permitir las imágenes subidas a Storage.
+`.env.local` no se sube al repositorio. Contiene la URL y la clave pública (anon/publishable) de Supabase, que pueden obtenerse en el panel del proyecto (Project Settings → API). En este entorno la publishable key nueva (`sb_publishable_…`) no era aceptada por el proyecto, por lo que se usa su **anon key JWT** equivalente. Si mueves la base de datos a otro proyecto, actualiza la URL, la clave y el `hostname` en `next.config.ts` (`images.remotePatterns`) para permitir las imágenes subidas a Storage.
 
 ### Acceso al panel privado
 
-- URL: `http://localhost:3000/admin`
-- Correo: `admin@casaumbria.es`
-- Contraseña inicial: `CasaUmbria#2026`
+- URL local: `http://localhost:3000/admin`
+- Las credenciales del administrador **no se publican en este repositorio**. Se facilitan por un canal seguro y se guardan únicamente en `.env.local` para las pruebas E2E.
+- La contraseña se almacena con hash bcrypt en Supabase Auth. Si necesitas restablecerla, cámbiala desde Supabase Dashboard → Authentication → Users o mediante SQL con `crypt`.
 
-La contraseña se almacena con hash bcrypt en Supabase Auth. **Cámbiala antes de publicar** (Supabase Dashboard → Authentication → Users, o mediante SQL con `crypt`). El acceso está protegido por tres capas: Proxy de Next.js que exige sesión, layout servidor que exige `is_admin()`, y RLS en PostgreSQL. Los usuarios autenticados que no estén en `admin_users` reciben un error de permisos y se les cierra la sesión.
+El acceso está protegido por tres capas: Proxy de Next.js que exige sesión, layout servidor que exige `is_admin()`, y RLS en PostgreSQL. Los usuarios autenticados que no estén en `admin_users` reciben un error de permisos y se les cierra la sesión.
+
+Para crear un administrador en un proyecto Supabase nuevo: crea primero el usuario en Authentication → Users y después ejecuta:
+
+```sql
+insert into public.admin_users (user_id, note)
+select id, 'Administrador inicial'
+from auth.users
+where lower(email) = lower('tu-correo@ejemplo.com')
+on conflict (user_id) do nothing;
+```
 
 ---
 
@@ -161,11 +173,11 @@ Tablas principales: `restaurant_settings`, `opening_periods`, `restaurant_areas`
 
 ---
 
-## 6. Base de datos de este entorno y cómo moverla
+## 6. Base de datos y cómo moverla
 
-- **Proyecto Supabase usado:** `qvjefsequuzjplpbfeva` (nombre `agencia`), que estaba **activo y vacío (0 tablas)**. Se reutilizó porque la organización `Sarah Conor` (plan gratuito) ya tenía 2 proyectos activos y Supabase rechazó crear uno nuevo (`maximum limits for the number of active free projects`). No se modificó ningún otro proyecto.
-- Para usar un proyecto dedicado: crea el proyecto, ejecuta las 5 migraciones en orden (con `supabase db push` tras enlazar el proyecto, o pegando cada archivo en el SQL Editor / MCP `apply_migration`), actualiza `.env.local` y el hostname de imágenes en `next.config.ts`. El seed crea de nuevo el administrador inicial.
-- Si en el futuro se libera un proyecto, los datos actuales pueden migrarse con `pg_dump`/`pg_restore` o desde el dashboard.
+- La aplicación usa un proyecto Supabase activo del propietario; su URL y clave pública están en `.env.local` (fuera de Git). La organización había alcanzado el límite de proyectos gratuitos activos, por lo que se reutilizó un proyecto existente vacío en lugar de crear uno nuevo. No se modificó ningún otro proyecto.
+- **Para usar un proyecto dedicado:** crea el proyecto, ejecuta las 5 migraciones en orden (con `supabase db push` tras enlazar el proyecto, o pegando cada archivo en el SQL Editor / MCP `apply_migration`), crea tu usuario administrador en Supabase Auth, concédele el rol con el SQL de la sección 1, actualiza `.env.local` y el hostname de imágenes en `next.config.ts`. El seed ya no incluye contraseñas.
+- Si en el futuro se migra la base de datos, los datos pueden trasladarse con `pg_dump`/`pg_restore` o desde el dashboard.
 
 ---
 
@@ -198,13 +210,13 @@ Cobertura E2E (`tests/e2e/`):
 
 - `playwright.config.ts` arranca `npm run start` automáticamente (reutiliza servidor si ya está levantado) y carga `.env.local` con `dotenv`.
 - Las pruebas crean reservas y, en la prueba de administración, una reserva que se cancela. Para dejar la base de datos limpia tras una ejecución manual: elimina reservas/clientes de prueba desde el panel o con SQL (`notification_outbox`, `reservations`, `customers`). Los archivos subidos por pruebas anteriores pueden quedar en el bucket `menu-images` aunque sus platos se hayan borrado.
-- Las pruebas usan credenciales demo del administrador; si cambias la contraseña, define `E2E_ADMIN_EMAIL` y `E2E_ADMIN_PASSWORD` antes de ejecutar Playwright.
+- Las pruebas E2E requieren `E2E_ADMIN_EMAIL` y `E2E_ADMIN_PASSWORD` definidos en `.env.local` (o en el entorno); el repositorio no contiene contraseñas. `playwright.config.ts` carga `.env.local` con `dotenv`.
 
 ---
 
 ## 8. Despliegue en Vercel
 
-1. Sube el repositorio a Git (el proyecto no se inicializó como repo en este entorno).
+1. El repositorio ya está en GitHub (`https://github.com/Matt31101/casa-umbria`); conéctalo a Vercel o importa la URL.
 2. Importa en Vercel; framework Next.js detectado automáticamente (`npm run build`).
 3. Configura las variables de entorno de la tabla anterior; usa la URL de producción en `NEXT_PUBLIC_SITE_URL`.
 4. En Supabase → Authentication → URL Configuration, añade la URL de producción como Site URL y Redirect URL.

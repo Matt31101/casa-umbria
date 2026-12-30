@@ -1,7 +1,7 @@
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
 
 export const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL || "admin@casaumbria.es";
-export const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD || "CasaUmbria#2026";
+export const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD || "";
 
 export interface OpenSlot {
   date: string;
@@ -138,6 +138,9 @@ export async function loginAsAdmin(page: Page, expectedPath = "/admin") {
       await page.goto(expectedPath, { waitUntil: "domcontentloaded" });
     }
     return;
+  }
+  if (!ADMIN_PASSWORD) {
+    throw new Error("Falta E2E_ADMIN_PASSWORD en el entorno (.env.local) para ejecutar las pruebas E2E.");
   }
   await page.getByLabel("Correo electrónico").fill(ADMIN_EMAIL);
   await page.getByLabel("Contraseña", { exact: true }).fill(ADMIN_PASSWORD);

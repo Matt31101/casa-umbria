@@ -244,50 +244,10 @@ insert into public.menu_items (
    array['prosecco', 'licor de saúco', 'mora', 'limón', 'soda'],
    1200, '/images/menu/spritz-moras-sauco.jpg', array['house_special'], array[]::text[], true, false, 3);
 
--- Administrador inicial (cambiar la contraseña en producción)
-do $$
-declare
-  v_user_id uuid;
-  v_email text := 'admin@casaumbria.es';
-begin
-  select id into v_user_id from auth.users where email = v_email limit 1;
-
-  if v_user_id is null then
-    v_user_id := '11111111-1111-4111-8111-111111111111';
-
-    insert into auth.users (
-      instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
-      raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
-      confirmation_token, email_change, email_change_token_new, recovery_token
-    ) values (
-      '00000000-0000-0000-0000-000000000000',
-      v_user_id,
-      'authenticated',
-      'authenticated',
-      v_email,
-      extensions.crypt('CasaUmbria#2026', extensions.gen_salt('bf', 10)),
-      now(),
-      '{"provider":"email","providers":["email"]}'::jsonb,
-      '{"full_name":"Equipo Casa Umbría"}'::jsonb,
-      now(),
-      now(),
-      '',
-      '',
-      '',
-      ''
-    );
-
-    insert into auth.identities (
-      id, user_id, identity_data, provider, provider_id, last_sign_in_at, created_at, updated_at
-    ) values (
-      gen_random_uuid(), v_user_id,
-      jsonb_build_object('sub', v_user_id::text, 'email', v_email, 'email_verified', true, 'phone_verified', false),
-      'email', v_user_id::text, null, now(), now()
-    );
-  end if;
-
-  insert into public.admin_users (user_id, note)
-  values (v_user_id, 'Administrador inicial')
-  on conflict (user_id) do nothing;
-end;
-$$;
+-- El usuario administrador se crea manualmente en Supabase Auth (ver README);
+-- el repositorio nunca incluye contraseñas. Si la cuenta ya existe, se le concede el rol admin.
+insert into public.admin_users (user_id, note)
+select id, 'Administrador inicial'
+from auth.users
+where lower(email) = lower('admin@casaumbria.es')
+on conflict (user_id) do nothing;
