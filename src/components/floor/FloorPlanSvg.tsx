@@ -38,36 +38,36 @@ interface Palette {
 
 const PALETTES: Record<string, Palette> = {
   available: {
-    fill: "#DCE9DE",
-    stroke: "#3F6A52",
-    text: "#153123",
-    chairFill: "#F8F5EE",
-    chairStroke: "#5E826E",
-    soft: "#EAF2EB",
+    fill: "#FFFAF3",
+    stroke: "#D9472B",
+    text: "#1A1511",
+    chairFill: "#F7EFE5",
+    chairStroke: "#C9A596",
+    soft: "#F7EDE2",
   },
   selected: {
-    fill: "#C8A872",
-    stroke: "#705224",
-    text: "#142820",
-    chairFill: "#F2E4CA",
-    chairStroke: "#8B6B37",
-    soft: "#EAD7B6",
+    fill: "#D9472B",
+    stroke: "#7F2412",
+    text: "#1A1511",
+    chairFill: "#F6D9CD",
+    chairStroke: "#D9472B",
+    soft: "#F2C5B5",
   },
   occupied: {
-    fill: "#DDD9D0",
-    stroke: "#9D978B",
-    text: "#615D55",
-    chairFill: "#ECE9E2",
-    chairStroke: "#B3ADA1",
-    soft: "#E9E6DF",
+    fill: "#E3D9CD",
+    stroke: "#A99B8B",
+    text: "#7C7063",
+    chairFill: "#EEE6DB",
+    chairStroke: "#C1B4A4",
+    soft: "#EBE3D8",
   },
   unavailable: {
-    fill: "#F2EEE5",
-    stroke: "#ADA595",
-    text: "#7E776B",
-    chairFill: "#F9F6F0",
-    chairStroke: "#C5BDAF",
-    soft: "#F6F2EA",
+    fill: "#EFE7DB",
+    stroke: "#B7A999",
+    text: "#8F8273",
+    chairFill: "#F6F0E7",
+    chairStroke: "#CFC4B7",
+    soft: "#F4EDE3",
   },
 };
 
@@ -83,10 +83,10 @@ export const PLAN_STATUS_LABELS: Record<string, string> = {
 };
 
 const ZONE_FILLS: Record<string, string> = {
-  salon: "#FAF6EE",
-  mirador: "#F4EFE3",
+  salon: "#F8F1E7",
+  mirador: "#F1E7DA",
   terraza: "url(#terracePattern)",
-  privado: "#F6EEE1",
+  privado: "#EEE2D3",
 };
 
 const TOP_WINDOWS = [
@@ -103,10 +103,10 @@ const RIGHT_WINDOWS = [
 function Plant({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`} aria-hidden="true">
-      <circle r="10" fill="#E4E6DA" stroke="#9CA78F" strokeWidth="1" />
-      <path d="M0 3c-1-6-5-9-8-9 0 5 3 8 8 9Z" fill="#7D8F72" />
-      <path d="M1 3c1-6 5-9 8-9 0 5-3 8-8 9Z" fill="#66745A" />
-      <path d="M0 4V-6" stroke="#4F6046" strokeWidth="1" strokeLinecap="round" />
+      <circle r="10" fill="#F1E7DA" stroke="#B9A58F" strokeWidth="1" />
+      <path d="M0 3c-1-6-5-9-8-9 0 5 3 8 8 9Z" fill="#C28A70" />
+      <path d="M1 3c1-6 5-9 8-9 0 5-3 8-8 9Z" fill="#D9472B" />
+      <path d="M0 4V-6" stroke="#6D4A38" strokeWidth="1" strokeLinecap="round" />
     </g>
   );
 }
@@ -144,16 +144,16 @@ export function FloorPlanSvg({
     >
       <defs>
         <pattern id="terracePattern" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="#EDEFE4" />
-          <path d="M0 24 24 0" stroke="#DEE1D2" strokeWidth="1" />
+          <rect width="24" height="24" fill="#F2E8DB" />
+          <path d="M0 24 24 0" stroke="#E2D3C2" strokeWidth="1" />
         </pattern>
         <pattern id={`grid-${uid}`} width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.9" fill="#142820" opacity="0.16" />
+          <circle cx="1" cy="1" r="0.9" fill="#1A1511" opacity="0.16" />
         </pattern>
       </defs>
 
       {/* Fondo de la sala */}
-      <rect width={PLAN_WIDTH} height={PLAN_HEIGHT} fill="#F7F2E8" />
+      <rect width={PLAN_WIDTH} height={PLAN_HEIGHT} fill="#F2E9DD" />
 
       {/* Zonas */}
       {areas.map((area) => (
@@ -163,8 +163,8 @@ export function FloorPlanSvg({
             y={Number(area.y)}
             width={Number(area.width)}
             height={Number(area.height)}
-            fill={ZONE_FILLS[area.code] || "#F8F4EC"}
-            stroke="#DDD5C6"
+            fill={ZONE_FILLS[area.code] || "#F6EFE6"}
+            stroke="#D8C9B8"
             strokeWidth="1"
           />
         </g>
@@ -172,7 +172,7 @@ export function FloorPlanSvg({
 
       {/* Bloque de cocina y barra */}
       <g>
-        <rect x="950" y="500" width="220" height="270" fill="#142820" />
+        <rect x="950" y="500" width="220" height="270" fill="#1A1511" />
         <text
           x="1060"
           y="628"
@@ -181,7 +181,7 @@ export function FloorPlanSvg({
           fontSize="10.5"
           fontWeight="700"
           letterSpacing="2.6"
-          fill="#C5A46D"
+          fill="#D9472B"
         >
           COCINA
         </text>
@@ -193,17 +193,17 @@ export function FloorPlanSvg({
           fontSize="8.5"
           fontWeight="600"
           letterSpacing="1.6"
-          fill="#F3EFE5"
+          fill="#EFE7DB"
           opacity="0.55"
         >
           BRASA · PASO
         </text>
-        <line x1="1004" y1="664" x2="1116" y2="664" stroke="#F3EFE5" strokeOpacity="0.16" />
-        <g fill="none" stroke="#C5A46D" strokeOpacity="0.65" strokeWidth="1.2">
+        <line x1="1004" y1="664" x2="1116" y2="664" stroke="#EFE7DB" strokeOpacity="0.16" />
+        <g fill="none" stroke="#D9472B" strokeOpacity="0.65" strokeWidth="1.2">
           <circle cx="1024" cy="690" r="7" />
           <circle cx="1056" cy="690" r="7" />
           <circle cx="1088" cy="690" r="7" />
-          <path d="M1114 684h18M1114 690h18M1114 696h18" stroke="#F3EFE5" strokeOpacity="0.3" />
+          <path d="M1114 684h18M1114 690h18M1114 696h18" stroke="#EFE7DB" strokeOpacity="0.3" />
         </g>
       </g>
 
@@ -212,7 +212,7 @@ export function FloorPlanSvg({
       )}
 
       {/* Muros interiores */}
-      <g fill="none" stroke="#142820" strokeWidth="5" strokeLinecap="square">
+      <g fill="none" stroke="#1A1511" strokeWidth="5" strokeLinecap="square">
         {/* Salón / Mirador */}
         <path d="M730 30V205" />
         <path d="M730 275V500" />
@@ -229,29 +229,29 @@ export function FloorPlanSvg({
       </g>
 
       {/* Puertas correderas de cristal hacia la terraza */}
-      <g fill="none" stroke="#709080" strokeWidth="2">
+      <g fill="none" stroke="#8F6F5A" strokeWidth="2">
         <path d="M140 496H242" />
         <path d="M228 504H325" />
         <path d="M395 496H470" />
         <path d="M456 504H545" />
       </g>
-      <g fill="none" stroke="#C5A46D" strokeWidth="1.6" strokeLinecap="round">
+      <g fill="none" stroke="#D9472B" strokeWidth="1.6" strokeLinecap="round">
         <path d="M238 492v16M462 492v16" />
       </g>
 
       {/* Muro exterior */}
-      <rect x="30" y="30" width="1140" height="740" fill="none" stroke="#142820" strokeWidth="7" />
+      <rect x="30" y="30" width="1140" height="740" fill="none" stroke="#1A1511" strokeWidth="7" />
 
       {/* Ventanales superiores */}
       {TOP_WINDOWS.map((win) => {
         const panes = Math.round(win.width / 66);
         return (
           <g key={`top-${win.x}`}>
-            <rect x={win.x} y="25.5" width={win.width} height="9" fill="#E8EFEE" stroke="#142820" strokeWidth="1.2" />
-            <line x1={win.x} y1="30" x2={win.x + win.width} y2="30" stroke="#C5A46D" strokeWidth="1.3" />
+            <rect x={win.x} y="25.5" width={win.width} height="9" fill="#F7ECDF" stroke="#1A1511" strokeWidth="1.2" />
+            <line x1={win.x} y1="30" x2={win.x + win.width} y2="30" stroke="#D9472B" strokeWidth="1.3" />
             {Array.from({ length: panes - 1 }).map((_, i) => {
               const x = win.x + (win.width / panes) * (i + 1);
-              return <line key={i} x1={x} y1="25.5" x2={x} y2="34.5" stroke="#142820" strokeWidth="1.1" />;
+              return <line key={i} x1={x} y1="25.5" x2={x} y2="34.5" stroke="#1A1511" strokeWidth="1.1" />;
             })}
           </g>
         );
@@ -262,11 +262,11 @@ export function FloorPlanSvg({
         const panes = Math.round(win.height / 56);
         return (
           <g key={`right-${win.y}`}>
-            <rect x="1165.5" y={win.y} width="9" height={win.height} fill="#E8EFEE" stroke="#142820" strokeWidth="1.2" />
-            <line x1="1170" y1={win.y} x2="1170" y2={win.y + win.height} stroke="#C5A46D" strokeWidth="1.3" />
+            <rect x="1165.5" y={win.y} width="9" height={win.height} fill="#F7ECDF" stroke="#1A1511" strokeWidth="1.2" />
+            <line x1="1170" y1={win.y} x2="1170" y2={win.y + win.height} stroke="#D9472B" strokeWidth="1.3" />
             {Array.from({ length: panes - 1 }).map((_, i) => {
               const y = win.y + (win.height / panes) * (i + 1);
-              return <line key={i} x1="1165.5" y1={y} x2="1174.5" y2={y} stroke="#142820" strokeWidth="1.1" />;
+              return <line key={i} x1="1165.5" y1={y} x2="1174.5" y2={y} stroke="#1A1511" strokeWidth="1.1" />;
             })}
           </g>
         );
@@ -274,30 +274,30 @@ export function FloorPlanSvg({
 
       {/* Puerta principal (izquierda) */}
       <g>
-        <rect x="24.5" y="184" width="11" height="72" fill="#F7F2E8" />
-        <line x1="30" y1="255" x2="100" y2="255" stroke="#142820" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M30 185A70 70 0 0 1 100 255" fill="none" stroke="#C5A46D" strokeWidth="1.4" strokeDasharray="3 4" />
+        <rect x="24.5" y="184" width="11" height="72" fill="#F2E9DD" />
+        <line x1="30" y1="255" x2="100" y2="255" stroke="#1A1511" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M30 185A70 70 0 0 1 100 255" fill="none" stroke="#D9472B" strokeWidth="1.4" strokeDasharray="3 4" />
       </g>
 
       {/* Puerta salón / mirador */}
       <g>
-        <rect x="724" y="204" width="12" height="72" fill="#FAF6EE" />
-        <line x1="730" y1="275" x2="800" y2="275" stroke="#142820" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M730 205A70 70 0 0 1 800 275" fill="none" stroke="#C5A46D" strokeWidth="1.4" strokeDasharray="3 4" />
+        <rect x="724" y="204" width="12" height="72" fill="#F8F1E7" />
+        <line x1="730" y1="275" x2="800" y2="275" stroke="#1A1511" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M730 205A70 70 0 0 1 800 275" fill="none" stroke="#D9472B" strokeWidth="1.4" strokeDasharray="3 4" />
       </g>
 
       {/* Puerta salón reservado */}
       <g>
-        <rect x="699" y="494.5" width="72" height="11" fill="#F6EEE1" />
-        <line x1="700" y1="500" x2="700" y2="570" stroke="#142820" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M770 500A70 70 0 0 1 700 570" fill="none" stroke="#B58D52" strokeWidth="1.4" strokeDasharray="3 4" />
+        <rect x="699" y="494.5" width="72" height="11" fill="#EEE2D3" />
+        <line x1="700" y1="500" x2="700" y2="570" stroke="#1A1511" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M770 500A70 70 0 0 1 700 570" fill="none" stroke="#D9472B" strokeWidth="1.4" strokeDasharray="3 4" />
       </g>
 
       {/* Puerta de servicio */}
       <g>
-        <rect x="944.5" y="559" width="11" height="62" fill="#F6EEE1" />
-        <line x1="950" y1="620" x2="890" y2="620" stroke="#C5A46D" strokeWidth="2" strokeLinecap="round" />
-        <path d="M950 560A60 60 0 0 0 890 620" fill="none" stroke="#C5A46D" strokeWidth="1.3" strokeDasharray="3 4" />
+        <rect x="944.5" y="559" width="11" height="62" fill="#EEE2D3" />
+        <line x1="950" y1="620" x2="890" y2="620" stroke="#D9472B" strokeWidth="2" strokeLinecap="round" />
+        <path d="M950 560A60 60 0 0 0 890 620" fill="none" stroke="#D9472B" strokeWidth="1.3" strokeDasharray="3 4" />
       </g>
 
       {/* Plantas decorativas */}
@@ -317,7 +317,7 @@ export function FloorPlanSvg({
           fontSize="10.5"
           fontWeight="700"
           letterSpacing="2"
-          fill="#142820"
+          fill="#1A1511"
           opacity="0.45"
           pointerEvents="none"
         >
@@ -417,7 +417,7 @@ export function FloorPlanSvg({
                 height={box.height + 22}
                 rx={26}
                 fill="none"
-                stroke="#C5A46D"
+                stroke="#D9472B"
                 strokeWidth="2.4"
                 pointerEvents="none"
               />
@@ -429,9 +429,9 @@ export function FloorPlanSvg({
                 width={box.width + 16}
                 height={box.height + 16}
                 rx={22}
-                fill="#142820"
+                fill="#1A1511"
                 fillOpacity="0.035"
-                stroke="#142820"
+                stroke="#1A1511"
                 strokeOpacity="0.24"
                 strokeWidth="1.5"
                 pointerEvents="none"
@@ -543,15 +543,15 @@ export function FloorPlanSvg({
               <g transform={`translate(${badgeX} ${badgeY})`} pointerEvents="none">
                 <circle
                   r="7.5"
-                  fill={isSelected ? "#142820" : palette.stroke}
-                  stroke="#FAF6EE"
+                  fill={isSelected ? "#1A1511" : palette.stroke}
+                  stroke="#F8F1E7"
                   strokeWidth="1.5"
                 />
                 {isSelected ? (
                   <path
                     d="M-3.2 0.1-1 2.4 3.4-2.3"
                     fill="none"
-                    stroke="#E4CDA4"
+                    stroke="#EFE7DB"
                     strokeWidth="1.7"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -560,7 +560,7 @@ export function FloorPlanSvg({
                   <path
                     d="M-2.6-2.6 2.6 2.6M2.6-2.6-2.6 2.6"
                     fill="none"
-                    stroke="#FAF6EE"
+                    stroke="#F8F1E7"
                     strokeWidth="1.6"
                     strokeLinecap="round"
                   />

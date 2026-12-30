@@ -4,9 +4,14 @@ test.describe("Experiencia pública", () => {
   test("home: navegación, secciones, galería y datos estructurados", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page).toHaveTitle(/Casa Umbría/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /La mesa donde el tiempo se detiene/i,
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Casa Umbría/i);
+
+    // La reserva es lo primero: el asistente real está integrado en la portada.
+    await expect(page.locator("#reserva")).toBeAttached();
+    await expect(
+      page.getByRole("heading", { name: /¿Cuándo le gustaría venir/i }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /La carta\./i })).toBeVisible();
 
     // Navegación fluida a una sección desde la cabecera
     await page.locator("header").getByRole("link", { name: "La casa", exact: true }).click();
@@ -15,7 +20,7 @@ test.describe("Experiencia pública", () => {
       page.getByRole("heading", { name: /Nacimos para cocinar despacio/i }),
     ).toBeVisible();
 
-    for (const id of ["experiencia", "galeria", "ambiente", "visita", "contacto"]) {
+    for (const id of ["reserva", "carta", "historia", "chef", "galeria", "ambiente", "visita", "contacto"]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
 

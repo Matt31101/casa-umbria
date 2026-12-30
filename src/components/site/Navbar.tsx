@@ -5,11 +5,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
+import { LogoMark } from "@/components/brand/Logo";
 import { cn } from "@/lib/utils";
 import type { RestaurantSettings } from "@/lib/types";
 
 const NAV_LINKS = [
+  { label: "Reserva", href: "/#reserva" },
+  { label: "La casa", href: "/#historia" },
+  { label: "Carta", href: "/carta" },
+  { label: "Visita", href: "/#visita" },
+];
+
+const DRAWER_LINKS = [
+  { label: "Inicio", href: "/" },
   { label: "La casa", href: "/#historia" },
   { label: "Carta", href: "/carta" },
   { label: "Ambiente", href: "/#ambiente" },
@@ -37,12 +45,41 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
           solid
-            ? "border-b border-cream/10 bg-forest-deep/95 text-cream shadow-[0_18px_50px_-30px_rgba(0,0,0,0.7)] backdrop-blur-md"
-            : "border-b border-transparent bg-gradient-to-b from-forest-deep/65 via-forest-deep/15 to-transparent text-cream",
+            ? "border-b border-[#efe7db]/10 bg-[#0e0c0a]/95 text-[#efe7db] backdrop-blur-md"
+            : "border-b border-transparent bg-gradient-to-b from-[#0e0c0a]/75 via-[#0e0c0a]/20 to-transparent text-[#efe7db]",
         )}
       >
-        <div className="container-x flex h-[76px] items-center justify-between gap-6 md:h-[84px]">
-          <Logo name={settings.name} logoUrl={settings.logo_url} variant="light" size="sm" />
+        <div className="container-x flex h-[72px] items-center justify-between gap-4 md:h-[84px] md:gap-6">
+          <Link
+            href="/"
+            aria-label={`${settings.name} — Inicio`}
+            className="inline-flex items-center gap-3 transition-opacity hover:opacity-85"
+          >
+            {settings.logo_url ? (
+              <img
+                src={settings.logo_url}
+                alt={settings.name}
+                className={cn(
+                  "h-auto max-h-10 w-auto max-w-[170px] object-contain",
+                  !settings.logo_url.includes("http") && "brightness-0 invert",
+                )}
+              />
+            ) : (
+              <>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#d9472b] text-[#fff6ee]">
+                  <LogoMark className="h-7 w-7 text-[#fff6ee]" />
+                </span>
+                <span className="flex flex-col leading-none">
+                  <span className="whitespace-nowrap font-display text-[1.35rem] font-normal tracking-[-0.025em] text-[#efe7db] sm:text-[1.5rem]">
+                    {settings.name}
+                  </span>
+                  <span className="mt-1.5 hidden text-[0.46rem] font-semibold uppercase tracking-[0.3em] text-[#efe7db]/55 sm:block">
+                    Cocina de raíz
+                  </span>
+                </span>
+              </>
+            )}
+          </Link>
 
           <nav aria-label="Navegación principal" className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => {
@@ -52,13 +89,13 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "relative py-2 text-[0.8rem] font-medium tracking-[0.06em] text-cream/80 transition-colors hover:text-cream",
-                    active && "text-cream",
+                    "relative py-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db]/72 transition-colors hover:text-[#efe7db]",
+                    active && "text-[#efe7db]",
                   )}
                 >
                   {link.label}
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-0.5 mx-auto h-px w-4 bg-gold" aria-hidden />
+                    <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#d9472b]" aria-hidden />
                   )}
                 </Link>
               );
@@ -69,23 +106,22 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
             {settings.phone && (
               <a
                 href={`tel:${settings.phone.replace(/\s/g, "")}`}
-                className="hidden items-center gap-2 rounded-full px-3 py-2 text-xs font-medium tracking-wide text-cream/75 transition-colors hover:text-cream xl:inline-flex"
+                className="hidden items-center gap-2 text-[0.7rem] font-medium tracking-[0.06em] text-[#efe7db]/70 transition-colors hover:text-[#efe7db] xl:inline-flex"
               >
                 <Phone className="h-3.5 w-3.5" aria-hidden />
                 {settings.phone}
               </a>
             )}
             <Link
-              href="/reservar"
-              className="btn btn-gold btn-sm hidden sm:inline-flex"
+              href="/#reserva"
+              className="inline-flex items-center justify-center border border-[#efe7db]/35 px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors duration-300 hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef] sm:px-5 sm:text-[0.68rem]"
             >
-              Reservar mesa
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
+              Reservar
             </Link>
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:border-cream/60 hover:bg-cream/10 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center border border-[#efe7db]/30 text-[#efe7db] transition-colors hover:border-[#efe7db] hover:bg-[#efe7db]/10 lg:hidden"
               aria-label="Abrir menú de navegación"
               aria-expanded={open}
             >
@@ -97,12 +133,17 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
 
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[130] bg-forest-deep/60 backdrop-blur-sm lg:hidden" />
-          <Dialog.Content className="sheet-content fixed inset-y-0 right-0 z-[140] flex h-[100dvh] w-full max-w-[440px] flex-col overflow-y-auto bg-forest text-cream lg:hidden">
-            <div className="flex items-center justify-between border-b border-cream/10 px-6 py-5">
-              <Logo name={settings.name} logoUrl={settings.logo_url} variant="light" size="sm" />
+          <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[130] bg-black/75 backdrop-blur-sm lg:hidden" />
+          <Dialog.Content className="sheet-content fixed inset-y-0 right-0 z-[140] flex h-[100dvh] w-full max-w-[440px] flex-col overflow-y-auto border-l border-[#efe7db]/10 bg-[#0e0c0a] text-[#efe7db] lg:hidden">
+            <div className="flex items-center justify-between border-b border-[#efe7db]/10 px-6 py-5">
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center bg-[#d9472b] text-[#fff6ee]">
+                  <LogoMark className="h-7 w-7 text-[#fff6ee]" />
+                </span>
+                <span className="font-display text-[1.45rem] leading-none">{settings.name}</span>
+              </span>
               <Dialog.Close
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:bg-cream/10"
+                className="flex h-11 w-11 items-center justify-center border border-[#efe7db]/25 text-[#efe7db] transition-colors hover:bg-[#efe7db]/10"
                 aria-label="Cerrar menú"
               >
                 <X className="h-5 w-5" aria-hidden />
@@ -113,47 +154,46 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
               Enlaces para explorar el restaurante y reservar una mesa.
             </Dialog.Description>
 
-            <nav aria-label="Navegación móvil" className="flex-1 px-6 py-8">
-              <ul className="space-y-1">
-                <li>
-                  <Link
-                    href="/"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between border-b border-cream/10 py-4 font-display text-[2rem] leading-none text-cream transition-colors hover:text-gold-soft"
-                  >
-                    Inicio
-                    <ArrowUpRight className="h-5 w-5 text-gold/70" aria-hidden />
-                  </Link>
-                </li>
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
+            <nav aria-label="Navegación móvil" className="flex-1 px-6 py-7">
+              <ul className="border-t border-[#efe7db]/10">
+                {DRAWER_LINKS.map((link) => (
+                  <li key={link.label}>
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-center justify-between border-b border-cream/10 py-4 font-display text-[2rem] leading-none text-cream transition-colors hover:text-gold-soft"
+                      className="flex items-center justify-between border-b border-[#efe7db]/10 py-4 font-display text-[2rem] leading-none text-[#efe7db] transition-colors hover:text-[#e2684d]"
                     >
                       {link.label}
-                      <ArrowUpRight className="h-5 w-5 text-gold/70" aria-hidden />
+                      <ArrowUpRight className="h-5 w-5 text-[#d9472b]" aria-hidden />
                     </Link>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 rounded-[4px] border border-gold/30 bg-forest-deep/50 p-5">
-                <p className="eyebrow text-gold">Reservas</p>
-                <p className="mt-2 font-display text-2xl leading-tight">
-                  Elige tu mesa en nuestro plano interactivo.
+              <div className="mt-8 bg-[#d9472b] p-5 text-[#0e0c0a]">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em]">
+                  Reservas
                 </p>
-                <Link href="/reservar" onClick={() => setOpen(false)} className="btn btn-gold mt-5 w-full">
+                <p className="mt-2 font-display text-[1.8rem] leading-[1.05]">
+                  Elija su mesa en el plano real del salón.
+                </p>
+                <Link
+                  href="/#reserva"
+                  onClick={() => setOpen(false)}
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-[#0e0c0a] px-5 py-3.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:bg-[#1c1713]"
+                >
                   Reservar una mesa
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
 
-              <div className="mt-8 space-y-2 text-sm text-cream/70">
+              <div className="mt-8 space-y-2 text-sm text-[#efe7db]/65">
                 {settings.phone && (
-                  <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 hover:text-cream">
-                    <Phone className="h-4 w-4 text-gold" aria-hidden />
+                  <a
+                    href={`tel:${settings.phone.replace(/\s/g, "")}`}
+                    className="flex items-center gap-2 hover:text-[#efe7db]"
+                  >
+                    <Phone className="h-4 w-4 text-[#e2684d]" aria-hidden />
                     {settings.phone}
                   </a>
                 )}

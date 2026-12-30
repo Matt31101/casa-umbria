@@ -1,23 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
   Clock,
   Mail,
   MapPin,
   Phone,
   Quote,
-  UtensilsCrossed,
 } from "lucide-react";
-import { Hero, type HeroDish } from "@/components/home/Hero";
+import { Hero } from "@/components/home/Hero";
 import { Reveal } from "@/components/home/Reveal";
 import { GalleryGrid } from "@/components/home/GalleryGrid";
+import { HomeMenu } from "@/components/home/HomeMenu";
+import { BookingWizard } from "@/components/booking/BookingWizard";
 import { MapIllustration } from "@/components/site/MapIllustration";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { getTodayPeriods, getWeeklyHours, type SiteData } from "@/lib/data/public";
-import { DAY_NAMES, FEATURE_LABELS, TAG_LABELS } from "@/lib/constants";
-import { formatPrice, formatTimeRange } from "@/lib/utils";
+import { DAY_NAMES, FEATURE_LABELS } from "@/lib/constants";
+import { formatTimeRange } from "@/lib/utils";
 
 interface HomeContentProps {
   data: SiteData;
@@ -34,92 +34,25 @@ const SCHEMA_DAYS = [
   "https://schema.org/Saturday",
 ];
 
-const CHAPTERS = [
-  {
-    numeral: "I",
-    number: "01",
-    title: "El fuego",
-    image: "/images/fire.jpg",
-    alt: "Chef cocinando con fuego vivo en la cocina de Casa Umbría",
-    text: "Brasa de encina, hierro y paciencia. El fuego no tapa el producto: lo subraya, lo vuelve más hondo y le da ese punto que no se aprende de memoria.",
-  },
-  {
-    numeral: "II",
-    number: "02",
-    title: "El mercado",
-    image: "/images/market.jpg",
-    alt: "Pescado fresco del día sobre hielo",
-    text: "Lonja y huerta escriben la carta cada mañana. Si una pieza no está a la altura, no entra en cocina; si está en su mejor momento, se queda el tiempo justo.",
-  },
-  {
-    numeral: "III",
-    number: "03",
-    title: "La mesa",
-    image: "/images/interior-guests.jpg",
-    alt: "Clientes compartiendo una comida en Casa Umbría",
-    text: "Salón, mirador, terraza y salón reservado. Cuatro formas de sentarse, una misma intención: que nadie mire el reloj hasta el postre.",
-  },
+const AREA_IMAGES = [
+  { src: "/images/interior-warm.jpg", alt: "Salón principal de Casa Umbría con mesas de madera y luz cálida" },
+  { src: "/images/interior-window.jpg", alt: "Mirador acristalado de Casa Umbría junto a los ventanales" },
+  { src: "/images/interior-terrace.jpg", alt: "Terraza de Casa Umbría al atardecer" },
+  { src: "/images/interior-guests.jpg", alt: "Comensales compartiendo una comida en el salón reservado" },
 ];
 
 export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
   const { settings, periods, areas, categories, items } = data;
   const today = getTodayPeriods(periods, settings.timezone);
   const weekly = getWeeklyHours(periods);
-  const currency = settings.currency || "EUR";
-
-  const activeCategoryIds = new Set(
-    categories.filter((category) => category.is_active !== false).map((category) => category.id),
-  );
-  const visibleItems = items.filter((item) => activeCategoryIds.has(item.category_id));
-  const featured = [
-    ...visibleItems.filter((item) => item.is_featured && item.is_available),
-    ...visibleItems.filter((item) => !item.is_featured && item.is_available),
-  ].slice(0, 3);
-
-  const categoryMap = new Map(categories.map((category) => [category.id, category]));
-  const showcasePool = [
-    ...visibleItems.filter((item) => item.is_featured && item.is_available && item.image_url),
-    ...visibleItems.filter((item) => !item.is_featured && item.is_available && item.image_url),
-  ];
-  const showcase: HeroDish[] = [];
-  const usedCategories = new Set<string>();
-  for (const item of showcasePool) {
-    if (showcase.length >= 6) break;
-    if (usedCategories.has(item.category_id)) continue;
-    usedCategories.add(item.category_id);
-    showcase.push({
-      slug: item.slug,
-      name: item.name,
-      description: item.description,
-      priceText: formatPrice(item.price_cents, currency),
-      imageUrl: item.image_url as string,
-      categoryName: categoryMap.get(item.category_id)?.name || "Carta",
-    });
-  }
-  for (const item of showcasePool) {
-    if (showcase.length >= 6) break;
-    if (showcase.some((dish) => dish.slug === item.slug)) continue;
-    showcase.push({
-      slug: item.slug,
-      name: item.name,
-      description: item.description,
-      priceText: formatPrice(item.price_cents, currency),
-      imageUrl: item.image_url as string,
-      categoryName: categoryMap.get(item.category_id)?.name || "Carta",
-    });
-  }
 
   const storyParagraphs = (settings.story_body || "")
     .split(/\n\n+/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
-  const activeSeats = settings.room_capacity;
-  const currentYear = new Date().getFullYear();
 
   const chefName = settings.chef_name || "Mateo Aranda";
-  const chefNameWords = chefName.trim().split(/\s+/);
-  const chefNameLead = chefNameWords.slice(0, -1).join(" ");
-  const chefNameTail = chefNameWords.length > 1 ? chefNameWords[chefNameWords.length - 1] : "";
+  const currentYear = new Date().getFullYear();
 
   const siteUrl = siteUrlProp || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const address = {
@@ -182,6 +115,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
   ]
     .filter(Boolean)
     .join(", ");
+  const shortAddress = [settings.address_line, settings.city].filter(Boolean).join(", ");
 
   return (
     <>
@@ -190,363 +124,310 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="bg-[#0d1411] text-[#f2ecdf]">
-        <Hero settings={settings} todayPeriods={today.periods} showcase={showcase} />
+      <div className="bg-[#0e0c0a] text-[#efe7db]">
+        <Hero settings={settings} todayPeriods={today.periods} />
 
-        {/* Declaración editorial */}
-        <section className="relative bg-[#0d1411] pb-16 pt-16 md:pb-24 md:pt-24">
-          <div className="container-x">
-            <div className="grid gap-10 border-b border-[#f2ecdf]/10 pb-14 md:grid-cols-12 md:items-end md:pb-16">
-              <Reveal className="md:col-span-8">
-                <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
-                  <span className="h-px w-8 bg-[#c9a66f]/70" aria-hidden />
-                  {settings.name} · {settings.city || "Madrid"}
-                </p>
-                <p className="mt-6 max-w-[22ch] font-display text-[clamp(2.2rem,4.5vw,4.25rem)] leading-[1.04] tracking-[-0.035em] text-[#f2ecdf]">
-                  Una casa de comidas contemporánea donde el producto manda y{" "}
-                  <em className="italic text-[#e8dcc4]">el fuego acompaña.</em>
-                </p>
-              </Reveal>
-              <Reveal className="md:col-span-4 md:justify-self-end" delay={0.12}>
-                <dl className="grid w-full grid-cols-2 gap-x-8 gap-y-6 md:max-w-[19rem]">
-                  <div>
-                    <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[#c9a66f]">
-                      Plazas
-                    </dt>
-                    <dd className="mt-2 font-display text-[2.8rem] leading-none text-[#f2ecdf]">
-                      {activeSeats}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[#c9a66f]">
-                      Espacios
-                    </dt>
-                    <dd className="mt-2 font-display text-[2.8rem] leading-none text-[#f2ecdf]">
-                      {areas.length}
-                    </dd>
-                  </div>
-                  <div className="col-span-2 border-t border-[#f2ecdf]/10 pt-4">
-                    <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[#c9a66f]">
-                      Cocina
-                    </dt>
-                    <dd className="mt-2 text-sm leading-relaxed text-[#f2ecdf]/55">
-                      Mediterránea de temporada, brasa de encina y obrador propio.
-                    </dd>
-                  </div>
-                </dl>
-              </Reveal>
+        {/* 01 — Reserva (primero en la página) */}
+        <section id="reserva" className="relative scroll-mt-20 bg-[#0e0c0a]">
+          <div className="relative overflow-hidden bg-[#d9472b] text-[#0e0c0a]">
+            <div
+              className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border border-[#0e0c0a]/15"
+              aria-hidden
+            />
+            <div
+              className="pointer-events-none absolute -right-6 -top-16 h-[260px] w-[260px] rounded-full border border-[#0e0c0a]/15"
+              aria-hidden
+            />
+            <div className="container-x relative z-10 pb-10 pt-11 md:pb-12 md:pt-14">
+              <div className="flex items-center justify-between gap-4 border-b border-[#0e0c0a]/25 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#0e0c0a]/75">
+                <span>01 — Reserva</span>
+                <span className="text-right">Elija día, pase y mesa</span>
+              </div>
+              <div className="mt-8 grid items-end gap-7 lg:grid-cols-12">
+                <div className="lg:col-span-7">
+                  <h2 className="font-display text-[clamp(3rem,6.6vw,6.2rem)] font-normal leading-[0.9] tracking-[-0.05em] text-[#0e0c0a]">
+                    Reserve su mesa<span className="text-[#fff6ee]">.</span>
+                  </h2>
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="max-w-md text-[0.96rem] leading-[1.7] text-[#0e0c0a]/78">
+                    Siete pasos y menos de un minuto. Elija el día, el pase y su grupo; después la
+                    mesa exacta en el plano real del salón.
+                  </p>
+                  <p className="mt-3 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0e0c0a]/65">
+                    Confirmación inmediata · Sin pago online · Sin tarjeta
+                  </p>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <div className="nagi-booking relative bg-[#0e0c0a] text-[#efe7db]">
+            <BookingWizard settings={settings} periods={periods} mode="home" />
           </div>
         </section>
 
-        {/* Historia */}
+        {/* 02 — La carta */}
+        <HomeMenu categories={categories} items={items} currency={settings.currency || "EUR"} />
+
+        {/* 03 — La casa */}
         <section
           id="historia"
-          className="grain relative scroll-mt-24 overflow-hidden bg-[#0b110e] py-20 text-[#f2ecdf] md:py-28 lg:py-32"
+          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
-          <div
-            className="pointer-events-none absolute -right-44 top-10 h-[560px] w-[560px] rounded-full border border-[#f2ecdf]/[0.06]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-20 top-32 h-[380px] w-[380px] rounded-full border border-[#c9a66f]/[0.12]"
-            aria-hidden
-          />
-          <div className="container-x relative z-10 grid items-center gap-16 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="relative lg:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] bg-[#141d17] ring-1 ring-inset ring-white/[0.06]">
-                <Image
-                  src="/images/story.jpg"
-                  alt="Manos picando hierbas frescas sobre una tabla de madera"
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050908]/55 via-transparent to-transparent" />
-                <p className="absolute bottom-6 left-6 max-w-[62%] font-display text-[1.15rem] italic leading-snug text-[#f2ecdf]/85">
-                  Hierbas del huerto, al momento.
-                </p>
-              </div>
-              <div className="absolute -bottom-8 right-4 hidden w-56 rounded-[22px] bg-[#eee7d9] p-5 text-[#111813] shadow-[0_28px_70px_-28px_rgba(0,0,0,0.9)] sm:block lg:-right-9">
-                <p className="font-display text-[2.55rem] leading-none tracking-[-0.03em]">
-                  {toRoman(currentYear)}
-                </p>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#111813]/60">
-                  el año en que decidimos cocinar despacio.
-                </p>
-              </div>
+          <div className="container-x">
+            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              <span>03 — La casa</span>
+              <span className="text-right">{shortAddress || `Casa Umbría · ${currentYear}`}</span>
+            </div>
+
+            <Reveal>
+              <h2 className="mt-12 max-w-[22ch] font-display text-[clamp(2.7rem,5.8vw,5.8rem)] font-normal leading-[1.02] tracking-[-0.045em]">
+                <span className="block text-[#efe7db]">
+                  {settings.story_title || "Nacimos para cocinar despacio."}
+                </span>
+                <span className="mt-1 block text-[#efe7db]/38">{settings.tagline}</span>
+              </h2>
             </Reveal>
 
-            <div className="lg:col-span-6 lg:col-start-7">
-              <Reveal>
-                <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
-                  <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                    I.
-                  </span>
-                  Nuestra historia
-                </p>
-                <h2 className="mt-5 font-display text-[clamp(2.5rem,4.8vw,4.6rem)] leading-[0.98] tracking-[-0.04em] text-[#f2ecdf]">
-                  {settings.story_title || "Nacimos para cocinar despacio."}
-                </h2>
+            <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
+              <Reveal className="grid grid-cols-1 gap-5 sm:grid-cols-12 lg:col-span-7">
+                <figure className="sm:col-span-7">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#17130f]">
+                    <Image
+                      src="/images/story.jpg"
+                      alt="Manos picando hierbas frescas sobre una tabla de madera"
+                      fill
+                      sizes="(min-width: 1024px) 34vw, (min-width: 640px) 55vw, 100vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a]/45 via-transparent to-transparent" />
+                  </div>
+                  <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-[0.7rem] text-[#efe7db]/50">
+                    <span>La cocina, cada mañana</span>
+                    <span>Casa Umbría</span>
+                  </figcaption>
+                </figure>
+                <figure className="sm:col-span-5 sm:pt-24">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#17130f] sm:aspect-[4/5]">
+                    <Image
+                      src="/images/market.jpg"
+                      alt="Pescado fresco del día sobre hielo"
+                      fill
+                      sizes="(min-width: 1024px) 24vw, (min-width: 640px) 38vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-[0.7rem] text-[#efe7db]/50">
+                    <span>Producto de mercado</span>
+                    <span>Temporada</span>
+                  </figcaption>
+                </figure>
               </Reveal>
-              <Reveal delay={0.1}>
-                <div className="mt-7 space-y-5 text-[1rem] leading-[1.85] text-[#f2ecdf]/62">
-                  {storyParagraphs.map((paragraph) => (
-                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                  ))}
-                </div>
-              </Reveal>
-              {settings.philosophy && (
-                <Reveal delay={0.16}>
-                  <blockquote className="mt-9 border-l border-[#c9a66f]/70 pl-6">
-                    <p className="font-display text-[1.5rem] italic leading-[1.38] text-[#e8dcc4] md:text-[1.72rem]">
-                      {settings.philosophy}
-                    </p>
-                  </blockquote>
-                </Reveal>
-              )}
-              <Reveal delay={0.2}>
-                <Link
-                  href="/carta"
-                  className="mt-9 inline-flex min-h-[3.1rem] items-center gap-2 rounded-full bg-[#f2ecdf] px-6 text-[0.8rem] font-semibold tracking-[0.02em] text-[#0d1411] transition-colors duration-300 hover:bg-white"
-                >
-                  Descubrir la carta
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </Reveal>
-            </div>
-          </div>
-        </section>
 
-        {/* Experiencia */}
-        <section
-          id="experiencia"
-          className="relative scroll-mt-24 overflow-hidden bg-[#0d1411] py-20 text-[#f2ecdf] md:py-28 lg:py-32"
-        >
-          <div className="container-x relative z-10">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-              <Reveal className="lg:col-span-7">
-                <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
-                  <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                    II.
-                  </span>
-                  La experiencia
-                </p>
-                <h2 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,4.8vw,4.6rem)] leading-[0.98] tracking-[-0.04em] text-[#f2ecdf]">
-                  Tres gestos sencillos, una comida que{" "}
-                  <em className="italic text-[#e8dcc4]">se recuerda.</em>
-                </h2>
-              </Reveal>
-              <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
-                <p className="text-[0.96rem] leading-[1.8] text-[#f2ecdf]/58">
-                  No hay grandes artificios. Hay una buena brasa, producto elegido con criterio
-                  y una sala que se toma su tiempo para que cada mesa encuentre su ritmo.
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="mt-14 grid gap-x-7 gap-y-12 md:grid-cols-3 lg:gap-x-9">
-              {CHAPTERS.map((chapter, index) => (
-                <Reveal key={chapter.number} delay={index * 0.08} className={index === 1 ? "md:mt-10" : undefined}>
-                  <article className="group">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[26px] bg-[#141d17] ring-1 ring-inset ring-white/[0.06]">
-                      <Image
-                        src={chapter.image}
-                        alt={chapter.alt}
-                        fill
-                        sizes="(min-width: 768px) 31vw, 100vw"
-                        className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050908]/85 via-[#050908]/10 to-transparent" />
-                      <span className="absolute left-5 top-5 flex h-10 min-w-10 items-center justify-center rounded-full border border-[#f2ecdf]/20 bg-[#0d1411]/45 px-3 font-display text-[0.95rem] italic text-[#f2ecdf] backdrop-blur-sm">
-                        {chapter.numeral}
-                      </span>
-                      <h3 className="absolute bottom-6 left-6 right-6 font-display text-[2.15rem] leading-none tracking-[-0.025em] text-[#f2ecdf] md:text-[2.35rem]">
-                        {chapter.title}
-                      </h3>
-                    </div>
-                    <p className="mt-5 max-w-[34ch] text-[0.93rem] leading-[1.8] text-[#f2ecdf]/55">
-                      {chapter.text}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Platos destacados */}
-        <section className="relative overflow-hidden bg-[#eee7d9] py-20 text-[#111813] md:py-28 lg:py-32">
-          <div className="container-x">
-            <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
-              <Reveal className="max-w-2xl">
-                <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#8d6b3d]">
-                  <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                    III.
-                  </span>
-                  De la carta
-                </p>
-                <h2 className="mt-5 font-display text-[clamp(2.5rem,4.8vw,4.6rem)] leading-[0.98] tracking-[-0.04em] text-[#111813]">
-                  Platos que cuentan <em className="italic text-[#5f4f3c]">quiénes somos.</em>
-                </h2>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <Link
-                  href="/carta"
-                  className="inline-flex min-h-[3.1rem] items-center gap-2 rounded-full bg-[#111813] px-6 text-[0.8rem] font-semibold tracking-[0.02em] text-[#f2ecdf] transition-colors duration-300 hover:bg-[#223026]"
-                >
-                  Ver toda la carta
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </Reveal>
-            </div>
-
-            {featured.length > 0 && (
-              <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
-                <Reveal className="lg:col-span-7">
-                  <FeaturedLarge
-                    item={featured[0]}
-                    categoryName={categoryMap.get(featured[0].category_id)?.name}
-                    currency={currency}
-                  />
-                </Reveal>
-                <div className="lg:col-span-5">
-                  <div className="divide-y divide-[#111813]/12">
-                    {featured.slice(1).map((item, index) => (
-                      <Reveal key={item.id} delay={0.1 + index * 0.08}>
-                        <FeaturedSmall
-                          item={item}
-                          categoryName={categoryMap.get(item.category_id)?.name}
-                          currency={currency}
-                        />
-                      </Reveal>
+              <div className="lg:col-span-4 lg:col-start-9 lg:pt-10">
+                <Reveal delay={0.08}>
+                  <div className="space-y-5 text-[0.95rem] leading-[1.85] text-[#efe7db]/62">
+                    {storyParagraphs.map((paragraph) => (
+                      <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                     ))}
                   </div>
-                  <Reveal delay={0.24}>
-                    <div className="mt-6 flex items-center gap-4 border-t border-[#111813]/12 pt-7">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#111813]/20 text-[#111813]">
-                        <UtensilsCrossed className="h-4.5 w-4.5" aria-hidden />
-                      </span>
-                      <p className="text-sm leading-relaxed text-[#111813]/58">
-                        La carta cambia con la temporada.{" "}
-                        <Link
-                          href="/carta"
-                          className="font-semibold text-[#111813] underline decoration-[#8d6b3d] underline-offset-4"
-                        >
-                          Consulta platos, ingredientes y disponibilidad.
-                        </Link>
+                </Reveal>
+                {settings.philosophy && (
+                  <Reveal delay={0.14}>
+                    <blockquote className="mt-8 border-l-2 border-[#d9472b] pl-5">
+                      <p className="font-display text-[1.42rem] leading-[1.4] text-[#efe7db]">
+                        {settings.philosophy}
                       </p>
-                    </div>
+                    </blockquote>
                   </Reveal>
-                </div>
+                )}
+                <Reveal delay={0.2}>
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <a
+                      href="#reserva"
+                      className="inline-flex items-center gap-2 bg-[#d9472b] px-5 py-3 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
+                    >
+                      Reservar una mesa
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    </a>
+                    <Link
+                      href="/carta"
+                      className="inline-flex items-center gap-2 border-b border-[#efe7db]/35 pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
+                    >
+                      La carta completa
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    </Link>
+                  </div>
+                </Reveal>
               </div>
-            )}
+            </div>
           </div>
         </section>
 
-        {/* Chef */}
+        {/* 04 — El chef */}
         <section
           id="chef"
-          className="grain relative scroll-mt-24 overflow-hidden bg-[#0d1411] py-20 text-[#f2ecdf] md:py-28 lg:py-32"
+          className="relative scroll-mt-20 overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] text-[#efe7db]"
         >
-          <div
-            className="pointer-events-none absolute -left-40 bottom-0 h-[460px] w-[460px] rounded-full border border-[#f2ecdf]/[0.05]"
-            aria-hidden
-          />
-          <div className="container-x relative z-10 grid items-center gap-16 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <Reveal>
-                <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
-                  <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                    IV.
-                  </span>
-                  La selección del chef
-                </p>
-                <h2 className="mt-5 font-display text-[clamp(2.9rem,5.2vw,5rem)] leading-[0.94] tracking-[-0.045em] text-[#f2ecdf]">
-                  {chefNameLead}{" "}
-                  <em className="italic text-[#e8dcc4]">{chefNameTail}</em>
-                </h2>
-                <p className="mt-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
+          <div className="grid lg:grid-cols-12">
+            <div className="relative min-h-[360px] sm:min-h-[460px] lg:col-span-5 lg:min-h-[680px]">
+              <Image
+                src={settings.chef_image_url || "/images/chef.jpg"}
+                alt={`${chefName} trabajando en cocina`}
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a] via-[#0e0c0a]/10 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0e0c0a]" />
+            </div>
+            <div className="flex flex-col justify-center px-5 py-14 sm:px-10 md:px-14 lg:col-span-7 lg:py-24 lg:pl-14 lg:pr-[max(2.5rem,calc((100vw-1440px)/2+3.75rem))]">
+              <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+                <span>04 — El chef</span>
+                <span className="text-right text-[#e2684d]">
                   {settings.chef_role || "Chef ejecutivo"}
-                </p>
+                </span>
+              </div>
+
+              <Reveal>
+                <blockquote className="mt-9">
+                  <Quote className="h-6 w-6 text-[#d9472b]" aria-hidden />
+                  <p className="mt-5 max-w-[18ch] font-display text-[clamp(2.3rem,4.4vw,4.3rem)] font-normal leading-[1.06] tracking-[-0.035em] text-[#efe7db]">
+                    “{settings.chef_quote || "La técnica sirve para no olvidar el sabor de casa."}”
+                  </p>
+                  <footer className="mt-8 flex items-center gap-3 text-[0.66rem] font-medium tracking-[0.04em] text-[#efe7db]/55">
+                    <span className="h-px w-8 bg-[#efe7db]/35" aria-hidden />
+                    {chefName}, chef
+                  </footer>
+                </blockquote>
               </Reveal>
+
               <Reveal delay={0.1}>
-                <p className="mt-7 max-w-xl text-[1rem] leading-[1.85] text-[#f2ecdf]/62">
+                <p className="mt-8 max-w-xl text-[0.95rem] leading-[1.85] text-[#efe7db]/55">
                   {settings.chef_bio}
                 </p>
               </Reveal>
-              {settings.chef_quote && (
-                <Reveal delay={0.16}>
-                  <blockquote className="relative mt-9 max-w-xl border-t border-[#f2ecdf]/10 pt-8">
-                    <Quote className="mb-4 h-5 w-5 text-[#c9a66f]" aria-hidden />
-                    <p className="font-display text-[1.75rem] italic leading-[1.32] text-[#e8dcc4] md:text-[2.1rem]">
-                      “{settings.chef_quote}”
-                    </p>
-                    <footer className="mt-5 flex items-center gap-3 text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#f2ecdf]/45">
-                      <span className="h-px w-7 bg-[#c9a66f]" aria-hidden />
-                      {chefName}
-                    </footer>
-                  </blockquote>
-                </Reveal>
-              )}
-              <Reveal delay={0.2}>
+
+              <Reveal delay={0.16}>
                 <Link
                   href="/carta"
-                  className="link-line mt-9 text-[0.8rem] text-[#e8dcc4] hover:text-[#f2ecdf]"
+                  className="mt-8 inline-flex items-center gap-2 self-start border-b border-[#efe7db]/35 pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
                 >
                   Ver su selección en la carta
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                 </Link>
               </Reveal>
             </div>
+          </div>
+        </section>
 
-            <Reveal className="relative mx-auto w-full max-w-[440px] lg:col-span-5 lg:col-start-8" delay={0.08}>
-              <div
-                className="pointer-events-none absolute -inset-4 rounded-t-[999px] rounded-b-[36px] border border-[#c9a66f]/25"
-                aria-hidden
-              />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[30px] bg-[#141d17] ring-1 ring-inset ring-white/[0.06]">
-                <Image
-                  src={settings.chef_image_url || "/images/chef.jpg"}
-                  alt={`${chefName} trabajando en cocina`}
-                  fill
-                  sizes="(min-width: 1024px) 38vw, 100vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050908]/75 via-transparent to-transparent" />
-                <div className="absolute inset-x-7 bottom-7 flex items-end justify-between gap-3 border-t border-[#f2ecdf]/20 pt-4">
-                  <span className="font-display text-[1.3rem] leading-tight text-[#f2ecdf]">
-                    {chefName}
-                  </span>
-                  <span className="text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-[#f2ecdf]/60">
-                    {settings.name}
-                  </span>
-                </div>
+        {/* 05 — Los espacios */}
+        <section
+          id="ambiente"
+          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
+        >
+          <div className="container-x">
+            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              <span>05 — Los espacios</span>
+              <span className="text-right">Salón · Mirador · Terraza · Reservado</span>
+            </div>
+
+            <div className="mt-12 grid items-end gap-8 lg:grid-cols-12">
+              <Reveal className="lg:col-span-7">
+                <h2 className="font-display text-[clamp(2.7rem,5.8vw,5.8rem)] font-normal leading-[0.98] tracking-[-0.045em]">
+                  <span className="block text-[#efe7db]">Cuatro ambientes,</span>
+                  <span className="block text-[#efe7db]/38">una misma calma.</span>
+                </h2>
+              </Reveal>
+              <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.08}>
+                <p className="text-[0.95rem] leading-[1.8] text-[#efe7db]/60">
+                  Elija dónde quiere sentarse: junto al ventanal del jardín, en el mirador
+                  acristalado, bajo la pérgola de la terraza o en nuestro salón reservado. Cada
+                  rincón tiene su propio carácter y todos comparten la misma mesa.
+                </p>
+                <p className="mt-4 text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#e2684d]">
+                  {settings.room_capacity} plazas · {areas.length} espacios
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {areas.map((area, index) => {
+                const image = AREA_IMAGES[index % AREA_IMAGES.length];
+                return (
+                  <Reveal key={area.id} delay={0.05 * index}>
+                    <article className="group">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-[#17130f]">
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          fill
+                          sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
+                          className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                        />
+                        <span className="absolute left-3 top-3 bg-[#0e0c0a]/70 px-2.5 py-1 font-display text-[0.72rem] text-[#efe7db] backdrop-blur-sm">
+                          0{index + 1}
+                        </span>
+                      </div>
+                      <div className="mt-5 flex items-baseline justify-between gap-3 border-b border-[#efe7db]/15 pb-3">
+                        <h3 className="font-sans text-[1.15rem] font-medium tracking-[-0.01em] text-[#efe7db]">
+                          {area.name}
+                        </h3>
+                        <span className="shrink-0 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-[#efe7db]/40">
+                          {area.features[0] ? FEATURE_LABELS[area.features[0]] || area.features[0] : "Casa"}
+                        </span>
+                      </div>
+                      <p className="mt-3 text-[0.86rem] leading-[1.7] text-[#a39a8d]">
+                        {area.description}
+                      </p>
+                      {area.features.length > 1 && (
+                        <p className="mt-3 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-[#e2684d]/85">
+                          {area.features
+                            .slice(0, 3)
+                            .map((feature) => FEATURE_LABELS[feature] || feature)
+                            .join(" · ")}
+                        </p>
+                      )}
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            <Reveal delay={0.12}>
+              <div className="mt-12 flex justify-center">
+                <a
+                  href="#reserva"
+                  className="inline-flex items-center gap-2 bg-[#efe7db] px-6 py-3.5 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#0e0c0a] transition-colors hover:bg-[#d9472b] hover:text-[#fff7ef]"
+                >
+                  Elegir mi mesa en el plano
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </a>
               </div>
             </Reveal>
           </div>
         </section>
 
-        {/* Galería */}
+        {/* 06 — La galería */}
         <section
           id="galeria"
-          className="scroll-mt-24 bg-[#0b110e] py-20 text-[#f2ecdf] md:py-28 lg:py-32"
+          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
-            <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              <span>06 — La galería</span>
+              <span className="text-right">Un paseo por la casa</span>
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-12 md:items-end">
               <Reveal className="md:col-span-7">
-                <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
-                  <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                    V.
-                  </span>
-                  Un paseo por la casa
-                </p>
-                <h2 className="mt-5 font-display text-[clamp(2.5rem,4.8vw,4.6rem)] leading-[0.98] tracking-[-0.04em] text-[#f2ecdf]">
-                  Luz, madera y <em className="italic text-[#e8dcc4]">fuego.</em>
+                <h2 className="font-display text-[clamp(2.7rem,5.8vw,5.8rem)] font-normal leading-[0.98] tracking-[-0.045em]">
+                  <span className="block text-[#efe7db]">Luz, madera</span>
+                  <span className="block text-[#efe7db]/38">y fuego.</span>
                 </h2>
               </Reveal>
-              <Reveal className="md:col-span-4 md:col-start-9" delay={0.1}>
-                <p className="text-[0.95rem] leading-[1.8] text-[#f2ecdf]/58">
+              <Reveal className="md:col-span-4 md:col-start-9" delay={0.08}>
+                <p className="text-[0.93rem] leading-[1.8] text-[#efe7db]/58">
                   Instantáneas de un servicio cualquiera: la terraza al caer la tarde, la cocina
                   encendida y la mesa que se alarga.
                 </p>
@@ -556,129 +437,45 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           </div>
         </section>
 
-        {/* Ambiente */}
-        <section
-          id="ambiente"
-          className="relative scroll-mt-24 overflow-hidden bg-[#0d1411] py-20 text-[#f2ecdf] md:py-28 lg:py-32"
-        >
-          <div className="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-14">
-            <Reveal className="relative pb-14 pr-8 lg:col-span-6 lg:pb-16">
-              <div className="relative aspect-[4/3] w-[88%] overflow-hidden rounded-[28px] bg-[#141d17] ring-1 ring-inset ring-white/[0.06]">
-                <Image
-                  src="/images/interior-window.jpg"
-                  alt="Comedor de Casa Umbría junto a los ventanales"
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 85vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute bottom-0 right-0 aspect-[4/3] w-[52%] overflow-hidden rounded-[24px] border-[6px] border-[#0d1411] bg-[#141d17] shadow-[0_32px_80px_-28px_rgba(0,0,0,0.95)]">
-                <Image
-                  src="/images/interior-terrace.jpg"
-                  alt="Terraza de Casa Umbría con vistas"
-                  fill
-                  sizes="(min-width: 1024px) 26vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-
-            <div className="lg:col-span-5 lg:col-start-8">
-              <Reveal>
-                <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
-                  <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                    VI.
-                  </span>
-                  El espacio
-                </p>
-                <h2 className="mt-5 font-display text-[clamp(2.5rem,4.8vw,4.4rem)] leading-[0.98] tracking-[-0.04em] text-[#f2ecdf]">
-                  Cuatro ambientes, una misma <em className="italic text-[#e8dcc4]">calma.</em>
-                </h2>
-                <p className="mt-6 text-[1rem] leading-[1.85] text-[#f2ecdf]/62">
-                  Elija dónde quiere sentarse: junto al ventanal del jardín, en el mirador
-                  acristalado, bajo la pérgola de la terraza o en nuestro salón reservado. Cada
-                  rincón tiene su propio carácter y todos comparten la misma mesa.
-                </p>
-              </Reveal>
-
-              <div className="mt-9 divide-y divide-[#f2ecdf]/10 border-y border-[#f2ecdf]/10">
-                {areas.map((area, index) => (
-                  <Reveal key={area.id} delay={0.06 * index}>
-                    <div className="grid grid-cols-[2.2rem_1fr] gap-3 py-5">
-                      <span className="pt-1.5 font-display text-[0.95rem] italic text-[#c9a66f]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h3 className="font-display text-[1.5rem] leading-tight text-[#f2ecdf]">
-                            {area.name}
-                          </h3>
-                          <span className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[#c9a66f]/80">
-                            {area.features.slice(0, 2).map((f) => FEATURE_LABELS[f] || f).join(" · ")}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#f2ecdf]/52">
-                          {area.description}
-                        </p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-
-              <Reveal delay={0.15}>
-                <Link
-                  href="/reservar"
-                  className="mt-9 inline-flex min-h-[3.2rem] items-center gap-2 rounded-full bg-[#f2ecdf] px-7 text-[0.8rem] font-semibold tracking-[0.02em] text-[#0d1411] transition-colors duration-300 hover:bg-white"
-                >
-                  Elegir mi mesa en el plano
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* Visita: ubicación y horarios */}
+        {/* 07 — Visita */}
         <section
           id="visita"
-          className="scroll-mt-24 bg-[#0b110e] py-20 text-[#f2ecdf] md:py-28 lg:py-32"
+          className="scroll-mt-20 border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div className="container-x">
-            <div className="grid gap-14 lg:grid-cols-12 lg:gap-14">
+            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              <span>07 — Visita</span>
+              <span className="text-right">{shortAddress || `Centro de ${settings.city || "Madrid"}`}</span>
+            </div>
+
+            <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
                 <Reveal>
-                  <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#c9a66f]">
-                    <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                      VII.
-                    </span>
-                    Visita
-                  </p>
-                  <h2 className="mt-5 max-w-[14ch] font-display text-[clamp(2.5rem,4.8vw,4.5rem)] leading-[0.98] tracking-[-0.04em] text-[#f2ecdf]">
-                    Le esperamos en el centro de{" "}
-                    <em className="italic text-[#e8dcc4]">{settings.city || "Madrid"}.</em>
+                  <h2 className="max-w-[14ch] font-display text-[clamp(2.7rem,5.2vw,5rem)] font-normal leading-[1.02] tracking-[-0.045em]">
+                    <span className="text-[#efe7db]">Le esperamos en el centro de</span>{" "}
+                    <span className="text-[#efe7db]/38">{settings.city || "Madrid"}.</span>
                   </h2>
-                  <p className="mt-6 max-w-lg text-[1rem] leading-[1.85] text-[#f2ecdf]/62">
+                  <p className="mt-6 max-w-lg text-[0.96rem] leading-[1.85] text-[#efe7db]/60">
                     A pocos minutos de la Puerta de Alcalá, en una casa de paredes gruesas y luz
                     tamizada. Si viene en metro, la estación de Banco de España queda a cinco
                     minutos a pie.
                   </p>
                 </Reveal>
 
-                <Reveal delay={0.1} className="mt-8">
-                  <ul className="space-y-4 text-[0.95rem]">
+                <Reveal delay={0.08} className="mt-8">
+                  <ul className="space-y-4 text-[0.93rem]">
                     {fullAddress && (
                       <li className="flex gap-3">
-                        <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#c9a66f]" aria-hidden />
-                        <span className="text-[#f2ecdf]/78">{fullAddress}</span>
+                        <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#e2684d]" aria-hidden />
+                        <span className="text-[#efe7db]/80">{fullAddress}</span>
                       </li>
                     )}
                     {settings.phone && (
                       <li className="flex gap-3">
-                        <Phone className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#c9a66f]" aria-hidden />
+                        <Phone className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#e2684d]" aria-hidden />
                         <a
                           href={`tel:${settings.phone.replace(/\s/g, "")}`}
-                          className="text-[#f2ecdf]/78 transition-colors hover:text-[#f2ecdf]"
+                          className="text-[#efe7db]/80 transition-colors hover:text-[#efe7db]"
                         >
                           {settings.phone}
                         </a>
@@ -686,10 +483,10 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                     )}
                     {settings.email && (
                       <li className="flex gap-3">
-                        <Mail className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#c9a66f]" aria-hidden />
+                        <Mail className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#e2684d]" aria-hidden />
                         <a
                           href={`mailto:${settings.email}`}
-                          className="text-[#f2ecdf]/78 transition-colors hover:text-[#f2ecdf]"
+                          className="text-[#efe7db]/80 transition-colors hover:text-[#efe7db]"
                         >
                           {settings.email}
                         </a>
@@ -701,327 +498,203 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                       href={settings.maps_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-8 inline-flex min-h-[3.1rem] items-center gap-2 rounded-full border border-[#f2ecdf]/25 px-6 text-[0.8rem] font-semibold tracking-[0.02em] text-[#f2ecdf] transition-colors duration-300 hover:border-[#f2ecdf]/60 hover:bg-white/[0.05]"
+                      className="mt-8 inline-flex items-center gap-2 border border-[#efe7db]/30 px-5 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef]"
                     >
                       Abrir en Google Maps
-                      <ArrowUpRight className="h-4 w-4" aria-hidden />
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                     </a>
                   )}
                 </Reveal>
 
-                <Reveal delay={0.16} className="mt-10">
-                  <div className="overflow-hidden rounded-[26px]">
+                <Reveal delay={0.14} className="mt-10">
+                  <div className="overflow-hidden">
                     <MapIllustration name={settings.name} city={settings.city} tone="dark" />
                   </div>
                 </Reveal>
               </div>
 
               <div className="lg:col-span-5 lg:col-start-8">
-                <Reveal className="lg:sticky lg:top-28">
-                  <div className="rounded-[28px] bg-[#eee7d9] p-6 text-[#111813] shadow-[0_36px_90px_-40px_rgba(0,0,0,0.9)] sm:p-8">
-                    <div className="flex items-center justify-between gap-4 border-b border-[#111813]/10 pb-6">
-                      <div>
-                        <p className="text-[0.64rem] font-semibold uppercase tracking-[0.22em] text-[#8d6b3d]">
-                          Horarios
-                        </p>
-                        <h3 className="mt-2 font-display text-[2.25rem] leading-none tracking-[-0.03em] text-[#111813]">
-                          Nuestras horas
-                        </h3>
-                      </div>
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#111813]/15 text-[#111813]">
-                        <Clock className="h-5 w-5" aria-hidden />
-                      </span>
+                <Reveal>
+                  <div className="flex items-end justify-between gap-4 border-b border-[#efe7db]/10 pb-5">
+                    <div>
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#e2684d]">
+                        Horarios
+                      </p>
+                      <h2 className="mt-2 font-display text-[2.35rem] leading-none tracking-[-0.035em] text-[#efe7db]">
+                        Nuestras horas
+                      </h2>
                     </div>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#efe7db]/20 text-[#efe7db]">
+                      <Clock className="h-4.5 w-4.5" aria-hidden />
+                    </span>
+                  </div>
 
-                    <dl className="divide-y divide-[#111813]/10">
-                      {weekly.map(({ day, periods: dayPeriods }) => {
-                        const isToday = day === today.dayOfWeek;
-                        return (
-                          <div
-                            key={day}
-                            className={`flex items-start justify-between gap-5 py-3.5 ${
-                              isToday ? "-mx-3 rounded-[14px] bg-[#111813]/[0.055] px-3" : ""
+                  <dl className="divide-y divide-[#efe7db]/10 border-b border-[#efe7db]/10">
+                    {weekly.map(({ day, periods: dayPeriods }) => {
+                      const isToday = day === today.dayOfWeek;
+                      return (
+                        <div
+                          key={day}
+                          className={`flex items-start justify-between gap-5 py-3.5 text-sm ${
+                            isToday
+                              ? "-mx-4 bg-[#d9472b] px-4 text-[#0e0c0a]"
+                              : "text-[#efe7db]"
+                          }`}
+                        >
+                          <dt className="flex items-center gap-2 font-medium">
+                            {DAY_NAMES[day]}
+                            {isToday && (
+                              <span className="text-[0.56rem] font-semibold uppercase tracking-[0.16em]">
+                                Hoy
+                              </span>
+                            )}
+                          </dt>
+                          <dd
+                            className={`text-right text-sm tabular-nums ${
+                              isToday ? "text-[#0e0c0a]/80" : "text-[#efe7db]/60"
                             }`}
                           >
-                            <dt className="flex items-center gap-2 text-sm font-medium text-[#111813]">
-                              {isToday && <span className="h-1.5 w-1.5 rounded-full bg-[#8d6b3d]" aria-hidden />}
-                              {DAY_NAMES[day]}
-                              {isToday && (
-                                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-[#8d6b3d]">
-                                  Hoy
-                                </span>
-                              )}
-                            </dt>
-                            <dd className="text-right text-sm tabular-nums text-[#111813]/68">
-                              {dayPeriods.length === 0 ? (
-                                <span className="text-[#111813]/38">Cerrado</span>
-                              ) : (
-                                dayPeriods.map((period) => (
-                                  <span key={period.id} className="block">
-                                    {formatTimeRange(period.open_time, period.close_time)}
-                                    <span className="ml-2 hidden text-[0.64rem] uppercase tracking-[0.12em] text-[#111813]/45 sm:inline">
-                                      {period.label}
-                                    </span>
+                            {dayPeriods.length === 0 ? (
+                              <span className={isToday ? "text-[#0e0c0a]/65" : "text-[#efe7db]/35"}>
+                                Cerrado
+                              </span>
+                            ) : (
+                              dayPeriods.map((period) => (
+                                <span key={period.id} className="block">
+                                  {formatTimeRange(period.open_time, period.close_time)}
+                                  <span
+                                    className={`ml-2 hidden text-[0.6rem] uppercase tracking-[0.12em] sm:inline ${
+                                      isToday ? "text-[#0e0c0a]/60" : "text-[#efe7db]/35"
+                                    }`}
+                                  >
+                                    {period.label}
                                   </span>
-                                ))
-                              )}
-                            </dd>
-                          </div>
-                        );
-                      })}
-                    </dl>
+                                </span>
+                              ))
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
 
-                    {settings.cancellation_policy && (
-                      <p className="mt-5 border-t border-[#111813]/10 pt-5 text-xs leading-relaxed text-[#111813]/55">
-                        {settings.cancellation_policy}
-                      </p>
-                    )}
+                  {settings.cancellation_policy && (
+                    <p className="mt-5 text-xs leading-relaxed text-[#efe7db]/45">
+                      {settings.cancellation_policy}
+                    </p>
+                  )}
 
-                    <Link
-                      href="/reservar"
-                      className="mt-6 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-full bg-[#111813] px-7 text-[0.8rem] font-semibold tracking-[0.02em] text-[#f2ecdf] transition-colors duration-300 hover:bg-[#223026]"
-                    >
-                      Reservar una mesa
-                      <ArrowRight className="h-4 w-4" aria-hidden />
-                    </Link>
-                  </div>
+                  <a
+                    href="#reserva"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
+                  >
+                    Reservar una mesa
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
                 </Reveal>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Contacto / CTA final */}
+        {/* 08 — Hablemos */}
         <section
           id="contacto"
-          className="relative scroll-mt-24 overflow-hidden bg-[#eee7d9] py-20 text-[#111813] md:py-28 lg:py-32"
+          className="relative scroll-mt-20 overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
           <div
-            className="pointer-events-none absolute -right-36 -top-44 h-[520px] w-[520px] rounded-full border border-[#111813]/[0.07]"
+            className="pointer-events-none absolute -right-32 -top-40 h-[500px] w-[500px] rounded-full border border-[#efe7db]/[0.06]"
             aria-hidden
           />
-          <div
-            className="pointer-events-none absolute -right-12 -top-20 h-[320px] w-[320px] rounded-full border border-[#111813]/[0.07]"
-            aria-hidden
-          />
-          <div className="container-x relative z-10 grid gap-12 lg:grid-cols-12 lg:items-end">
-            <Reveal className="lg:col-span-7">
-              <p className="flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#8d6b3d]">
-                <span className="font-display text-[1.15rem] font-normal italic normal-case tracking-normal">
-                  VIII.
-                </span>
-                Hablemos
-              </p>
-              <h2 className="mt-5 font-display text-[clamp(3rem,6vw,5.8rem)] leading-[0.93] tracking-[-0.045em] text-[#111813]">
-                Su mesa <em className="italic text-[#5f4f3c]">le espera.</em>
-              </h2>
-              <p className="mt-6 max-w-xl text-[1rem] leading-[1.85] text-[#111813]/62">
-                Reserve online en menos de un minuto y elija exactamente dónde quiere sentarse.
-                Si prefiere que le ayudemos, llámenos o escríbanos: nos encanta preparar cada
-                visita con calma.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link
-                  href="/reservar"
-                  className="inline-flex min-h-[3.4rem] items-center justify-center gap-2 rounded-full bg-[#111813] px-8 text-[0.8rem] font-semibold tracking-[0.02em] text-[#f2ecdf] transition-colors duration-300 hover:bg-[#223026]"
-                >
-                  Reservar una mesa
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </Link>
-                {settings.phone && (
-                  <a
-                    href={`tel:${settings.phone.replace(/\s/g, "")}`}
-                    className="inline-flex min-h-[3.4rem] items-center justify-center gap-2 rounded-full border border-[#111813]/25 px-7 text-[0.8rem] font-semibold tracking-[0.02em] text-[#111813] transition-colors duration-300 hover:border-[#111813]/60 hover:bg-[#111813]/[0.04]"
-                  >
-                    <Phone className="h-4 w-4" aria-hidden />
-                    {settings.phone}
-                  </a>
-                )}
-              </div>
-            </Reveal>
+          <div className="container-x relative z-10">
+            <div className="flex items-center justify-between gap-4 border-b border-[#efe7db]/10 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              <span>08 — Hablemos</span>
+              <span className="text-right">Reservas · Celebraciones · Grupos</span>
+            </div>
 
-            <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
-              <div className="space-y-6 border-l border-[#111813]/15 pl-6 text-sm">
-                {settings.email && (
-                  <div>
-                    <p className="text-[0.64rem] font-semibold uppercase tracking-[0.22em] text-[#8d6b3d]">
-                      Email
-                    </p>
+            <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-end">
+              <Reveal className="lg:col-span-7">
+                <h2 className="font-display text-[clamp(3.4rem,7.4vw,7.4rem)] font-normal leading-[0.88] tracking-[-0.05em]">
+                  <span className="block text-[#efe7db]">Su mesa</span>
+                  <span className="block text-[#efe7db]/38">le espera.</span>
+                </h2>
+                <p className="mt-7 max-w-xl text-[0.96rem] leading-[1.85] text-[#efe7db]/60">
+                  Reserve online en menos de un minuto y elija exactamente dónde quiere sentarse.
+                  Si prefiere que le ayudemos, llámenos o escríbanos: nos encanta preparar cada
+                  visita con calma.
+                </p>
+                <div className="mt-9 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#reserva"
+                    className="inline-flex items-center gap-2 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
+                  >
+                    Reservar una mesa
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
+                  {settings.phone && (
                     <a
-                      href={`mailto:${settings.email}`}
-                      className="mt-1.5 block text-[#111813]/80 transition-colors hover:text-[#111813]"
+                      href={`tel:${settings.phone.replace(/\s/g, "")}`}
+                      className="inline-flex items-center gap-2 border border-[#efe7db]/30 px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#efe7db] hover:bg-[#efe7db]/5"
                     >
-                      {settings.email}
+                      <Phone className="h-4 w-4" aria-hidden />
+                      {settings.phone}
                     </a>
-                  </div>
-                )}
-                {settings.whatsapp && (
-                  <div>
-                    <p className="text-[0.64rem] font-semibold uppercase tracking-[0.22em] text-[#8d6b3d]">
-                      WhatsApp
-                    </p>
-                    <a
-                      href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1.5 block text-[#111813]/80 transition-colors hover:text-[#111813]"
-                    >
-                      {settings.phone || settings.whatsapp}
-                    </a>
-                  </div>
-                )}
-                {settings.instagram_url && instagramHandle && (
-                  <div>
-                    <p className="text-[0.64rem] font-semibold uppercase tracking-[0.22em] text-[#8d6b3d]">
-                      Instagram
-                    </p>
-                    <a
-                      href={settings.instagram_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1.5 inline-flex items-center gap-2 text-[#111813]/80 transition-colors hover:text-[#111813]"
-                    >
-                      <InstagramIcon className="h-4 w-4" />
-                      {instagramHandle}
-                    </a>
-                  </div>
-                )}
-              </div>
-            </Reveal>
+                  )}
+                </div>
+              </Reveal>
+
+              <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
+                <div className="space-y-6 border-l border-[#efe7db]/15 pl-6 text-sm">
+                  {settings.email && (
+                    <div>
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#e2684d]">
+                        Email
+                      </p>
+                      <a
+                        href={`mailto:${settings.email}`}
+                        className="mt-1.5 block text-[#efe7db]/85 transition-colors hover:text-[#efe7db]"
+                      >
+                        {settings.email}
+                      </a>
+                    </div>
+                  )}
+                  {settings.whatsapp && (
+                    <div>
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#e2684d]">
+                        WhatsApp
+                      </p>
+                      <a
+                        href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 block text-[#efe7db]/85 transition-colors hover:text-[#efe7db]"
+                      >
+                        {settings.phone || settings.whatsapp}
+                      </a>
+                    </div>
+                  )}
+                  {settings.instagram_url && instagramHandle && (
+                    <div>
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#e2684d]">
+                        Instagram
+                      </p>
+                      <a
+                        href={settings.instagram_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-2 text-[#efe7db]/85 transition-colors hover:text-[#efe7db]"
+                      >
+                        <InstagramIcon className="h-4 w-4" />
+                        {instagramHandle}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </Reveal>
+            </div>
           </div>
         </section>
       </div>
     </>
-  );
-}
-
-function toRoman(year: number) {
-  const map: [number, string][] = [
-    [1000, "M"],
-    [900, "CM"],
-    [500, "D"],
-    [400, "CD"],
-    [100, "C"],
-    [90, "XC"],
-    [50, "L"],
-    [40, "XL"],
-    [10, "X"],
-    [9, "IX"],
-    [5, "V"],
-    [4, "IV"],
-    [1, "I"],
-  ];
-  let n = Math.max(1, Math.floor(year));
-  let out = "";
-  for (const [value, symbol] of map) {
-    while (n >= value) {
-      out += symbol;
-      n -= value;
-    }
-  }
-  return out;
-}
-
-function FeaturedLarge({
-  item,
-  categoryName,
-  currency,
-}: {
-  item: SiteData["items"][number];
-  categoryName?: string;
-  currency: string;
-}) {
-  return (
-    <Link href={`/carta?plato=${item.slug}`} className="group block">
-      <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] bg-[#e2dac9] ring-1 ring-inset ring-[#111813]/[0.06]">
-        {item.image_url && (
-          <Image
-            src={item.image_url}
-            alt={item.name}
-            fill
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050908]/45 via-transparent to-transparent" />
-        <span className="absolute left-5 top-5 flex flex-wrap gap-2">
-          {item.tags.slice(0, 2).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-[#f2ecdf]/20 bg-[#0d1411]/60 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#f2ecdf] backdrop-blur-sm"
-            >
-              {TAG_LABELS[tag]}
-            </span>
-          ))}
-        </span>
-      </div>
-      <div className="mt-6 flex items-start justify-between gap-6">
-        <div>
-          <p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#8d6b3d]">
-            {categoryName || "Carta"}
-          </p>
-          <h3 className="mt-2 font-display text-[clamp(2rem,3.4vw,2.7rem)] leading-[1.03] tracking-[-0.03em] text-[#111813]">
-            {item.name}
-          </h3>
-        </div>
-        <span className="shrink-0 pt-6 font-display text-[1.55rem] leading-none tracking-[-0.02em] text-[#111813]">
-          {formatPrice(item.price_cents, currency)}
-        </span>
-      </div>
-      <p className="mt-3 max-w-xl text-[0.95rem] leading-[1.75] text-[#111813]/60">
-        {item.description}
-      </p>
-      <span className="link-line mt-5 text-[0.8rem] text-[#111813]">
-        Ver el plato
-        <ArrowUpRight className="h-4 w-4" aria-hidden />
-      </span>
-    </Link>
-  );
-}
-
-function FeaturedSmall({
-  item,
-  categoryName,
-  currency,
-}: {
-  item: SiteData["items"][number];
-  categoryName?: string;
-  currency: string;
-}) {
-  return (
-    <Link href={`/carta?plato=${item.slug}`} className="group flex gap-5 py-6 first:pt-1">
-      <div className="relative aspect-square w-[118px] shrink-0 overflow-hidden rounded-[22px] bg-[#e2dac9] ring-1 ring-inset ring-[#111813]/[0.06] sm:w-[150px]">
-        {item.image_url && (
-          <Image
-            src={item.image_url}
-            alt={item.name}
-            fill
-            sizes="150px"
-            className="object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
-          />
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#8d6b3d]">
-            {categoryName || "Carta"}
-          </p>
-          <span className="shrink-0 font-display text-[1.2rem] leading-none text-[#111813]">
-            {formatPrice(item.price_cents, currency)}
-          </span>
-        </div>
-        <h3 className="mt-2 font-display text-[1.45rem] leading-[1.1] tracking-[-0.02em] text-[#111813] transition-colors group-hover:text-[#5f4f3c]">
-          {item.name}
-        </h3>
-        <p className="mt-2 line-clamp-2 text-[0.86rem] leading-[1.7] text-[#111813]/58">
-          {item.description}
-        </p>
-        {item.tags.length > 0 && (
-          <p className="mt-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#8d6b3d]">
-            {item.tags.map((tag) => TAG_LABELS[tag]).join(" · ")}
-          </p>
-        )}
-      </div>
-    </Link>
   );
 }

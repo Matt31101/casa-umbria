@@ -20,7 +20,8 @@ test.describe("Experiencia móvil", () => {
   test("home móvil: menú desplegable, navegación y sin desbordamientos", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     await expectNoHorizontalOverflow(page);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/La mesa donde el tiempo/i);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Casa Umbría/i);
+    await expect(page.locator("#reserva")).toBeAttached();
 
     // El botón de menú abre el panel de navegación
     const menuButton = page.getByRole("button", { name: "Abrir menú de navegación" });

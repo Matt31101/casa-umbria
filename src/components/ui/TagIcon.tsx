@@ -34,19 +34,19 @@ export function tagChipClass(tag: MenuTag) {
   }
 }
 
-/** Variante oscura para la carta inspirada en la estética cinematográfica de Palazzo. */
+/** Variante oscura para la carta (tinta cálida, crema y bermellón). */
 export function darkTagChipClass(tag: MenuTag) {
   switch (tag) {
     case "chef":
-      return "border-[#f2ecdf]/25 bg-[#f2ecdf] text-[#0d1411]";
+      return "border-[#efe7db]/25 bg-[#efe7db] text-[#0e0c0a]";
     case "vegetarian":
     case "vegan":
-      return "border-[#9eab8d]/35 bg-[#66745a]/25 text-[#cbd6bc]";
+      return "border-[#d9472b]/40 bg-[#d9472b]/15 text-[#f0b3a2]";
     case "house_special":
-      return "border-[#c9a66f]/45 bg-[#c9a66f]/12 text-[#e2c391]";
+      return "border-[#d9472b]/50 bg-[#d9472b]/12 text-[#f0b3a2]";
     case "gluten_free":
-      return "border-[#f2ecdf]/25 bg-transparent text-[#f2ecdf]/80";
+      return "border-[#efe7db]/25 bg-transparent text-[#efe7db]/80";
     default:
-      return "border-[#f2ecdf]/20 bg-white/[0.04] text-[#f2ecdf]/75";
+      return "border-[#efe7db]/20 bg-white/[0.04] text-[#efe7db]/75";
   }
 }

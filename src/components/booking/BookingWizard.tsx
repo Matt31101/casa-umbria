@@ -39,6 +39,7 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 interface BookingWizardProps {
   settings: RestaurantSettings;
   periods: OpeningPeriod[];
+  mode?: "page" | "home";
 }
 
 function addMinutesToTime(hhmm: string, minutes: number) {
@@ -47,7 +48,7 @@ function addMinutesToTime(hhmm: string, minutes: number) {
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 }
 
-export function BookingWizard({ settings, periods }: BookingWizardProps) {
+export function BookingWizard({ settings, periods, mode = "page" }: BookingWizardProps) {
   const reduce = useReducedMotion();
   const maxParty = settings.max_party_size;
   const today = useMemo(() => getTodayInTimeZone(settings.timezone), [settings.timezone]);
@@ -606,7 +607,7 @@ export function BookingWizard({ settings, periods }: BookingWizardProps) {
   }
 
   return (
-    <section className="min-h-[70vh] bg-cream/55 py-12 md:py-16">
+    <section className="min-h-[70vh] py-10 md:py-14">
       <div className="container-x">
         <div ref={topRef} className="scroll-mt-28">
           <h2 ref={headingRef} tabIndex={-1} className="sr-only outline-none">
@@ -620,6 +621,7 @@ export function BookingWizard({ settings, periods }: BookingWizardProps) {
               confirmation={confirmation}
               emailStatus={emailStatus}
               onReset={handleReset}
+              mode={mode}
             />
           ) : (
             <div className="grid gap-8 lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[276px_minmax(0,1fr)]">

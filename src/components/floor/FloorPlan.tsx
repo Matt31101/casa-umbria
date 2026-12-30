@@ -55,7 +55,7 @@ export function FloorPlan({
   }, [hover]);
 
   let tooltipStatus = "";
-  let tooltipColor = "#E0C9A2";
+  let tooltipColor = "#EFE7DB";
   let tooltipHint = "";
   if (hover) {
     const raw = hover.table.status ?? "available";
@@ -64,12 +64,12 @@ export function FloorPlan({
     const visual = isSelected ? "selected" : isFiltered ? "filtered" : raw;
     tooltipStatus = PLAN_STATUS_LABELS[visual] || visual;
     tooltipColor = isSelected
-      ? "#E0C38F"
+      ? "#F2A48F"
       : visual === "available"
-        ? "#9BC4A8"
+        ? "#F0A18B"
         : visual === "occupied"
-          ? "#C9C4B8"
-          : "#D8B7A8";
+          ? "#B9AC9E"
+          : "#E3C1B3";
     if (isSelected) tooltipHint = "Continúa para reservar esta mesa";
     else if (visual === "available") tooltipHint = "Haz clic para seleccionar esta mesa";
     else if (visual === "too_small") tooltipHint = "No tiene plazas suficientes para tu grupo";

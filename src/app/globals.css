@@ -418,15 +418,15 @@
     font-size: 0.78rem;
   }
 
-  /* Buscador de la carta (tema oscuro editorial) */
+  /* Buscador de la carta (tema oscuro cálido) */
   .menu-search {
     width: 100%;
     height: 2.9rem;
     padding: 0 2.6rem;
-    border: 1px solid rgba(242, 236, 223, 0.2);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    color: #f2ecdf;
+    border: 1px solid rgba(239, 231, 219, 0.2);
+    border-radius: 0;
+    background: rgba(239, 231, 219, 0.04);
+    color: #efe7db;
     font-size: 0.86rem;
     line-height: 1.4;
     transition:
@@ -436,68 +436,22 @@
   }
 
   .menu-search::placeholder {
-    color: rgba(242, 236, 223, 0.4);
+    color: rgba(239, 231, 219, 0.4);
   }
 
   .menu-search:hover {
-    border-color: rgba(242, 236, 223, 0.38);
+    border-color: rgba(239, 231, 219, 0.38);
   }
 
   .menu-search:focus {
     outline: none;
-    border-color: rgba(220, 193, 152, 0.78);
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 0 3px rgba(201, 166, 111, 0.16);
+    border-color: rgba(226, 104, 77, 0.85);
+    background: rgba(239, 231, 219, 0.06);
+    box-shadow: 0 0 0 3px rgba(217, 71, 43, 0.2);
   }
 
   .menu-search::-webkit-search-cancel-button {
     display: none;
-  }
-
-  /* Mesa giratoria de la portada (estética editorial oscura) */
-  .lazy-susan {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 9999px;
-    border: 1px solid rgba(242, 236, 223, 0.1);
-    background:
-      radial-gradient(circle at 50% 46%, rgba(201, 166, 111, 0.12) 0%, rgba(13, 20, 17, 0.6) 46%, rgba(7, 11, 9, 0.94) 78%);
-    box-shadow:
-      inset 0 0 80px rgba(0, 0, 0, 0.55),
-      0 46px 110px -46px rgba(0, 0, 0, 0.95);
-    cursor: grab;
-    touch-action: pan-y;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .lazy-susan[data-dragging="true"] {
-    cursor: grabbing;
-  }
-
-  .lazy-arm {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: transform 950ms var(--ease-out-expo);
-    will-change: transform;
-  }
-
-  .lazy-plate {
-    position: absolute;
-    left: 50%;
-    top: 3.5%;
-    width: 25%;
-    aspect-ratio: 1;
-    margin-left: -12.5%;
-    transition: transform 950ms var(--ease-out-expo);
-    will-change: transform;
-  }
-
-  .lazy-susan[data-dragging="true"] .lazy-arm,
-  .lazy-susan[data-dragging="true"] .lazy-plate {
-    transition: none;
   }
 
   /* -------------------------------------------------------------------------- */
@@ -790,4 +744,354 @@
     }
   }
 
+}
+
+/* -------------------------------------------------------------------------- */
+/* Nagi booking · tema oscuro cálido, crema y bermellón                       */
+/* Reglas sin capa para vestir el asistente de reservas sin tocar su lógica.  */
+/* -------------------------------------------------------------------------- */
+
+.nagi-booking {
+  color: #efe7db;
+}
+
+.nagi-booking [class*="rounded-"] {
+  border-radius: 0 !important;
+}
+
+/* Superficies */
+.nagi-booking .bg-warmwhite,
+.nagi-booking .bg-warmwhite\/80 {
+  background-color: #15110e !important;
+}
+
+.nagi-booking .bg-cream\/60,
+.nagi-booking .bg-cream\/55,
+.nagi-booking .bg-cream\/50,
+.nagi-booking .bg-cream\/45,
+.nagi-booking .bg-cream\/40,
+.nagi-booking .bg-cream\/35 {
+  background-color: rgba(239, 231, 219, 0.04) !important;
+}
+
+.nagi-booking .hover\:bg-cream:hover,
+.nagi-booking .hover\:bg-cream\/70:hover {
+  background-color: rgba(239, 231, 219, 0.08) !important;
+}
+
+.nagi-booking .hover\:bg-warmwhite:hover {
+  background-color: #1c1713 !important;
+}
+
+.nagi-booking .hover\:bg-forest\/8:hover {
+  background-color: rgba(239, 231, 219, 0.09) !important;
+}
+
+.nagi-booking .bg-forest {
+  background-color: #d9472b !important;
+}
+
+.nagi-booking .bg-gold {
+  background-color: #d9472b !important;
+}
+
+.nagi-booking .bg-forest-deep\/45 {
+  background-color: rgba(14, 12, 10, 0.14) !important;
+}
+
+.nagi-booking .bg-line {
+  background-color: rgba(239, 231, 219, 0.16) !important;
+}
+
+.nagi-booking .bg-line\/70 {
+  background-color: rgba(239, 231, 219, 0.12) !important;
+}
+
+.nagi-booking .bg-muted\/30 {
+  background-color: rgba(239, 231, 219, 0.35) !important;
+}
+
+.nagi-booking .bg-muted\/50 {
+  background-color: rgba(239, 231, 219, 0.5) !important;
+}
+
+.nagi-booking .bg-\[\#f6f1e7\] {
+  background-color: #15110e !important;
+}
+
+/* Bordes y separadores */
+.nagi-booking .border-line,
+.nagi-booking .border-line\/80,
+.nagi-booking .border-line\/60 {
+  border-color: rgba(239, 231, 219, 0.14) !important;
+}
+
+.nagi-booking .divide-line > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(239, 231, 219, 0.12) !important;
+}
+
+.nagi-booking .border-forest {
+  border-color: #e2684d !important;
+}
+
+.nagi-booking .border-forest\/25 {
+  border-color: rgba(239, 231, 219, 0.25) !important;
+}
+
+.nagi-booking .border-gold,
+.nagi-booking .border-gold\/45 {
+  border-color: rgba(226, 104, 77, 0.55) !important;
+}
+
+.nagi-booking .hover\:border-forest:hover,
+.nagi-booking .hover\:border-forest\/40:hover,
+.nagi-booking .hover\:border-forest\/50:hover {
+  border-color: #e2684d !important;
+}
+
+.nagi-booking .hover\:border-line:hover {
+  border-color: rgba(239, 231, 219, 0.3) !important;
+}
+
+.nagi-booking .ring-gold {
+  --tw-ring-color: #d9472b !important;
+}
+
+.nagi-booking .decoration-gold,
+.nagi-booking .decoration-line {
+  text-decoration-color: #d9472b !important;
+}
+
+/* Textos */
+.nagi-booking .text-forest {
+  color: #efe7db !important;
+}
+
+.nagi-booking .hover\:text-forest:hover {
+  color: #efe7db !important;
+}
+
+.nagi-booking .text-muted {
+  color: #a39a8d !important;
+}
+
+.nagi-booking .text-muted\/75 {
+  color: rgba(163, 154, 141, 0.75) !important;
+}
+
+.nagi-booking .text-muted\/65 {
+  color: rgba(163, 154, 141, 0.65) !important;
+}
+
+.nagi-booking .text-muted\/45 {
+  color: rgba(163, 154, 141, 0.45) !important;
+}
+
+.nagi-booking .text-muted\/40 {
+  color: rgba(163, 154, 141, 0.4) !important;
+}
+
+.nagi-booking .text-muted\/35 {
+  color: rgba(163, 154, 141, 0.35) !important;
+}
+
+.nagi-booking .text-gold,
+.nagi-booking .text-gold-deep,
+.nagi-booking .text-gold-soft {
+  color: #e2684d !important;
+}
+
+.nagi-booking .hover\:text-gold-deep:hover,
+.nagi-booking .hover\:text-gold:hover {
+  color: #f08a73 !important;
+}
+
+.nagi-booking .text-forest-deep {
+  color: #0e0c0a !important;
+}
+
+.nagi-booking .text-cream {
+  color: #0e0c0a !important;
+}
+
+.nagi-booking .text-cream\/70 {
+  color: rgba(14, 12, 10, 0.74) !important;
+}
+
+.nagi-booking .text-cream\/55 {
+  color: rgba(14, 12, 10, 0.62) !important;
+}
+
+.nagi-booking .text-\[\#4d4c45\] {
+  color: rgba(239, 231, 219, 0.62) !important;
+}
+
+.nagi-booking .text-\[\#2f6148\] {
+  color: #f0b3a2 !important;
+}
+
+/* Avisos de error y estados */
+.nagi-booking .bg-\[\#fbefec\] {
+  background-color: rgba(217, 71, 43, 0.14) !important;
+}
+
+.nagi-booking .border-\[\#e5bfb6\] {
+  border-color: rgba(217, 71, 43, 0.45) !important;
+}
+
+.nagi-booking .text-\[\#7c2f28\] {
+  color: #f4b6a6 !important;
+}
+
+.nagi-booking .border-\[\#b9d2c0\] {
+  border-color: rgba(226, 104, 77, 0.5) !important;
+}
+
+.nagi-booking .bg-\[\#e6f0e7\] {
+  background-color: rgba(217, 71, 43, 0.16) !important;
+}
+
+/* Formularios */
+.nagi-booking .field-label {
+  color: #efe7db;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nagi-booking .field-input {
+  border-color: rgba(239, 231, 219, 0.18) !important;
+  border-radius: 0 !important;
+  background-color: #15110e !important;
+  color: #efe7db !important;
+}
+
+.nagi-booking .field-input::placeholder {
+  color: rgba(239, 231, 219, 0.32);
+}
+
+.nagi-booking .field-input:hover {
+  border-color: rgba(239, 231, 219, 0.36);
+}
+
+.nagi-booking .field-input:focus {
+  border-color: #e2684d;
+  background-color: #191410 !important;
+  box-shadow: 0 0 0 2px rgba(217, 71, 43, 0.28);
+}
+
+.nagi-booking select.field-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23efe7db' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.nagi-booking .field-hint {
+  color: #a39a8d;
+}
+
+.nagi-booking .field-error {
+  color: #f2a18f;
+}
+
+.nagi-booking input[type="checkbox"] {
+  accent-color: #d9472b;
+}
+
+/* Botones */
+.nagi-booking .btn {
+  border-radius: 0 !important;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nagi-booking .btn-forest {
+  border-color: #d9472b !important;
+  background: #d9472b !important;
+  color: #fff7ef !important;
+}
+
+.nagi-booking .btn-forest:hover {
+  border-color: #c13e25 !important;
+  background: #c13e25 !important;
+}
+
+.nagi-booking .btn-gold {
+  background: #efe7db !important;
+  color: #0e0c0a !important;
+  box-shadow: none !important;
+}
+
+.nagi-booking .btn-gold:hover {
+  background: #fff7ef !important;
+}
+
+.nagi-booking .btn-outline-forest {
+  border-color: rgba(239, 231, 219, 0.28) !important;
+  background: transparent !important;
+  color: #efe7db !important;
+}
+
+.nagi-booking .btn-outline-forest:hover {
+  border-color: #efe7db !important;
+  background: rgba(239, 231, 219, 0.07) !important;
+}
+
+.nagi-booking .btn-forest .animate-spinner {
+  border-color: rgba(255, 247, 239, 0.25) !important;
+  border-top-color: #fff7ef !important;
+}
+
+/* Esqueletos de carga */
+.nagi-booking .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(239, 231, 219, 0.06) 25%,
+    rgba(239, 231, 219, 0.13) 45%,
+    rgba(239, 231, 219, 0.06) 65%
+  );
+  background-size: 240% 100%;
+}
+
+/* Plano de sala: cabecera oscura, plano en papel cálido */
+.nagi-booking .plan-viewport {
+  background: #f2e9dd !important;
+  scrollbar-color: rgba(14, 12, 10, 0.35) transparent;
+}
+
+.nagi-booking .plan-tooltip {
+  border-color: rgba(239, 231, 219, 0.2) !important;
+  border-radius: 0 !important;
+  background: #15110e !important;
+  color: #efe7db !important;
+}
+
+.nagi-booking .plan-tooltip::after {
+  border-color: rgba(239, 231, 219, 0.2) !important;
+  background: #15110e !important;
+}
+
+.nagi-booking .plan-tooltip .text-cream {
+  color: #efe7db !important;
+}
+
+.nagi-booking .plan-tooltip .text-cream\/75 {
+  color: rgba(239, 231, 219, 0.75) !important;
+}
+
+.nagi-booking .plan-tooltip .text-cream\/55 {
+  color: rgba(239, 231, 219, 0.58) !important;
+}
+
+.nagi-booking .plan-tooltip .text-cream\/45 {
+  color: rgba(239, 231, 219, 0.45) !important;
+}
+
+.nagi-booking .plan-tooltip .border-cream\/12 {
+  border-color: rgba(239, 231, 219, 0.14) !important;
+}
+
+.nagi-booking .plan-tooltip .text-gold-soft {
+  color: #e2684d !important;
 }

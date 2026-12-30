@@ -732,7 +732,7 @@ export function StepTable({
       <StepHeader
         step={4}
         title="Elija su mesa"
-        subtitle="Este es el plano real del salón. Las mesas verdes están disponibles para su grupo y su horario; seleccione la que prefiera."
+        subtitle="Este es el plano real del salón. Las mesas marcadas en bermellón están disponibles para su grupo y su horario; seleccione la que prefiera."
       />
       <SummaryChips
         date={date}
@@ -827,10 +827,10 @@ export function StepTable({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-[4px] border border-line bg-cream/45 px-4 py-3 text-[0.72rem] text-muted">
-        <LegendSwatch label="Disponible" className="border-[#3F6A52] bg-[#DCE9DE]" />
-        <LegendSwatch label="Seleccionada" className="border-[#705224] bg-[#C8A872]" />
-        <LegendSwatch label="Ocupada" className="border-[#9D978B] bg-[#DDD9D0]" />
-        <LegendSwatch label="No disponible" className="border-dashed border-[#ADA595] bg-[#F2EEE5]" />
+        <LegendSwatch label="Disponible" className="border-[#D9472B] bg-[#FFFAF3]" />
+        <LegendSwatch label="Seleccionada" className="border-[#7F2412] bg-[#D9472B]" />
+        <LegendSwatch label="Ocupada" className="border-[#A99B8B] bg-[#E3D9CD]" />
+        <LegendSwatch label="No disponible" className="border-dashed border-[#B7A999] bg-[#EFE7DB]" />
       </div>
 
       {(planNotice || error) && (
@@ -943,7 +943,7 @@ export function StepTable({
                   )}
 
                   <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#2f6148]">
-                    <span className="h-2 w-2 rounded-full bg-[#3F6A52]" aria-hidden />
+                    <span className="h-2 w-2 rounded-full bg-[#D9472B]" aria-hidden />
                     Disponible para tu reserva
                   </p>
 
@@ -969,7 +969,7 @@ export function StepTable({
                   Elige tu mesa
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Toca una mesa verde del plano para ver su ficha y seleccionarla. También puedes
+                  Toca una mesa disponible del plano para ver su ficha y seleccionarla. También puedes
                   elegirla desde aquí:
                 </p>
 
@@ -1666,10 +1666,12 @@ export function ConfirmationResult({
   confirmation,
   emailStatus,
   onReset,
+  mode = "page",
 }: {
   confirmation: ReservationConfirmation;
   emailStatus: string | null;
   onReset: () => void;
+  mode?: "page" | "home";
 }) {
   const { restaurant, table, customer } = confirmation;
   const address = formatFullAddress(restaurant);
@@ -1695,26 +1697,30 @@ export function ConfirmationResult({
             className="pointer-events-none absolute inset-0 opacity-[0.1]"
             style={{
               backgroundImage:
-                "radial-gradient(circle at 20% 20%, #C5A46D 0, transparent 36%), radial-gradient(circle at 85% 80%, #C5A46D 0, transparent 34%)",
+                "radial-gradient(circle at 20% 20%, #FFF4EA 0, transparent 38%), radial-gradient(circle at 85% 80%, #7F1B0A 0, transparent 36%)",
             }}
             aria-hidden
           />
           <div className="relative z-10">
-            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/45 bg-gold/12 text-gold-soft">
+            <span className="mx-auto flex h-16 w-16 items-center justify-center border border-[#0e0c0a]/30 bg-[#0e0c0a]/10 text-[#0e0c0a]">
               <Check className="h-7 w-7" strokeWidth={1.8} aria-hidden />
             </span>
-            <p className="eyebrow mt-6 text-gold">Reserva confirmada</p>
-            <h2 className="display-lg mt-4 text-cream">Su mesa está reservada.</h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-cream/70">
+            <p className="mt-6 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[#0e0c0a]/80">
+              Reserva confirmada
+            </p>
+            <h2 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.04em] text-[#0e0c0a]">
+              Su mesa está reservada.
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#0e0c0a]/75">
               Gracias, {customer.first_name}. Le esperamos el {formatDateLong(confirmation.date)} a
               las {confirmation.start_time} h.
             </p>
-            <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-cream/20 bg-forest-deep/45 px-5 py-2.5 backdrop-blur-sm">
-              <span className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-cream/55">
+            <div className="mt-6 inline-flex items-center gap-3 border border-[#0e0c0a]/25 bg-[#0e0c0a]/10 px-5 py-2.5">
+              <span className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#0e0c0a]/65">
                 Nº de reserva
               </span>
               <span
-                className="font-sans text-base font-bold tracking-[0.12em] text-gold-soft"
+                className="font-sans text-base font-bold tracking-[0.12em] text-[#0e0c0a]"
                 data-testid="reservation-reference"
               >
                 {confirmation.reference}
@@ -1826,12 +1832,25 @@ export function ConfirmationResult({
             <Download className="h-4 w-4" aria-hidden />
             Añadir al calendario
           </button>
-          <Link href="/" className="btn btn-outline-forest btn-sm">
-            Volver al inicio
-          </Link>
-          <Link href="/carta" className="btn btn-outline-forest btn-sm">
-            Ver la carta
-          </Link>
+          {mode === "home" ? (
+            <>
+              <Link href="#carta" className="btn btn-outline-forest btn-sm">
+                Ver la carta
+              </Link>
+              <Link href="#historia" className="btn btn-outline-forest btn-sm">
+                Sobre la casa
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href="/" className="btn btn-outline-forest btn-sm">
+                Volver al inicio
+              </Link>
+              <Link href="/carta" className="btn btn-outline-forest btn-sm">
+                Ver la carta
+              </Link>
+            </>
+          )}
           <button
             type="button"
             onClick={onReset}

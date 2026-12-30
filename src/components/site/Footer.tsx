@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
+import { LogoMark } from "@/components/brand/Logo";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import { DAY_NAMES_PLURAL } from "@/lib/constants";
 import { formatTimeRange } from "@/lib/utils";
@@ -30,7 +30,10 @@ function groupSchedule(periods: OpeningPeriod[]) {
     let label: string;
     if (sorted.length === 1) {
       label = DAY_NAMES_PLURAL[sorted[0]];
-    } else if (sorted.length > 2 && days.indexOf(sorted[sorted.length - 1]) - days.indexOf(sorted[0]) === sorted.length - 1) {
+    } else if (
+      sorted.length > 2 &&
+      days.indexOf(sorted[sorted.length - 1]) - days.indexOf(sorted[0]) === sorted.length - 1
+    ) {
       label = `${DAY_NAMES_PLURAL[sorted[0]]} a ${DAY_NAMES_PLURAL[sorted[sorted.length - 1]].toLowerCase()}`;
     } else {
       label = sorted.map((d) => DAY_NAMES_PLURAL[d]).join(", ");
@@ -47,22 +50,29 @@ export function Footer({ settings, periods }: FooterProps) {
     .join(", ");
 
   return (
-    <footer className="relative overflow-hidden bg-forest-deep text-cream">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
-      <div className="container-x relative z-10 pb-8 pt-16 md:pb-10 md:pt-20">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <footer className="relative overflow-hidden bg-[#0e0c0a] text-[#efe7db]">
+      <div className="h-px w-full bg-[#efe7db]/10" />
+      <div className="container-x relative z-10 pb-2 pt-16 md:pt-20">
+        <div className="grid gap-12 border-b border-[#efe7db]/10 pb-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo name={settings.name} logoUrl={settings.logo_url} variant="light" size="lg" />
-            <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-cream/85">
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#d9472b] text-[#fff6ee]">
+                <LogoMark className="h-8 w-8 text-[#fff6ee]" />
+              </span>
+              <span className="font-display text-[2rem] leading-none tracking-[-0.03em]">
+                {settings.name}
+              </span>
+            </div>
+            <p className="mt-6 max-w-sm font-display text-[1.65rem] leading-[1.25] text-[#efe7db]/85">
               {settings.tagline}
             </p>
-            <div className="mt-7 flex items-center gap-3">
+            <div className="mt-7 flex items-center gap-2.5">
               {settings.instagram_url && (
                 <a
                   href={settings.instagram_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-gold hover:text-gold"
+                  className="flex h-10 w-10 items-center justify-center border border-[#efe7db]/20 text-[#efe7db]/80 transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff6ee]"
                   aria-label="Instagram de Casa Umbría"
                 >
                   <InstagramIcon className="h-4 w-4" />
@@ -73,7 +83,7 @@ export function Footer({ settings, periods }: FooterProps) {
                   href={settings.facebook_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-gold hover:text-gold"
+                  className="flex h-10 w-10 items-center justify-center border border-[#efe7db]/20 text-[#efe7db]/80 transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff6ee]"
                   aria-label="Facebook de Casa Umbría"
                 >
                   <FacebookIcon className="h-4 w-4" />
@@ -82,7 +92,7 @@ export function Footer({ settings, periods }: FooterProps) {
               {settings.email && (
                 <a
                   href={`mailto:${settings.email}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-gold hover:text-gold"
+                  className="flex h-10 w-10 items-center justify-center border border-[#efe7db]/20 text-[#efe7db]/80 transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff6ee]"
                   aria-label="Enviar un correo a Casa Umbría"
                 >
                   <Mail className="h-4 w-4" aria-hidden />
@@ -92,63 +102,74 @@ export function Footer({ settings, periods }: FooterProps) {
           </div>
 
           <div className="lg:col-span-2 lg:pl-4">
-            <h2 className="eyebrow font-sans text-gold">Explorar</h2>
-            <ul className="mt-5 space-y-3 text-sm text-cream/75">
+            <h2 className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              Explorar
+            </h2>
+            <ul className="mt-5 space-y-3 text-sm text-[#efe7db]/78">
               <li>
-                <Link href="/" className="transition-colors hover:text-cream">
+                <Link href="/" className="transition-colors hover:text-[#e2684d]">
                   Inicio
                 </Link>
               </li>
               <li>
-                <Link href="/#historia" className="transition-colors hover:text-cream">
+                <Link href="/#reserva" className="transition-colors hover:text-[#e2684d]">
+                  Reservar
+                </Link>
+              </li>
+              <li>
+                <Link href="/#carta" className="transition-colors hover:text-[#e2684d]">
+                  La carta
+                </Link>
+              </li>
+              <li>
+                <Link href="/#historia" className="transition-colors hover:text-[#e2684d]">
                   La casa
                 </Link>
               </li>
               <li>
-                <Link href="/carta" className="transition-colors hover:text-cream">
-                  Carta
-                </Link>
-              </li>
-              <li>
-                <Link href="/#galeria" className="transition-colors hover:text-cream">
+                <Link href="/#galeria" className="transition-colors hover:text-[#e2684d]">
                   Galería
                 </Link>
               </li>
               <li>
-                <Link href="/reservar" className="transition-colors hover:text-cream">
-                  Reservar mesa
+                <Link href="/carta" className="transition-colors hover:text-[#e2684d]">
+                  Carta completa
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="eyebrow font-sans text-gold">Horario</h2>
+            <h2 className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              Horario
+            </h2>
             <dl className="mt-5 space-y-3 text-sm">
               {schedule.map((row) => (
                 <div key={row.label} className="flex flex-col gap-0.5">
-                  <dt className="font-medium text-cream/90">{row.label}</dt>
-                  <dd className="text-cream/60">{row.schedule}</dd>
+                  <dt className="font-medium text-[#efe7db]/90">{row.label}</dt>
+                  <dd className="text-[#efe7db]/55">{row.schedule}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="eyebrow font-sans text-gold">Encontrarnos</h2>
-            <ul className="mt-5 space-y-4 text-sm text-cream/75">
+            <h2 className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#efe7db]/45">
+              Encontrarnos
+            </h2>
+            <ul className="mt-5 space-y-4 text-sm text-[#efe7db]/75">
               {fullAddress && (
                 <li className="flex gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e2684d]" aria-hidden />
                   <span>{fullAddress}</span>
                 </li>
               )}
               {settings.phone && (
                 <li className="flex gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#e2684d]" aria-hidden />
                   <a
                     href={`tel:${settings.phone.replace(/\s/g, "")}`}
-                    className="transition-colors hover:text-cream"
+                    className="transition-colors hover:text-[#efe7db]"
                   >
                     {settings.phone}
                   </a>
@@ -156,43 +177,52 @@ export function Footer({ settings, periods }: FooterProps) {
               )}
               {settings.email && (
                 <li className="flex gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
-                  <a href={`mailto:${settings.email}`} className="transition-colors hover:text-cream">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#e2684d]" aria-hidden />
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="transition-colors hover:text-[#efe7db]"
+                  >
                     {settings.email}
                   </a>
                 </li>
               )}
             </ul>
             <Link
-              href="/reservar"
-              className="link-line mt-7 text-gold-soft hover:text-gold"
+              href="/#reserva"
+              className="mt-7 inline-flex items-center gap-2 border-b border-[#efe7db]/35 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
             >
               Reservar una mesa
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-cream/10 pt-6 text-xs text-cream/45 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 py-6 text-xs text-[#efe7db]/40 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {settings.name}
             {settings.legal_name ? ` · ${settings.legal_name}` : ""}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href="/legal/aviso-legal" className="transition-colors hover:text-cream/80">
+            <Link href="/legal/aviso-legal" className="transition-colors hover:text-[#efe7db]/80">
               Aviso legal
             </Link>
-            <Link href="/legal/privacidad" className="transition-colors hover:text-cream/80">
+            <Link href="/legal/privacidad" className="transition-colors hover:text-[#efe7db]/80">
               Privacidad
             </Link>
-            <Link href="/legal/cookies" className="transition-colors hover:text-cream/80">
+            <Link href="/legal/cookies" className="transition-colors hover:text-[#efe7db]/80">
               Cookies
             </Link>
-            <Link href="/admin" className="transition-colors hover:text-gold-soft">
+            <Link href="/admin" className="transition-colors hover:text-[#e2684d]">
               Acceso equipo
             </Link>
           </div>
         </div>
+      </div>
+
+      <div className="pointer-events-none select-none overflow-hidden" aria-hidden>
+        <p className="translate-y-[0.08em] whitespace-nowrap text-center font-display text-[clamp(3.35rem,14.2vw,14rem)] font-normal uppercase leading-[0.72] tracking-[-0.045em] text-[#efe7db]">
+          Casa Umbría
+        </p>
       </div>
     </footer>
   );

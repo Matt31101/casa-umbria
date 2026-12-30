@@ -20,70 +20,68 @@ export const metadata: Metadata = {
   },
 };
 
+const FEATURES = [
+  { icon: CalendarCheck, label: "Confirmación inmediata" },
+  { icon: CreditCard, label: "Sin pago online" },
+  { icon: MousePointerClick, label: "Plano interactivo real" },
+];
+
 export default async function ReservarPage() {
   const { settings, periods } = await getSiteData();
 
   return (
-    <>
-      <section className="relative overflow-hidden bg-forest pb-14 pt-32 text-cream md:pb-18 md:pt-40">
+    <div className="bg-[#0e0c0a] text-[#efe7db]">
+      <section className="relative overflow-hidden bg-[#d9472b] text-[#0e0c0a]">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 80% 20%, #C5A46D 0, transparent 34%), radial-gradient(circle at 8% 92%, #66745A 0, transparent 36%)",
-          }}
+          className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border border-[#0e0c0a]/15"
           aria-hidden
         />
-        <div
-          className="pointer-events-none absolute -right-24 top-16 h-[380px] w-[380px] rounded-full border border-cream/[0.07]"
-          aria-hidden
-        />
-        <div className="container-x relative z-10">
+        <div className="container-x relative z-10 pb-10 pt-28 md:pb-12 md:pt-36">
           <nav
             aria-label="Migas de pan"
-            className="flex items-center gap-1.5 text-[0.7rem] font-medium tracking-wide text-cream/50"
+            className="flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#0e0c0a]/65"
           >
-            <Link href="/" className="transition-colors hover:text-cream">
+            <Link href="/" className="transition-colors hover:text-[#0e0c0a]">
               Inicio
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-            <span className="text-cream/85" aria-current="page">
+            <span className="text-[#0e0c0a]" aria-current="page">
               Reservar
             </span>
           </nav>
 
-          <div className="mt-9 grid items-end gap-8 lg:grid-cols-12">
+          <div className="mt-8 flex items-center justify-between gap-4 border-b border-[#0e0c0a]/25 pb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#0e0c0a]/75">
+            <span>Reserva · {settings.name}</span>
+            <span className="text-right">Elija día, pase y mesa</span>
+          </div>
+
+          <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="eyebrow text-gold">Reservas online</p>
-              <h1 className="mt-4 max-w-[13ch] font-display text-[clamp(2.9rem,6vw,5.4rem)] leading-[0.95] tracking-[-0.03em] text-cream">
-                Elija su mesa. Nosotros ponemos lo demás.
+              <h1 className="font-display text-[clamp(3rem,6.6vw,6.2rem)] font-normal leading-[0.9] tracking-[-0.05em] text-[#0e0c0a]">
+                Reserve su mesa<span className="text-[#fff6ee]">.</span>
               </h1>
             </div>
             <div className="lg:col-span-5">
-              <p className="max-w-md text-[0.97rem] leading-relaxed text-cream/70">
-                Siete pasos sencillos y menos de un minuto. Seleccione el día, el pase y su
-                grupo; después elija la mesa exacta en el plano real de la sala.
+              <p className="max-w-md text-[0.96rem] leading-[1.7] text-[#0e0c0a]/78">
+                Siete pasos sencillos y menos de un minuto. Seleccione el día, el pase y su grupo;
+                después elija la mesa exacta en el plano real de la sala.
               </p>
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.13em] text-cream/55">
-                <li className="inline-flex items-center gap-2">
-                  <CalendarCheck className="h-3.5 w-3.5 text-gold" aria-hidden />
-                  Confirmación inmediata
-                </li>
-                <li className="inline-flex items-center gap-2">
-                  <CreditCard className="h-3.5 w-3.5 text-gold" aria-hidden />
-                  Sin pago online
-                </li>
-                <li className="inline-flex items-center gap-2">
-                  <MousePointerClick className="h-3.5 w-3.5 text-gold" aria-hidden />
-                  Plano interactivo real
-                </li>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[#0e0c0a]/70">
+                {FEATURES.map((feature) => (
+                  <li key={feature.label} className="inline-flex items-center gap-2">
+                    <feature.icon className="h-3.5 w-3.5" aria-hidden />
+                    {feature.label}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <BookingWizard settings={settings} periods={periods} />
-    </>
+      <div className="nagi-booking bg-[#0e0c0a] text-[#efe7db]">
+        <BookingWizard settings={settings} periods={periods} />
+      </div>
+    </div>
   );
 }
