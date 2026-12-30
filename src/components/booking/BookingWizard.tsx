@@ -85,33 +85,23 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
 
   const slotsReqRef = useRef(0);
   const floorReqRef = useRef(0);
-  const shouldScrollRef = useRef(false);
-  const topRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const firstStepRef = useRef(true);
 
-  const scrollToTop = useCallback(
-    (focusHeading = true) => {
-      requestAnimationFrame(() => {
-        topRef.current?.scrollIntoView({
-          behavior: "auto",
-          block: "start",
-        });
-        if (focusHeading) {
-          window.setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 80);
-        }
-      });
-    },
-    [],
-  );
-
+  // Mantiene el foco accesible en el paso actual sin mover la página.
   useEffect(() => {
-    if (!shouldScrollRef.current) return;
-    shouldScrollRef.current = false;
-    scrollToTop();
-  }, [step, scrollToTop]);
+    if (firstStepRef.current) {
+      firstStepRef.current = false;
+      return;
+    }
+    const timer = window.setTimeout(
+      () => headingRef.current?.focus({ preventScroll: true }),
+      80,
+    );
+    return () => window.clearTimeout(timer);
+  }, [step]);
 
   const changeStep = useCallback((next: StepNumber) => {
-    shouldScrollRef.current = true;
     setStep(next);
   }, []);
 
@@ -396,7 +386,6 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
       });
       setConfirmation(result.reservation);
       setEmailStatus(result.emailStatus);
-      scrollToTop();
     } catch (error) {
       if (error instanceof BookingRequestError) {
         setSubmitError({ code: error.code, message: error.message });
@@ -452,7 +441,6 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
     setCustomer(EMPTY_CUSTOMER);
     setSubmitting(false);
     setSubmitError(null);
-    scrollToTop();
   };
 
   /* ------------------------------- Render --------------------------------- */
@@ -587,7 +575,7 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
   return (
     <section className="min-h-[70vh] py-10 md:py-14">
       <div className="container-x">
-        <div ref={topRef} className="scroll-mt-28">
+        <div>
           <h2 ref={headingRef} tabIndex={-1} className="sr-only outline-none">
             {confirmation
               ? "Reserva confirmada"
