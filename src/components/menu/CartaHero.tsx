@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 import { FxButton } from "@/components/ui/FxButton";
+import { FxAction } from "@/components/ui/FxAction";
 import { pluralize } from "@/lib/utils";
 import type { RestaurantSettings } from "@/lib/types";
 
@@ -71,25 +72,27 @@ export function CartaHero({ settings, itemCount, categoryCount }: CartaHeroProps
             <div className="mt-6 flex flex-wrap items-center gap-2">
               <FxButton
                 href="#carta-explorar"
-                magnetPadding={10}
-                magnetStrength={12}
+                effect="shine"
+                shineBase="#0e0c0a"
+                shineColor="#d9472b"
                 className="border border-[#efe7db] bg-[#efe7db] px-4 py-2 text-[0.78rem] font-semibold normal-case tracking-[0.01em] text-[#0e0c0a] hover:bg-white"
               >
                 La carta
               </FxButton>
-              {HERO_PILLS.map((pill) => (
-                <a
+              {HERO_PILLS.map((pill, index) => (
+                <FxAction
                   key={pill.href}
+                  as="a"
                   href={pill.href}
+                  effect={index % 2 === 0 ? "glare" : "sheen"}
                   className="inline-flex items-center rounded-none border border-[#efe7db]/25 px-4 py-2 text-[0.78rem] font-medium tracking-[0.01em] text-[#efe7db]/82 transition-colors hover:border-[#efe7db]/60 hover:bg-white/[0.05] hover:text-[#efe7db]"
                 >
                   {pill.label}
-                </a>
+                </FxAction>
               ))}
               <FxButton
                 href="/reservar"
-                magnetPadding={12}
-                magnetStrength={14}
+                effect="twin"
                 className="border border-[#e2684d]/50 px-4 py-2 text-[0.78rem] font-semibold normal-case tracking-[0.01em] text-[#e2684d] hover:border-[#e2684d] hover:bg-[#e2684d]/10"
               >
                 Reservar mesa

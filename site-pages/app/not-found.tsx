@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight, Compass } from "lucide-react";
+import { FxAction } from "@/components/ui/FxAction";
 
 export default function NotFound() {
   return (
@@ -27,19 +27,21 @@ export default function NotFound() {
           mesa o explore la carta completa.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Link
+          <FxAction
             href="/"
+            effect="magnet"
             className="inline-flex min-h-[3.2rem] items-center gap-2 bg-[#d9472b] px-7 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
           >
             Volver al inicio
             <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </Link>
-          <Link
+          </FxAction>
+          <FxAction
             href="/carta"
+            effect="sheen"
             className="inline-flex min-h-[3.2rem] items-center gap-2 border border-[#efe7db]/25 px-7 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#efe7db]/60 hover:bg-white/[0.05]"
           >
             Ver la carta
-          </Link>
+          </FxAction>
         </div>
       </div>
     </section>

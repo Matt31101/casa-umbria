@@ -5,6 +5,7 @@ import { FacebookIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import { DAY_NAMES_PLURAL } from "@/lib/constants";
 import { formatTimeRange } from "@/lib/utils";
 import type { OpeningPeriod, RestaurantSettings } from "@/lib/types";
+import { FxAction } from "@/components/ui/FxAction";
 
 interface FooterProps {
   settings: RestaurantSettings;
@@ -68,35 +69,41 @@ export function Footer({ settings, periods }: FooterProps) {
             </p>
             <div className="mt-7 flex items-center gap-2.5">
               {settings.instagram_url && (
-                <a
+                <FxAction
+                  as="a"
                   href={settings.instagram_url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  effect="twin"
                   className="flex h-10 w-10 items-center justify-center border border-[#efe7db]/20 text-[#efe7db]/80 transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff6ee]"
                   aria-label="Instagram de Casa Umbría"
                 >
                   <InstagramIcon className="h-4 w-4" />
-                </a>
+                </FxAction>
               )}
               {settings.facebook_url && (
-                <a
+                <FxAction
+                  as="a"
                   href={settings.facebook_url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  effect="sheen"
                   className="flex h-10 w-10 items-center justify-center border border-[#efe7db]/20 text-[#efe7db]/80 transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff6ee]"
                   aria-label="Facebook de Casa Umbría"
                 >
                   <FacebookIcon className="h-4 w-4" />
-                </a>
+                </FxAction>
               )}
               {settings.email && (
-                <a
+                <FxAction
+                  as="a"
                   href={`mailto:${settings.email}`}
+                  effect="glare"
                   className="flex h-10 w-10 items-center justify-center border border-[#efe7db]/20 text-[#efe7db]/80 transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff6ee]"
                   aria-label="Enviar un correo a Casa Umbría"
                 >
                   <Mail className="h-4 w-4" aria-hidden />
-                </a>
+                </FxAction>
               )}
             </div>
           </div>

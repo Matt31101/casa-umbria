@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { RotateCcw } from "lucide-react";
+import { FxAction } from "@/components/ui/FxAction";
 
 export default function GlobalError({
   error,
@@ -25,13 +25,24 @@ export default function GlobalError({
           unos segundos.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={reset} className="btn btn-forest">
+          <FxAction
+            type="button"
+            onClick={reset}
+            effect="twin"
+            radius="full"
+            className="btn btn-forest"
+          >
             <RotateCcw className="h-4 w-4" aria-hidden />
             Reintentar
-          </button>
-          <Link href="/" className="btn btn-outline-forest">
+          </FxAction>
+          <FxAction
+            href="/"
+            effect="sheen"
+            radius="full"
+            className="btn btn-outline-forest"
+          >
             Volver al inicio
-          </Link>
+          </FxAction>
         </div>
       </div>
     </main>

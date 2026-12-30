@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Dialog } from "radix-ui";
 import { Expand, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FxAction } from "@/components/ui/FxAction";
 
 interface GalleryItem {
   src: string;
@@ -73,14 +74,13 @@ export function GalleryGrid() {
     <>
       <div className="mt-12 grid auto-rows-[156px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[166px] md:auto-rows-[190px] md:grid-cols-12 lg:auto-rows-[220px]">
         {ITEMS.map((item, index) => (
-          <button
+          <FxAction
             key={item.src}
             type="button"
             onClick={() => setActive(item)}
-            className={cn(
-              "group relative overflow-hidden bg-[#17130f] text-left ring-1 ring-inset ring-[#efe7db]/10 focus-visible:outline-offset-4",
-              item.className,
-            )}
+            effect={index % 3 === 0 ? "twin" : index % 3 === 1 ? "sheen" : "glare"}
+            wrapperClassName={cn("relative", item.className)}
+            className="group relative flex h-full w-full overflow-hidden bg-[#17130f] text-left ring-1 ring-inset ring-[#efe7db]/10 focus-visible:outline-offset-4"
             aria-label={`Ampliar imagen: ${item.caption}`}
           >
             <Image
@@ -100,7 +100,7 @@ export function GalleryGrid() {
                 <Expand className="h-3.5 w-3.5" aria-hidden />
               </span>
             </span>
-          </button>
+          </FxAction>
         ))}
       </div>
 

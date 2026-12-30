@@ -16,8 +16,8 @@ import { MetricsBand } from "@/components/home/MetricsBand";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import SpotlightCard from "@/components/reactbits/SpotlightCard/SpotlightCard";
 import BlurText from "@/components/reactbits/BlurText/BlurText";
-import RippleGrid from "@/components/reactbits/RippleGrid/RippleGrid";
 import { FxButton } from "@/components/ui/FxButton";
+import { FxAction } from "@/components/ui/FxAction";
 import { MapIllustration } from "@/components/site/MapIllustration";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { getTodayPeriods, getWeeklyHours, type SiteData } from "@/lib/data/public";
@@ -162,24 +162,6 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 01 — Reserva (primero en la página) */}
         <section id="reserva" className="relative scroll-mt-[72px] md:scroll-mt-[84px] bg-[#0e0c0a]">
           <div className="relative overflow-hidden bg-[#d9472b] text-[#0e0c0a]">
-            <div className="pointer-events-none absolute inset-0 opacity-80" aria-hidden>
-              <RippleGrid
-                color="#5c1609"
-                variant="lines"
-                cellSize={38}
-                lineWidth={1}
-                glow={0.5}
-                rippleStrength={0.8}
-                rippleSpeed={0.78}
-                rippleSize={1.2}
-                autoRipple="none"
-                mouseInteraction
-                clickRipple
-                intro
-                fade={0.92}
-                opacity={0.68}
-              />
-            </div>
             <div
               className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border border-[#0e0c0a]/15"
               aria-hidden
@@ -307,6 +289,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <FxButton
                       href="#reserva"
+                      effect="magnet"
                       magnetPadding={16}
                       magnetStrength={16}
                       className="bg-[#d9472b] px-5 py-3 text-[#fff7ef] hover:bg-[#c13e25]"
@@ -484,8 +467,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
               <div className="mt-12 flex justify-center">
                 <FxButton
                   href="#reserva"
-                  magnetPadding={20}
-                  magnetStrength={18}
+                  effect="sheen"
                   className="bg-[#efe7db] px-6 py-3.5 text-[#0e0c0a] hover:bg-[#d9472b] hover:text-[#fff7ef]"
                 >
                   Elegir mi mesa en el plano
@@ -591,8 +573,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                       <FxButton
                         href={settings.maps_url}
                         external
-                        magnetPadding={16}
-                        magnetStrength={16}
+                        effect="glare"
                         className="border border-[#efe7db]/30 px-5 py-3 text-[#efe7db] hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef]"
                       >
                         Abrir en Google Maps
@@ -687,8 +668,7 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                     <FxButton
                       href="#reserva"
                       fullWidth
-                      magnetPadding={18}
-                      magnetStrength={18}
+                      effect="glow"
                       className="bg-[#d9472b] px-6 py-4 text-[#fff7ef] hover:bg-[#c13e25]"
                     >
                       Reservar una mesa
@@ -709,24 +689,6 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           id="contacto"
           className="relative scroll-mt-[72px] md:scroll-mt-[84px] overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <RippleGrid
-              color="#e2684d"
-              variant="cross"
-              cellSize={46}
-              lineWidth={1}
-              glow={0.5}
-              rippleStrength={0.75}
-              rippleSpeed={0.8}
-              rippleSize={1.15}
-              autoRipple="none"
-              mouseInteraction
-              clickRipple
-              intro
-              fade={0.92}
-              opacity={0.42}
-            />
-          </div>
           <div
             className="pointer-events-none absolute -right-32 -top-40 h-[500px] w-[500px] rounded-full border border-[#efe7db]/[0.06]"
             aria-hidden
@@ -761,9 +723,13 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                 <div className="mt-9 flex flex-wrap items-center gap-3">
                   <FxButton
                     href="#reserva"
-                    magnetPadding={22}
-                    magnetStrength={20}
-                    className="bg-[#d9472b] px-6 py-4 text-[#fff7ef] hover:bg-[#c13e25]"
+                    effect="star"
+                    starSurface="#d9472b"
+                    starText="#fff7ef"
+                    starTrack="rgba(255,247,239,0.24)"
+                    starColor="#ffe7d2"
+                    starTrail="#ffb38a"
+                    className="bg-[#d9472b] px-6 py-4 text-[#fff7ef]"
                   >
                     Reservar una mesa
                     <ArrowUpRight
@@ -772,13 +738,15 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                     />
                   </FxButton>
                   {settings.phone && (
-                    <a
+                    <FxAction
+                      as="a"
                       href={`tel:${settings.phone.replace(/\s/g, "")}`}
+                      effect="sheen"
                       className="inline-flex items-center gap-2 border border-[#efe7db]/30 px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#efe7db] hover:bg-[#efe7db]/5"
                     >
                       <Phone className="h-4 w-4" aria-hidden />
                       {settings.phone}
-                    </a>
+                    </FxAction>
                   )}
                 </div>
               </Reveal>

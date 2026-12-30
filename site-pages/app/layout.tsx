@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import ClickSpark from "@/components/reactbits/ClickSpark/ClickSpark";
 import { PAGES_SITE_URL, siteBasePath, siteData } from "../lib/static-data";
 import "./globals.css";
 
@@ -49,28 +48,13 @@ export default function PagesRootLayout({ children }: { children: React.ReactNod
         >
           Saltar al contenido
         </a>
-        <ClickSpark
-          sparkColor={["#e2684d", "#ffb38a", "#efe7db"]}
-          sparkSize={12}
-          sparkRadius={28}
-          sparkCount={10}
-          sparkWidth={2}
-          duration={520}
-          easing="ease-out"
-          shape="streak"
-          randomness={0.35}
-          gravity={140}
-          glow={0.32}
-          ring={false}
-        >
-          <div className="flex min-h-[100svh] flex-col">
-            <Navbar settings={siteData.settings} />
-            <main id="contenido" className="flex-1">
-              {children}
-            </main>
-            <Footer settings={siteData.settings} periods={siteData.periods} />
-          </div>
-        </ClickSpark>
+        <div className="flex min-h-[100svh] flex-col">
+          <Navbar settings={siteData.settings} />
+          <main id="contenido" className="flex-1">
+            {children}
+          </main>
+          <Footer settings={siteData.settings} periods={siteData.periods} />
+        </div>
       </body>
     </html>
   );

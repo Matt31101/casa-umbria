@@ -114,7 +114,7 @@ export async function findOpenSlot(
 export async function selectDateInCalendar(page: Page, iso: string) {
   const [, , d] = iso.split("-").map(Number);
   const targetLabel = monthLabelEs(iso);
-  const heading = page.locator('button[aria-label="Mes anterior"] + p');
+  const heading = page.locator('p.font-display[aria-live="polite"]');
 
   for (let i = 0; i < 6; i++) {
     const current = (await heading.textContent())?.trim();

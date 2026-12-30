@@ -26,6 +26,8 @@ import {
 import { BookingCalendar } from "./BookingCalendar";
 import { FloorPlan } from "@/components/floor/FloorPlan";
 import type { PlanTable } from "@/components/floor/FloorPlanSvg";
+import { SelectControl } from "@/components/ui/SelectControl";
+import { FxAction, FxShine } from "@/components/ui/FxAction";
 import {
   AMBIANCE_FILTERS,
   FEATURE_LABELS,
@@ -162,11 +164,13 @@ export function ProgressSidebar({
           const current = item.n === step;
           return (
             <li key={item.n} className="relative">
-              <button
+              <FxAction
                 type="button"
                 disabled={!done}
                 onClick={() => onStepClick(item.n)}
                 aria-current={current ? "step" : undefined}
+                effect={item.n % 2 === 0 ? "twin" : "sheen"}
+                fullWidth
                 className={cn(
                   "flex w-full items-center gap-3.5 rounded-[3px] px-1 py-2 text-left transition-colors",
                   done && "hover:bg-cream/70",
@@ -195,7 +199,7 @@ export function ProgressSidebar({
                   </span>
                   <span className="mt-0.5 block text-[0.68rem] text-muted/75">{item.hint}</span>
                 </span>
-              </button>
+              </FxAction>
             </li>
           );
         })}
@@ -387,14 +391,19 @@ export function StepTime({
         <div className="mt-8 space-y-4">
           <ErrorBanner title="No hemos podido cargar los horarios">{error}</ErrorBanner>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={onRetry} className="btn btn-forest btn-sm">
+            <FxAction type="button" onClick={onRetry} effect="glare" className="btn btn-forest btn-sm">
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
               Reintentar
-            </button>
-            <button type="button" onClick={onBack} className="btn btn-outline-forest btn-sm">
+            </FxAction>
+            <FxAction
+              type="button"
+              onClick={onBack}
+              effect="sheen"
+              className="btn btn-outline-forest btn-sm"
+            >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
               Cambiar fecha
-            </button>
+            </FxAction>
           </div>
         </div>
       )}
@@ -416,10 +425,16 @@ export function StepTime({
                   ? "El restaurante no abre sus puertas ese día. Elija otra fecha y le mostraremos los horarios disponibles."
                   : "Todas las mesas están ocupadas o el aforo está completo. Pruebe con otro día; seguro que encontramos un hueco."}
               </p>
-              <button type="button" onClick={onBack} className="btn btn-forest mt-6">
+              <FxAction
+                type="button"
+                onClick={onBack}
+                effect="twin"
+                wrapperClassName="mt-6"
+                className="btn btn-forest"
+              >
                 <ArrowLeft className="h-4 w-4" aria-hidden />
                 Elegir otra fecha
-              </button>
+              </FxAction>
             </div>
           )}
 
@@ -442,7 +457,7 @@ export function StepTime({
                     <span className="h-px flex-1 bg-line" aria-hidden />
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
-                    {group.slots.map((slot) => {
+                    {group.slots.map((slot, index) => {
                       const available = slot.is_available;
                       const label = !available
                         ? "Completo"
@@ -452,16 +467,20 @@ export function StepTime({
                             ? "Últimas 2 mesas"
                             : "Disponible";
                       return (
-                        <button
+                        <FxAction
                           key={slot.time}
                           type="button"
                           disabled={!available}
                           onClick={() => onSelect(slot.time)}
+                          effect={index % 2 === 0 ? "twin" : "sheen"}
+                          radius="none"
+                          fullWidth
+                          wrapperClassName="h-full"
                           aria-label={`${slot.time}, ${available ? `${label}, ${slot.available_tables} ${pluralize(slot.available_tables, "mesa disponible", "mesas disponibles")}` : "sin disponibilidad"}`}
                           className={cn(
-                            "group flex flex-col items-center justify-center rounded-[4px] border px-3 py-3.5 text-center transition-all duration-200",
+                            "group flex h-full w-full flex-col items-center justify-center rounded-[4px] border px-3 py-3.5 text-center transition-all duration-200",
                             available
-                              ? "border-line bg-warmwhite hover:-translate-y-0.5 hover:border-forest hover:bg-cream hover:shadow-[0_14px_28px_-22px_rgba(20,40,32,0.55)]"
+                              ? "border-line bg-warmwhite hover:border-forest hover:bg-cream hover:shadow-[0_14px_28px_-22px_rgba(20,40,32,0.55)]"
                               : "cursor-not-allowed border-line/60 bg-cream/35 text-muted/45",
                           )}
                         >
@@ -485,7 +504,7 @@ export function StepTime({
                           >
                             {label}
                           </span>
-                        </button>
+                        </FxAction>
                       );
                     })}
                   </div>
@@ -495,10 +514,15 @@ export function StepTime({
           )}
 
           <div className="mt-9 flex items-center justify-between border-t border-line pt-6">
-            <button type="button" onClick={onBack} className="btn btn-outline-forest btn-sm">
+            <FxAction
+              type="button"
+              onClick={onBack}
+              effect="sheen"
+              className="btn btn-outline-forest btn-sm"
+            >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
               Cambiar fecha
-            </button>
+            </FxAction>
             <p className="hidden text-xs text-muted sm:block">
               Duración estimada de la mesa: {formatDuration(current.duration_minutes)}
             </p>
@@ -553,39 +577,45 @@ export function StepParty({
 
       <div className="mx-auto mt-8 max-w-md rounded-[4px] border border-line bg-cream/40 px-6 py-8 text-center">
         <div className="flex items-center justify-center gap-6 sm:gap-8">
-          <button
+          <FxAction
             type="button"
             onClick={() => onPartyChange(partySize - 1)}
             disabled={partySize <= 1}
+            effect="twin"
+            radius="full"
             className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-warmwhite text-forest transition-all hover:border-forest hover:bg-cream disabled:opacity-35 disabled:hover:border-line disabled:hover:bg-warmwhite"
             aria-label="Quitar un comensal"
           >
             <Minus className="h-5 w-5" aria-hidden />
-          </button>
+          </FxAction>
           <div className="min-w-[96px]" aria-live="polite">
             <p className="font-display text-[4.6rem] leading-none text-forest">{partySize}</p>
             <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
               {pluralize(partySize, "persona", "personas")}
             </p>
           </div>
-          <button
+          <FxAction
             type="button"
             onClick={() => onPartyChange(partySize + 1)}
             disabled={partySize >= maxParty}
+            effect="sheen"
+            radius="full"
             className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-warmwhite text-forest transition-all hover:border-forest hover:bg-cream disabled:opacity-35 disabled:hover:border-line disabled:hover:bg-warmwhite"
             aria-label="Añadir un comensal"
           >
             <Plus className="h-5 w-5" aria-hidden />
-          </button>
+          </FxAction>
         </div>
 
         <div className="mt-7 flex flex-wrap justify-center gap-2">
           {Array.from({ length: maxParty }, (_, index) => index + 1).map((value) => (
-            <button
+            <FxAction
               key={value}
               type="button"
               onClick={() => onPartyChange(value)}
               aria-pressed={partySize === value}
+              effect={value % 2 === 0 ? "twin" : "glare"}
+              radius="full"
               className={cn(
                 "flex h-9 w-9 items-center justify-center rounded-full border text-xs font-semibold transition-colors",
                 partySize === value
@@ -595,7 +625,7 @@ export function StepParty({
               aria-label={`${value} ${pluralize(value, "persona", "personas")}`}
             >
               {value}
-            </button>
+            </FxAction>
           ))}
         </div>
 
@@ -611,10 +641,15 @@ export function StepParty({
             Para {partySize} {pluralize(partySize, "persona", "personas")}, el horario de las{" "}
             {time} ya no tiene mesas disponibles. Puedes elegir otro horario.
           </ErrorBanner>
-          <button type="button" onClick={onGoTime} className="btn btn-outline-forest btn-sm">
+          <FxAction
+            type="button"
+            onClick={onGoTime}
+            effect="sheen"
+            className="btn btn-outline-forest btn-sm"
+          >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
             Elegir otro horario
-          </button>
+          </FxAction>
         </div>
       )}
 
@@ -639,19 +674,27 @@ export function StepParty({
       )}
 
       <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-        <button type="button" onClick={onBack} className="btn btn-outline-forest btn-sm">
+        <FxAction
+          type="button"
+          onClick={onBack}
+          effect="sheen"
+          className="btn btn-outline-forest btn-sm"
+        >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
           Cambiar horario
-        </button>
-        <button
+        </FxAction>
+        <FxAction
           type="button"
           onClick={onContinue}
           disabled={loading || currentSlotUnavailable}
+          effect="magnet"
           className="btn btn-forest"
         >
-          {loading ? "Comprobando disponibilidad…" : "Ver mesas disponibles"}
+          <FxShine color="#fff7ef">
+            {loading ? "Comprobando disponibilidad…" : "Ver mesas disponibles"}
+          </FxShine>
           <ArrowRight className="h-4 w-4" aria-hidden />
-        </button>
+        </FxAction>
       </div>
     </div>
   );
@@ -739,13 +782,15 @@ export function StepTable({
         time={time}
         partySize={partySize}
         extra={
-          <button
+          <FxAction
             type="button"
             onClick={onChangeTime}
+            effect="glare"
+            radius="full"
             className="text-xs font-semibold text-forest underline decoration-gold underline-offset-4 transition-colors hover:text-gold-deep"
           >
             Cambiar horario
-          </button>
+          </FxAction>
         }
       />
 
@@ -754,8 +799,8 @@ export function StepTable({
           <span className="mb-1.5 block text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">
             Personas
           </span>
-          <select
-            className="field-input field-compact w-full"
+          <SelectControl
+            className="field-compact w-full"
             value={partySize}
             onChange={(event) => onPartyChange(Number(event.target.value))}
             aria-label="Filtrar por número de comensales"
@@ -765,15 +810,15 @@ export function StepTable({
                 {value} {pluralize(value, "persona", "personas")}
               </option>
             ))}
-          </select>
+          </SelectControl>
         </label>
 
         <label className="block">
           <span className="mb-1.5 block text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">
             Ubicación
           </span>
-          <select
-            className="field-input field-compact w-full"
+          <SelectControl
+            className="field-compact w-full"
             value={filters.areaId}
             onChange={(event) => onFilterChange("areaId", event.target.value)}
             aria-label="Filtrar por ubicación"
@@ -784,15 +829,15 @@ export function StepTable({
                 {area.name}
               </option>
             ))}
-          </select>
+          </SelectControl>
         </label>
 
         <label className="block">
           <span className="mb-1.5 block text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">
             Tipo de mesa
           </span>
-          <select
-            className="field-input field-compact w-full"
+          <SelectControl
+            className="field-compact w-full"
             value={filters.shape}
             onChange={(event) => onFilterChange("shape", event.target.value)}
             aria-label="Filtrar por tipo de mesa"
@@ -803,15 +848,15 @@ export function StepTable({
                 {SHAPE_LABELS[shape]}
               </option>
             ))}
-          </select>
+          </SelectControl>
         </label>
 
         <label className="block">
           <span className="mb-1.5 block text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">
             Ambiente
           </span>
-          <select
-            className="field-input field-compact w-full"
+          <SelectControl
+            className="field-compact w-full"
             value={filters.ambiance}
             onChange={(event) => onFilterChange("ambiance", event.target.value)}
             aria-label="Filtrar por preferencia de ambiente"
@@ -822,7 +867,7 @@ export function StepTable({
                 {item.label}
               </option>
             ))}
-          </select>
+          </SelectControl>
         </label>
       </div>
 
@@ -837,14 +882,24 @@ export function StepTable({
         <div className="mt-5 space-y-3">
           <ErrorBanner>{planNotice || error}</ErrorBanner>
           <div className="flex flex-wrap gap-2.5">
-            <button type="button" onClick={onRetry} className="btn btn-outline-forest btn-sm">
+            <FxAction
+              type="button"
+              onClick={onRetry}
+              effect="glare"
+              className="btn btn-outline-forest btn-sm"
+            >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
               Actualizar plano
-            </button>
-            <button type="button" onClick={onChangeTime} className="btn btn-outline-forest btn-sm">
+            </FxAction>
+            <FxAction
+              type="button"
+              onClick={onChangeTime}
+              effect="sheen"
+              className="btn btn-outline-forest btn-sm"
+            >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
               Elegir otro horario
-            </button>
+            </FxAction>
           </div>
         </div>
       )}
@@ -869,13 +924,23 @@ export function StepTable({
             {planNotice || "Actualiza el plano o elige otro horario para continuar con tu reserva."}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <button type="button" onClick={onRetry} className="btn btn-forest btn-sm">
+            <FxAction
+              type="button"
+              onClick={onRetry}
+              effect="twin"
+              className="btn btn-forest btn-sm"
+            >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
               Actualizar plano
-            </button>
-            <button type="button" onClick={onChangeTime} className="btn btn-outline-forest btn-sm">
+            </FxAction>
+            <FxAction
+              type="button"
+              onClick={onChangeTime}
+              effect="sheen"
+              className="btn btn-outline-forest btn-sm"
+            >
               Elegir otro horario
-            </button>
+            </FxAction>
           </div>
         </div>
       )}
@@ -901,7 +966,7 @@ export function StepTable({
             {selectedTable ? (
               <div className="overflow-hidden border border-line bg-warmwhite">
                 <div className="h-1 w-full bg-gold" aria-hidden />
-                <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,1fr)_280px] md:items-start md:p-6">
+                <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,1fr)_300px] md:items-start md:p-6">
                   <div>
                     <p className="eyebrow text-gold-deep">Tu selección</p>
                     <div className="mt-3 flex items-baseline justify-between gap-3">
@@ -956,17 +1021,25 @@ export function StepTable({
                   </div>
 
                   <div className="flex flex-col gap-2.5 md:border-l md:border-line md:pl-6 md:pt-7">
-                    <button type="button" onClick={onContinue} className="btn btn-forest w-full">
-                      Continuar con esta mesa
+                    <FxAction
+                      type="button"
+                      onClick={onContinue}
+                      effect="magnet"
+                      fullWidth
+                      className="btn btn-forest w-full"
+                    >
+                      <FxShine color="#fff7ef">Continuar con esta mesa</FxShine>
                       <ArrowRight className="h-4 w-4" aria-hidden />
-                    </button>
-                    <button
+                    </FxAction>
+                    <FxAction
                       type="button"
                       onClick={onClearSelection}
+                      effect="sheen"
+                      radius="full"
                       className="w-full rounded-full py-2 text-xs font-medium text-muted transition-colors hover:text-forest"
                     >
                       Quitar selección
-                    </button>
+                    </FxAction>
                   </div>
                 </div>
               </div>
@@ -995,29 +1068,33 @@ export function StepTable({
                           Disponibles ahora · {compatible.length}
                         </p>
                         <div className="mt-3 flex flex-wrap gap-1.5">
-                          {compatible.map((table) => (
-                            <button
+                          {compatible.map((table, index) => (
+                            <FxAction
                               key={table.id}
                               type="button"
                               onClick={() => onSelectTable(table)}
+                              effect={index % 2 === 0 ? "twin" : "sheen"}
+                              radius="full"
                               className="rounded-full border border-line bg-warmwhite px-3 py-1.5 text-[0.72rem] font-semibold text-forest transition-colors hover:border-forest hover:bg-cream"
                               aria-label={`Seleccionar mesa ${table.number}, ${table.capacity} plazas, ${table.area_name}`}
                             >
                               Mesa {table.number} · {table.capacity}p
-                            </button>
+                            </FxAction>
                           ))}
                         </div>
                       </>
                     ) : (
                       <div className="rounded-[3px] border border-line bg-warmwhite p-4 text-xs leading-relaxed text-muted">
                         Ninguna mesa disponible coincide con estos filtros.{" "}
-                        <button
+                        <FxAction
                           type="button"
                           onClick={onClearFilters}
+                          effect="glare"
+                          radius="full"
                           className="font-semibold text-forest underline decoration-gold underline-offset-4"
                         >
                           Limpiar filtros
-                        </button>
+                        </FxAction>
                       </div>
                     )}
 
@@ -1034,25 +1111,31 @@ export function StepTable({
       )}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-        <button type="button" onClick={onBack} className="btn btn-outline-forest btn-sm">
+        <FxAction
+          type="button"
+          onClick={onBack}
+          effect="sheen"
+          className="btn btn-outline-forest btn-sm"
+        >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
           Volver a comensales
-        </button>
+        </FxAction>
         <div className="flex items-center gap-3">
           {selectedTable && (
             <span className="hidden text-xs text-muted sm:inline">
               Mesa {selectedTable.number} seleccionada
             </span>
           )}
-          <button
+          <FxAction
             type="button"
             onClick={onContinue}
             disabled={!selectedTable}
+            effect="magnet"
             className="btn btn-forest"
           >
-            Continuar
+            <FxShine color="#fff7ef">Continuar</FxShine>
             <ArrowRight className="h-4 w-4" aria-hidden />
-          </button>
+          </FxAction>
         </div>
       </div>
     </div>
@@ -1184,14 +1267,24 @@ export function StepSummary({
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-        <button type="button" onClick={onBack} className="btn btn-outline-forest btn-sm">
+        <FxAction
+          type="button"
+          onClick={onBack}
+          effect="sheen"
+          className="btn btn-outline-forest btn-sm"
+        >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
           Cambiar mesa
-        </button>
-        <button type="button" onClick={onContinue} className="btn btn-forest">
-          Continuar con mis datos
+        </FxAction>
+        <FxAction
+          type="button"
+          onClick={onContinue}
+          effect="twin"
+          className="btn btn-forest"
+        >
+          <FxShine color="#fff7ef">Continuar con mis datos</FxShine>
           <ArrowRight className="h-4 w-4" aria-hidden />
-        </button>
+        </FxAction>
       </div>
     </div>
   );
@@ -1330,13 +1423,13 @@ export function CustomerForm({
             <label htmlFor="occasion" className="field-label">
               ¿Alguna ocasión especial? <span className="font-normal text-muted">(opcional)</span>
             </label>
-            <select id="occasion" className="field-input" {...register("occasion")}>
+            <SelectControl id="occasion" {...register("occasion")}>
               {OCCASIONS.map((occasion) => (
                 <option key={occasion} value={occasion}>
                   {occasion}
                 </option>
               ))}
-            </select>
+            </SelectControl>
           </div>
           <div className="flex items-end">
             <p className="rounded-[3px] border border-line bg-cream/50 px-4 py-3 text-xs leading-relaxed text-muted">
@@ -1405,14 +1498,19 @@ export function CustomerForm({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-          <button type="button" onClick={onBack} className="btn btn-outline-forest btn-sm">
+          <FxAction
+            type="button"
+            onClick={onBack}
+            effect="sheen"
+            className="btn btn-outline-forest btn-sm"
+          >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
             Volver al resumen
-          </button>
-          <button type="submit" className="btn btn-forest">
-            Revisar reserva
+          </FxAction>
+          <FxAction type="submit" effect="twin" className="btn btn-forest">
+            <FxShine color="#fff7ef">Revisar reserva</FxShine>
             <ArrowRight className="h-4 w-4" aria-hidden />
-          </button>
+          </FxAction>
         </div>
       </form>
     </div>
@@ -1475,14 +1573,16 @@ export function StepConfirm({
         <div className="rounded-[4px] border border-line bg-warmwhite p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <p className="eyebrow text-gold-deep">Su reserva</p>
-            <button
+            <FxAction
               type="button"
               onClick={onBack}
               disabled={submitting}
+              effect="sheen"
+              radius="full"
               className="text-xs font-semibold text-forest underline decoration-gold underline-offset-4 hover:text-gold-deep disabled:opacity-50"
             >
               Editar
-            </button>
+            </FxAction>
           </div>
           <p className="mt-3 font-display text-[2.2rem] leading-none text-forest">
             Mesa {table.number}
@@ -1524,14 +1624,16 @@ export function StepConfirm({
         <div className="rounded-[4px] border border-line bg-warmwhite p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <p className="eyebrow text-gold-deep">Sus datos</p>
-            <button
+            <FxAction
               type="button"
               onClick={onEditData}
               disabled={submitting}
+              effect="sheen"
+              radius="full"
               className="text-xs font-semibold text-forest underline decoration-gold underline-offset-4 hover:text-gold-deep disabled:opacity-50"
             >
               Editar
-            </button>
+            </FxAction>
           </div>
           <p className="mt-3 font-display text-[1.65rem] leading-tight text-forest">
             {customer.firstName} {customer.lastName}
@@ -1574,53 +1676,58 @@ export function StepConfirm({
           <ErrorBanner title="No hemos podido confirmar tu reserva">{submitError.message}</ErrorBanner>
           <div className="flex flex-wrap gap-2.5">
             {conflictTable && (
-              <button
+              <FxAction
                 type="button"
                 onClick={onChooseTable}
                 disabled={submitting}
+                effect="twin"
                 className="btn btn-forest btn-sm"
               >
                 Elegir otra mesa
-              </button>
+              </FxAction>
             )}
             {conflictTime && (
-              <button
+              <FxAction
                 type="button"
                 onClick={onChangeTime}
                 disabled={submitting}
+                effect="sheen"
                 className="btn btn-forest btn-sm"
               >
                 Elegir otro horario
-              </button>
+              </FxAction>
             )}
             {!conflictTable && !conflictTime && (
-              <button
+              <FxAction
                 type="button"
                 onClick={onEditData}
                 disabled={submitting}
+                effect="glare"
                 className="btn btn-forest btn-sm"
               >
                 Revisar mis datos
-              </button>
+              </FxAction>
             )}
           </div>
         </div>
       )}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-        <button
+        <FxAction
           type="button"
           onClick={onBack}
           disabled={submitting}
+          effect="sheen"
           className="btn btn-outline-forest btn-sm"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
           Volver
-        </button>
-        <button
+        </FxAction>
+        <FxAction
           type="button"
           onClick={onConfirm}
           disabled={submitting}
+          effect="magnet"
           className="btn btn-gold btn-lg min-w-[220px]"
         >
           {submitting ? (
@@ -1633,11 +1740,13 @@ export function StepConfirm({
             </>
           ) : (
             <>
-              Confirmar reserva
+              <FxShine color="#0e0c0a" shineColor="#d9472b">
+                Confirmar reserva
+              </FxShine>
               <CheckCircle2 className="h-4 w-4" aria-hidden />
             </>
           )}
-        </button>
+        </FxAction>
       </div>
       <p className="mt-4 text-center text-[0.7rem] leading-relaxed text-muted">
         Al confirmar, la reserva se guarda en nuestro sistema y recibirá un número de reserva.
@@ -1846,36 +1955,59 @@ export function ConfirmationResult({
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 border-t border-line bg-warmwhite px-6 py-6">
-          <button type="button" onClick={downloadIcs} className="btn btn-forest btn-sm">
+          <FxAction
+            type="button"
+            onClick={downloadIcs}
+            effect="twin"
+            className="btn btn-forest btn-sm"
+          >
             <Download className="h-4 w-4" aria-hidden />
             Añadir al calendario
-          </button>
+          </FxAction>
           {mode === "home" ? (
             <>
-              <Link href="#carta" className="btn btn-outline-forest btn-sm">
+              <FxAction
+                href="#carta"
+                effect="sheen"
+                className="btn btn-outline-forest btn-sm"
+              >
                 Ver la carta
-              </Link>
-              <Link href="#historia" className="btn btn-outline-forest btn-sm">
+              </FxAction>
+              <FxAction
+                href="#historia"
+                effect="glare"
+                className="btn btn-outline-forest btn-sm"
+              >
                 Sobre la casa
-              </Link>
+              </FxAction>
             </>
           ) : (
             <>
-              <Link href="/" className="btn btn-outline-forest btn-sm">
+              <FxAction
+                href="/"
+                effect="sheen"
+                className="btn btn-outline-forest btn-sm"
+              >
                 Volver al inicio
-              </Link>
-              <Link href="/carta" className="btn btn-outline-forest btn-sm">
+              </FxAction>
+              <FxAction
+                href="/carta"
+                effect="glare"
+                className="btn btn-outline-forest btn-sm"
+              >
                 Ver la carta
-              </Link>
+              </FxAction>
             </>
           )}
-          <button
+          <FxAction
             type="button"
             onClick={onReset}
+            effect="glare"
+            radius="full"
             className="rounded-full px-3 py-2 text-xs font-semibold text-muted underline decoration-line underline-offset-4 transition-colors hover:text-forest"
           >
             Hacer otra reserva
-          </button>
+          </FxAction>
         </div>
       </div>
     </div>

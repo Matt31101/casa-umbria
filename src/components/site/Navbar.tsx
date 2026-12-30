@@ -7,6 +7,7 @@ import { Dialog } from "radix-ui";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { FxButton } from "@/components/ui/FxButton";
+import { FxAction } from "@/components/ui/FxAction";
 import { cn } from "@/lib/utils";
 import type { RestaurantSettings } from "@/lib/types";
 
@@ -115,21 +116,23 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
             )}
             <FxButton
               href="/#reserva"
-              magnetPadding={12}
-              magnetStrength={12}
+              effect="shine"
+              shineBase="#efe7db"
+              shineColor="#ffd9bf"
               className="border border-[#efe7db]/35 px-4 py-2.5 text-[0.62rem] text-[#efe7db] hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef] sm:px-5 sm:text-[0.68rem]"
             >
               Reservar
             </FxButton>
-            <button
+            <FxAction
               type="button"
               onClick={() => setOpen(true)}
+              effect="twin"
               className="inline-flex h-10 w-10 items-center justify-center border border-[#efe7db]/30 text-[#efe7db] transition-colors hover:border-[#efe7db] hover:bg-[#efe7db]/10 lg:hidden"
               aria-label="Abrir menú de navegación"
               aria-expanded={open}
             >
               <Menu className="h-5 w-5" aria-hidden />
-            </button>
+            </FxAction>
           </div>
         </div>
       </header>
@@ -183,7 +186,7 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
                 <FxButton
                   href="/#reserva"
                   fullWidth
-                  magnetic={false}
+                  effect="sheen"
                   onClick={() => setOpen(false)}
                   className="mt-5 bg-[#0e0c0a] px-5 py-3.5 text-[#efe7db] hover:bg-[#1c1713]"
                 >

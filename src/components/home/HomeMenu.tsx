@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FxButton } from "@/components/ui/FxButton";
+import { FxAction } from "@/components/ui/FxAction";
 import { TAG_LABELS } from "@/lib/constants";
 import { formatPrice, pluralize } from "@/lib/utils";
 import type { MenuCategory, MenuItem } from "@/lib/types";
@@ -71,8 +72,7 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
             <div className="mt-5">
               <FxButton
                 href="/carta"
-                magnetPadding={14}
-                magnetStrength={15}
+                effect="twin"
                 className="border border-[#efe7db]/30 px-5 py-3 text-[#efe7db] hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef]"
               >
                 Ver la carta completa
@@ -90,16 +90,18 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
           role="tablist"
           aria-label="Categorías de la carta"
         >
-          {groups.map((group) => {
+          {groups.map((group, index) => {
             const active = group.category.slug === activeGroup.category.slug;
             return (
-              <button
+              <FxAction
                 key={group.category.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveSlug(group.category.slug)}
-                className={`-mb-px shrink-0 border-b-2 pb-4 text-[0.95rem] font-medium transition-colors duration-300 ${
+                effect={index % 2 === 0 ? "sheen" : "glare"}
+                wrapperClassName="-mb-px shrink-0"
+                className={`border-b-2 pb-4 text-[0.95rem] font-medium transition-colors duration-300 ${
                   active
                     ? "border-[#d9472b] text-[#efe7db]"
                     : "border-transparent text-[#efe7db]/45 hover:text-[#efe7db]/85"
@@ -109,7 +111,7 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
                 <span className="ml-1.5 align-super text-[0.58rem] font-semibold tabular-nums text-[#efe7db]/40">
                   {group.items.length}
                 </span>
-              </button>
+              </FxAction>
             );
           })}
         </div>

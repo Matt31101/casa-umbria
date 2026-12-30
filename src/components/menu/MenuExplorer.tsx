@@ -6,6 +6,7 @@ import { ArrowLeftRight, ArrowUpRight, Search, SearchX, X } from "lucide-react";
 import { DishModal } from "@/components/menu/DishModal";
 import { TagIcon } from "@/components/ui/TagIcon";
 import { FxButton } from "@/components/ui/FxButton";
+import { FxAction } from "@/components/ui/FxAction";
 import { MENU_TAGS, TAG_LABELS, TAG_SHORT_LABELS } from "@/lib/constants";
 import { cn, formatPrice, pluralize } from "@/lib/utils";
 import type { MenuCategory, MenuItem, MenuTag } from "@/lib/types";
@@ -175,10 +176,12 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                 role="group"
                 aria-label="Filtrar por categoría"
               >
-                <button
+                <FxAction
                   type="button"
                   onClick={() => setActiveCategory("all")}
                   aria-pressed={activeCategory === "all"}
+                  effect="twin"
+                  wrapperClassName="shrink-0"
                   className={cn(
                     "shrink-0 rounded-none border px-4 py-2 text-[0.78rem] font-medium tracking-[0.01em] transition-all duration-300",
                     activeCategory === "all"
@@ -187,16 +190,18 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                   )}
                 >
                   Toda la carta
-                </button>
-                {orderedCategories.map((category) => {
+                </FxAction>
+                {orderedCategories.map((category, index) => {
                   const count = items.filter((item) => item.category_id === category.id).length;
                   if (count === 0) return null;
                   return (
-                    <button
+                    <FxAction
                       key={category.id}
                       type="button"
                       onClick={() => setActiveCategory(category.slug)}
                       aria-pressed={activeCategory === category.slug}
+                      effect={index % 2 === 0 ? "glare" : "sheen"}
+                      wrapperClassName="shrink-0"
                       className={cn(
                         "shrink-0 rounded-none border px-4 py-2 text-[0.78rem] font-medium tracking-[0.01em] transition-all duration-300",
                         activeCategory === category.slug
@@ -205,7 +210,7 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                       )}
                     >
                       {category.name}
-                    </button>
+                    </FxAction>
                   );
                 })}
               </div>
@@ -228,14 +233,16 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                   autoComplete="off"
                 />
                 {query && (
-                  <button
+                  <FxAction
                     type="button"
                     onClick={() => setQuery("")}
-                    className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-none text-[#efe7db]/55 transition-colors hover:bg-white/10 hover:text-[#efe7db]"
+                    effect="glare"
+                    wrapperClassName="absolute right-2.5 top-1/2 z-10 -translate-y-1/2"
+                    className="flex h-8 w-8 items-center justify-center rounded-none text-[#efe7db]/55 transition-colors hover:bg-white/10 hover:text-[#efe7db]"
                     aria-label="Borrar búsqueda"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden />
-                  </button>
+                  </FxAction>
                 )}
               </div>
             </div>
@@ -248,14 +255,16 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
               <span className="shrink-0 pr-1 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db]/35">
                 Preferencias
               </span>
-              {MENU_TAGS.filter((tag) => tag !== "gluten_free").map((tag) => {
+              {MENU_TAGS.filter((tag) => tag !== "gluten_free").map((tag, index) => {
                 const active = activeTags.includes(tag);
                 return (
-                  <button
+                  <FxAction
                     key={tag}
                     type="button"
                     onClick={() => toggleTag(tag)}
                     aria-pressed={active}
+                    effect={index % 2 === 0 ? "sheen" : "glare"}
+                    wrapperClassName="shrink-0"
                     className={cn(
                       "inline-flex shrink-0 items-center gap-1.5 rounded-none border px-3 py-1.5 text-[0.7rem] font-medium transition-all duration-300",
                       active
@@ -265,17 +274,19 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                   >
                     <TagIcon tag={tag} className="h-3 w-3" />
                     {TAG_SHORT_LABELS[tag]}
-                  </button>
+                  </FxAction>
                 );
               })}
               {hasFilters && (
-                <button
+                <FxAction
                   type="button"
                   onClick={clearFilters}
+                  effect="glare"
+                  wrapperClassName="shrink-0"
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-none px-2.5 py-1.5 text-[0.7rem] font-semibold text-[#e2684d] underline decoration-[#e2684d]/50 underline-offset-4 transition-colors hover:text-[#efe7db]"
                 >
                   Limpiar filtros
-                </button>
+                </FxAction>
               )}
             </div>
           </div>
@@ -308,13 +319,15 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
               )}
             </p>
             {!groupedView && hasFilters && (
-              <button
+              <FxAction
                 type="button"
                 onClick={() => setActiveCategory("all")}
+                effect="twin"
+                radius="full"
                 className="text-xs font-semibold text-[#e2684d] underline decoration-[#e2684d]/50 underline-offset-4 transition-colors hover:text-[#efe7db]"
               >
                 Ver toda la carta
-              </button>
+              </FxAction>
             )}
           </div>
 
@@ -413,13 +426,15 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
                 Prueba con otra categoría, busca un ingrediente diferente o elimina alguna
                 preferencia para ver más opciones.
               </p>
-              <button
+              <FxAction
                 type="button"
                 onClick={clearFilters}
-                className="mt-7 inline-flex min-h-[3rem] items-center justify-center rounded-none bg-[#efe7db] px-6 text-[0.8rem] font-semibold text-[#0e0c0a] transition-colors hover:bg-white"
+                effect="magnet"
+                wrapperClassName="mt-7"
+                className="inline-flex min-h-[3rem] items-center justify-center rounded-none bg-[#efe7db] px-6 text-[0.8rem] font-semibold text-[#0e0c0a] transition-colors hover:bg-white"
               >
                 Limpiar filtros
-              </button>
+              </FxAction>
             </div>
           ) : allFilteredDrinks ? (
             <div>
@@ -491,9 +506,13 @@ function MenuReserveBanner() {
             <FxButton
               href="/#reserva"
               fullWidth
-              magnetPadding={18}
-              magnetStrength={18}
-              className="min-h-[3.25rem] bg-[#0e0c0a] px-7 text-[#efe7db] hover:bg-[#1c1713]"
+              effect="star"
+              starSurface="#0e0c0a"
+              starText="#efe7db"
+              starTrack="rgba(239,231,219,0.2)"
+              starColor="#ffb38a"
+              starTrail="#d9472b"
+              className="min-h-[3.25rem] bg-[#0e0c0a] px-7 text-[#efe7db]"
             >
               Reservar una mesa
               <ArrowUpRight
@@ -529,9 +548,11 @@ function DishCard({
 }) {
   return (
     <article className={cn("group", className)}>
-      <button
+      <FxAction
         type="button"
         onClick={onOpen}
+        effect="sheen"
+        fullWidth
         className="block w-full text-left focus-visible:outline-offset-4"
         aria-label={`Ver detalle de ${item.name}${!item.is_available ? " (agotado hoy)" : ""}`}
       >
@@ -605,7 +626,7 @@ function DishCard({
             ))}
           </div>
         )}
-      </button>
+      </FxAction>
     </article>
   );
 }
@@ -623,9 +644,11 @@ function DrinkRow({
 }) {
   return (
     <article className="group border-b border-[#efe7db]/12 first:border-t first:border-[#efe7db]/12">
-      <button
+      <FxAction
         type="button"
         onClick={onOpen}
+        effect="glare"
+        fullWidth
         className="grid w-full grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-4 py-5 text-left focus-visible:outline-offset-4 sm:grid-cols-[72px_minmax(0,1fr)_auto] sm:gap-6 md:py-6"
         aria-label={`Ver detalle de ${item.name}${!item.is_available ? " (agotado hoy)" : ""}`}
       >
@@ -675,7 +698,7 @@ function DrinkRow({
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </span>
         </span>
-      </button>
+      </FxAction>
     </article>
   );
 }

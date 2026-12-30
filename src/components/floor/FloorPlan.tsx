@@ -6,6 +6,7 @@ import { FEATURE_LABELS, SHAPE_LABELS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { RestaurantArea } from "@/lib/types";
 import { FloorPlanSvg, PLAN_STATUS_LABELS, type HoverPoint, type PlanTable } from "./FloorPlanSvg";
+import { FxAction } from "@/components/ui/FxAction";
 
 interface FloorPlanProps {
   tables: PlanTable[];
@@ -83,36 +84,43 @@ export function FloorPlan({
           Plano de sala · {tables.length} mesas
         </p>
         <div className="flex items-center gap-0.5" role="group" aria-label="Controles de zoom del plano">
-          <button
+          <FxAction
             type="button"
             onClick={() => setZoom((z) => Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(2))))}
             disabled={zoom <= MIN_ZOOM}
+            effect="sheen"
+            radius="full"
             className="flex h-8 w-8 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/8 disabled:opacity-30"
             aria-label="Reducir zoom del plano"
           >
             <Minus className="h-4 w-4" aria-hidden />
-          </button>
+          </FxAction>
           <span className="w-12 text-center text-xs font-semibold tabular-nums text-forest" aria-live="polite">
             {Math.round(zoom * 100)}%
           </span>
-          <button
+          <FxAction
             type="button"
             onClick={() => setZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(2))))}
             disabled={zoom >= MAX_ZOOM}
+            effect="twin"
+            radius="full"
             className="flex h-8 w-8 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/8 disabled:opacity-30"
             aria-label="Ampliar zoom del plano"
           >
             <Plus className="h-4 w-4" aria-hidden />
-          </button>
-          <button
+          </FxAction>
+          <FxAction
             type="button"
             onClick={() => setZoom(1)}
             disabled={zoom === 1}
-            className="ml-1 flex h-8 w-8 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/8 disabled:opacity-30"
+            effect="glare"
+            radius="full"
+            wrapperClassName="ml-1"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/8 disabled:opacity-30"
             aria-label="Restablecer zoom"
           >
             <Maximize2 className="h-3.5 w-3.5" aria-hidden />
-          </button>
+          </FxAction>
         </div>
       </div>
 

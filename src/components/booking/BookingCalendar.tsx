@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { FxAction } from "@/components/ui/FxAction";
 import {
   buildMonthGrid,
   cn,
@@ -60,27 +61,31 @@ export function BookingCalendar({
   return (
     <div className="rounded-[4px] border border-line bg-warmwhite p-4 sm:p-6">
       <div className="flex items-center justify-between gap-4">
-        <button
+        <FxAction
           type="button"
           onClick={() => moveMonth(-1)}
           disabled={!canPrev}
+          effect="sheen"
+          radius="full"
           className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-forest transition-colors hover:border-forest/40 hover:bg-cream disabled:opacity-30 disabled:hover:border-line disabled:hover:bg-transparent"
           aria-label="Mes anterior"
         >
           <ChevronLeft className="h-4.5 w-4.5" aria-hidden />
-        </button>
+        </FxAction>
         <p className="font-display text-[1.55rem] leading-none text-forest" aria-live="polite">
           {formatMonthYear(view.year, view.month)}
         </p>
-        <button
+        <FxAction
           type="button"
           onClick={() => moveMonth(1)}
           disabled={!canNext}
+          effect="twin"
+          radius="full"
           className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-forest transition-colors hover:border-forest/40 hover:bg-cream disabled:opacity-30 disabled:hover:border-line disabled:hover:bg-transparent"
           aria-label="Mes siguiente"
         >
           <ChevronRight className="h-4.5 w-4.5" aria-hidden />
-        </button>
+        </FxAction>
       </div>
 
       <div className="mt-6 grid grid-cols-7 gap-1">
@@ -107,7 +112,7 @@ export function BookingCalendar({
           const isToday = cell.iso === today;
 
           return (
-            <button
+            <FxAction
               key={cell.iso}
               type="button"
               disabled={disabled}
@@ -115,8 +120,11 @@ export function BookingCalendar({
               aria-label={`${cell.day}${isClosed ? ", cerrado" : ""}${isToday ? ", hoy" : ""}`}
               aria-pressed={isSelected}
               title={isClosed ? "Cerrado" : outOfRange ? "Fuera del periodo de reserva" : undefined}
+              effect={isSelected ? "twin" : cell.day % 2 === 0 ? "glare" : "sheen"}
+              radius="full"
+              fullWidth
               className={cn(
-                "relative flex aspect-square min-h-[42px] items-center justify-center rounded-full text-sm font-medium tabular-nums transition-all duration-200 sm:min-h-[48px] sm:text-[0.95rem]",
+                "relative flex aspect-square min-h-[42px] w-full items-center justify-center rounded-full text-sm font-medium tabular-nums transition-all duration-200 sm:min-h-[48px] sm:text-[0.95rem]",
                 disabled && "cursor-not-allowed text-muted/35",
                 !disabled && !isSelected && "text-forest hover:bg-cream",
                 isSelected && "bg-forest font-semibold text-cream shadow-[0_10px_24px_-14px_rgba(20,40,32,0.8)]",
@@ -130,7 +138,7 @@ export function BookingCalendar({
                   aria-hidden
                 />
               )}
-            </button>
+            </FxAction>
           );
         })}
       </div>

@@ -120,9 +120,13 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
             <FxButton
               href="#reserva"
               fullWidth
-              magnetPadding={26}
-              magnetStrength={22}
-              className="justify-between gap-8 bg-[#d9472b] px-6 py-4 tracking-[0.2em] text-[#fff7ef] hover:bg-[#c13e25]"
+              effect="star"
+              starSurface="#d9472b"
+              starText="#fff7ef"
+              starTrack="rgba(255,247,239,0.24)"
+              starColor="#ffe7d2"
+              starTrail="#ffb38a"
+              className="justify-between gap-8 bg-[#d9472b] px-6 py-4 tracking-[0.2em] text-[#fff7ef]"
             >
               Reservar mesa
               <ArrowUpRight

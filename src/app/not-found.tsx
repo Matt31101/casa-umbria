@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowLeft, UtensilsCrossed } from "lucide-react";
+import { FxAction } from "@/components/ui/FxAction";
 
 export default function NotFound() {
   return (
@@ -22,13 +22,23 @@ export default function NotFound() {
           conocido.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link href="/" className="btn btn-gold">
+          <FxAction
+            href="/"
+            effect="magnet"
+            radius="full"
+            className="btn btn-gold"
+          >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             Volver al inicio
-          </Link>
-          <Link href="/carta" className="btn btn-outline-cream">
+          </FxAction>
+          <FxAction
+            href="/carta"
+            effect="sheen"
+            radius="full"
+            className="btn btn-outline-cream"
+          >
             Ver la carta
-          </Link>
+          </FxAction>
         </div>
       </div>
     </main>

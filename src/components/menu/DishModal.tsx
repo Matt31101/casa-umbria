@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { AlertCircle, CheckCircle2, Info, XCircle } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
+import { FxAction } from "@/components/ui/FxAction";
 import { TagIcon, darkTagChipClass } from "@/components/ui/TagIcon";
 import { TAG_LABELS } from "@/lib/constants";
 import { formatPrice } from "@/lib/utils";
@@ -133,20 +133,24 @@ export function DishModal({ item, category, currency, onClose }: DishModalProps)
 
             <div className="mt-7">
               {item.is_available ? (
-                <Link
+                <FxAction
                   href="/reservar"
+                  effect="sheen"
+                  fullWidth
                   className="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-none bg-[#efe7db] px-7 text-[0.82rem] font-semibold tracking-[0.02em] text-[#0e0c0a] transition-colors duration-300 hover:bg-white"
                 >
                   Reservar una mesa
-                </Link>
+                </FxAction>
               ) : (
-                <button
+                <FxAction
                   type="button"
+                  effect="sheen"
+                  fullWidth
                   className="inline-flex min-h-[3.25rem] w-full cursor-not-allowed items-center justify-center rounded-none border border-[#efe7db]/10 bg-white/[0.05] px-7 text-[0.82rem] font-semibold tracking-[0.02em] text-[#efe7db]/35"
                   disabled
                 >
                   No disponible hoy
-                </button>
+                </FxAction>
               )}
             </div>
           </div>
