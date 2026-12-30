@@ -67,7 +67,7 @@ on conflict (user_id) do nothing;
 
 ### Experiencia pública
 
-- **Home con reserva primero** (`/`): entrada editorial inspirada en la estética de la plantilla Nagi (tinta cálida `#0E0C0A`, crema `#EFE7DB` y bermellón `#D9472B`), con portada fotográfica a pantalla completa y logotipo tipográfico gigante, CTA bermellón y una franja de reserva visible desde el primer pantallazo. El **asistente de reserva real de 7 pasos** está integrado en la propia home (`#reserva`) con el mismo lenguaje visual: calendario, horarios, comensales, **plano interactivo del salón**, resumen, datos y confirmación. Solo después de la reserva aparecen la carta (`#carta`, con pestañas por categoría, precios, etiquetas y enlaces a la ficha de cada plato), la historia de la casa (`#historia`), el chef (`#chef`), los espacios (`#ambiente`), la galería con lightbox (`#galeria`), la visita con horarios y mapa (`#visita`) y el cierre de contacto (`#contacto`). Al confirmar la reserva se ofrecen accesos directos a la carta y a la historia. Respeta `prefers-reduced-motion` y se adapta a móvil sin desbordamientos.
+- **Home con reserva primero** (`/`): entrada editorial inspirada en la estética de la plantilla Nagi (tinta cálida `#0E0C0A`, crema `#EFE7DB` y bermellón `#D9472B`), con portada a pantalla completa sobre un fondo gastronómico oscuro (plato y copas) y el efecto **ParticleRays** de React Bits (haces de luz y partículas WebGL que reaccionan al puntero), nombre “Casa Umbría” en el centro, CTA bermellón y una franja de reserva visible desde el primer pantallazo. El **asistente de reserva real de 7 pasos** está integrado en la propia home (`#reserva`) con el mismo lenguaje visual: calendario, horarios, comensales, **plano interactivo del salón**, resumen, datos y confirmación. Solo después de la reserva aparecen la carta (`#carta`, con pestañas por categoría, precios, etiquetas y enlaces a la ficha de cada plato), la historia de la casa (`#historia`), el chef (`#chef`), los espacios (`#ambiente`), la galería con lightbox (`#galeria`), la visita con horarios y mapa (`#visita`) y el cierre de contacto (`#contacto`). Al confirmar la reserva se ofrecen accesos directos a la carta y a la historia. Respeta `prefers-reduced-motion` y se adapta a móvil sin desbordamientos.
 - **Carta digital** (`/carta`): 29 platos en 11 categorías con fotografía, descripción, ingredientes, precio, etiquetas y disponibilidad. Búsqueda por nombre/ingrediente/etiqueta, filtros por categoría y etiquetas, ficha modal accesible con enlace profundo (`/carta?plato=slug`). Los alérgenos solo se muestran si el restaurante los ha declarado; no se han inventado. Comparte la dirección visual de la home (tinta cálida, crema y bermellón, esquinas rectas, titulares serif de gran escala, listas editoriales para vinos y cócteles, banner bermellón de reserva y modal oscuro).
 - **Reserva con plano interactivo** (`/reservar`): flujo de 7 pasos + resultado, con plano SVG real construido por código (muros, ventanas, puertas, pasillos, zonas, cocina/barra, mesas y sillas). Cada mesa es un elemento enfocable y seleccionable; las sillas dibujadas coinciden exactamente con `capacity`. Filtros por comensales, zona, tipo de mesa y ambiente. Zoom, desplazamiento táctil y ficha lateral. En móvil se usan accesos táctiles de selección además del plano. La página `/reservar` conserva el mismo asistente y tema oscuro/cálido que la home.
 - **SEO**: metadatos, Open Graph/Twitter, `sitemap.xml`, `robots.txt`, JSON-LD `Restaurant` + `ReserveAction`, páginas legales (`/legal/aviso-legal`, `/legal/privacidad`, `/legal/cookies`).
@@ -114,6 +114,7 @@ src/
     booking/                asistente de reserva y vistas por paso
     floor/                  geometría del plano, SVG y plano público con zoom
     home/, menu/, site/, brand/, ui/
+    backgrounds/ParticleRays/  fondo WebGL de haces de luz y partículas (React Bits)
   lib/
     supabase/               clientes browser/server/public/proxy
     data/public.ts          lectura pública cacheada por petición
@@ -238,6 +239,7 @@ Instaladas con `npx skills add` en `.agents/skills` (y registradas en `skills-lo
 - `vercel-labs/agent-skills@vercel-react-best-practices` — pautas de rendimiento React/Next.
 - `vercel-labs/agent-skills@web-design-guidelines` — revisión de interfaz y accesibilidad.
 - `supabase/agent-skills@supabase` y `@supabase-postgres-best-practices` — RLS, funciones, privilegios y esquema Postgres.
+- `react-bits` — obtención del componente ParticleRays desde el registro oficial de React Bits.
 - `microsoft/playwright-cli@playwright-cli` y `currents-dev/playwright-best-practices-skill@playwright-best-practices` — automatización y buenas prácticas E2E.
 - `obra/superpowers@verification-before-completion` — verificación con evidencia antes de cerrar.
 - `vercel-labs/agent-skills@vercel-composition-patterns` — patrones de composición React.
@@ -251,3 +253,4 @@ También se consultó la skill base `find-skills` para localizar el catálogo. S
 - Código, textos, identidad “Casa Umbría”, plano SVG y datos de ejemplo: elaboración propia para este proyecto.
 - Fotografías: Unsplash (uso permitido por la licencia de Unsplash). Los identificadores de cada imagen están en [CREDITS.md](CREDITS.md).
 - Iconos: Lucide (ISC). Tipografías: Fraunces y Manrope vía Google Fonts (SIL Open Font License).
+- Fondo animado de la portada: componente **ParticleRays** de [React Bits](https://reactbits.dev/c/backgrounds/particle-rays) (David Haz, licencia MIT + Commons Clause), obtenido del registro público de React Bits y adaptado con la paleta bermellón/ámbar de Casa Umbría. Respeta `prefers-reduced-motion` y se pausa cuando no está visible.

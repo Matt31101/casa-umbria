@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import ParticleRays from "@/components/backgrounds/ParticleRays/ParticleRays";
 import type { OpeningPeriod, RestaurantSettings } from "@/lib/types";
 import { formatTimeRange } from "@/lib/utils";
 
@@ -19,25 +20,59 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[82svh] flex-col overflow-hidden bg-[#0e0c0a] text-[#efe7db] md:min-h-[82svh]"
+      className="relative flex min-h-[82svh] flex-col overflow-hidden bg-[#080605] text-[#efe7db] md:min-h-[82svh]"
     >
+      {/* Fondo gastronómico oscuro */}
       <Image
-        src="/images/hero.jpg"
-        alt="Comedor de Casa Umbría al atardecer, con mesas de madera y lámparas cálidas"
+        src="/images/menu/pichon-bresse.jpg"
+        alt=""
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="scale-[1.04] object-cover object-center opacity-[0.62] saturate-[0.82]"
       />
+      <div className="absolute inset-0 bg-[#080605]/35" aria-hidden />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, rgba(14,12,10,0.82) 0%, rgba(14,12,10,0.38) 30%, rgba(14,12,10,0.5) 62%, rgba(14,12,10,0.96) 100%), radial-gradient(ellipse at 50% 42%, rgba(217,71,43,0.16), transparent 58%)",
+            "radial-gradient(ellipse at 50% 42%, rgba(8,6,5,0.28) 0%, rgba(8,6,5,0.62) 52%, rgba(8,6,5,0.96) 100%), linear-gradient(180deg, rgba(8,6,5,0.86) 0%, rgba(8,6,5,0.28) 28%, rgba(8,6,5,0.46) 64%, rgba(8,6,5,0.98) 100%)",
         }}
         aria-hidden
       />
-      <div className="grain pointer-events-none absolute inset-0" aria-hidden />
+
+      {/* Haces de luz y partículas (React Bits · ParticleRays) */}
+      <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden>
+        <ParticleRays
+          color="#ff5a36"
+          particleColor="#ffb38a"
+          intensity={1.05}
+          spread={1}
+          length={1.05}
+          originX={0.5}
+          angle={0}
+          rayCount={14}
+          particleCount={9000}
+          particleSize={1}
+          speed={0.72}
+          sparkle={1}
+          hoverRadius={0.16}
+          rippleStrength={0.9}
+          rippleSpeed={1}
+          intro
+          introDuration={1.8}
+          className="absolute inset-0 h-full w-full"
+        />
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 z-[3]"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 50% 44%, rgba(8,6,5,0.34) 0%, rgba(8,6,5,0.12) 34%, transparent 58%), linear-gradient(180deg, rgba(8,6,5,0.58) 0%, transparent 22%, transparent 66%, rgba(8,6,5,0.92) 100%)",
+        }}
+        aria-hidden
+      />
+      <div className="grain pointer-events-none absolute inset-0 z-[4]" aria-hidden />
 
       <div className="container-x relative z-10 flex flex-1 flex-col pb-7 pt-28 md:pb-9 md:pt-32">
         <div className="flex flex-1 items-center justify-center py-10 md:py-12">
@@ -45,7 +80,7 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
             initial={reduce ? false : { opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduce ? 0 : 1, ease: EASE, delay: 0.18 }}
-            className="text-center font-display text-[clamp(4rem,13.2vw,13rem)] font-normal leading-[0.84] tracking-[-0.045em] text-[#efe7db]"
+            className="text-center font-display text-[clamp(4rem,13.2vw,13rem)] font-normal leading-[0.84] tracking-[-0.045em] text-[#f5eee3] [text-shadow:0_6px_46px_rgba(0,0,0,0.65)]"
           >
             {settings.name}
           </motion.h1>
