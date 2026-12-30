@@ -2,9 +2,8 @@
 
 Experiencia web completa para un restaurante de alta cocina: identidad editorial propia, carta digital administrable, **reserva real con plano interactivo del salón** y panel privado de gestión. Construida con Next.js 16, React 19, TypeScript, Tailwind CSS v4, Radix UI, Motion (Framer Motion) y Supabase (PostgreSQL + Auth + Storage + RLS).
 
-> **Estado:** aplicación funcional, compilada y verificada con 16 pruebas E2E reales (escritorio y móvil), además de una **demo estática publicada en GitHub Pages** con la portada y la carta rediseñadas. Las integraciones que requieren credenciales externas (envío de correo con Resend y trazabilidad del envío con `service_role`) están implementadas y quedan pendientes de activar con claves.
+> **Estado:** aplicación funcional, compilada y verificada con 16 pruebas E2E reales (escritorio y móvil), con la portada y la carta rediseñadas. Las integraciones que requieren credenciales externas (envío de correo con Resend y trazabilidad del envío con `service_role`) están implementadas y quedan pendientes de activar con claves.
 
-- **Demo estática (GitHub Pages):** https://matt31101.github.io/casa-umbria/ — portada y carta navegables con datos de muestra; las reservas reales y el panel privado viven en la app completa (Vercel o local).
 - **Repositorio:** https://github.com/Matt31101/casa-umbria
 
 ---
@@ -27,12 +26,6 @@ npm run typecheck   # TypeScript estricto
 npm run build       # build de producción
 npm run start       # servidor de producción
 npm run test:e2e    # 16 pruebas Playwright (requiere build previo)
-
-# Demo estática para GitHub Pages
-npm run demo:data     # actualiza site-demo/data/site-data.json desde Supabase (solo lectura pública)
-npm run build:pages   # exporta la demo en site-demo/out (basePath /casa-umbria)
-npm run verify:pages  # comprueba la demo exportada en un servidor local con Playwright
-npm run deploy:pages  # construye, verifica y publica site-demo/out en la rama gh-pages
 ```
 
 ### Variables de entorno
@@ -128,15 +121,6 @@ src/
     email.ts                confirmación con Resend + outbox
     constants.ts, types.ts, utils.ts, admin-data.ts, ...
   proxy.ts                  refresco de sesión y protección de /admin/*
-site-demo/                  app mínima de Next.js para exportar la demo estática a GitHub Pages
-  app/                      home, carta, reservar, admin, legal y 404 (reutiliza componentes de src/)
-  data/site-data.json       instantánea pública de ajustes, horarios, zonas, categorías y platos
-  components/, lib/         aviso de demo, páginas informativas y loader de imágenes con basePath
-scripts/
-  export-demo-data.mjs      regenera la instantánea pública de la demo
-  build-pages.mjs           exporta site-demo/out, copia imágenes y normaliza prefetch en Windows
-  check-pages.mjs           verificación Playwright de la demo estática bajo /casa-umbria/
-  deploy-pages.mjs          construye, verifica y publica site-demo/out en la rama gh-pages
 supabase/migrations/        esquema, seed y migraciones incrementales
 tests/e2e/                  Playwright: pública, reservas, admin, móvil
 ```
@@ -209,8 +193,6 @@ Tablas principales: `restaurant_settings`, `opening_periods`, `restaurant_areas`
 | `npm run typecheck` | 0 errores |
 | `npm run build` | Correcto (Next.js 16.5.3, Turbopack) |
 | `npx playwright test` | **16/16 pruebas superadas** (Chromium escritorio 1440×1000 + Pixel 7 emulado) |
-| `npm run build:pages` + `npm run verify:pages` | **Correcto**: demo estática exportada y verificada bajo `/casa-umbria/` (home, carta, filtros, modal, enlace profundo, imágenes, enlaces internos, páginas informativas, 404 y móvil sin errores de consola ni 404) |
-| `npm run deploy:pages` | **Correcto**: publica `site-demo/out` en la rama `gh-pages`; GitHub Pages sirve la demo en https://matt31101.github.io/casa-umbria/ |
 
 Cobertura E2E (`tests/e2e/`):
 
@@ -236,28 +218,15 @@ Cobertura E2E (`tests/e2e/`):
 
 ## 8. Despliegue
 
-### 8.1 App completa en Vercel (recomendado para producción)
-
 1. El repositorio ya está en GitHub (`https://github.com/Matt31101/casa-umbria`); conéctalo a Vercel o importa la URL.
 2. Importa en Vercel; framework Next.js detectado automáticamente (`npm run build`).
 3. Configura las variables de entorno de la tabla anterior; usa la URL de producción en `NEXT_PUBLIC_SITE_URL`.
 4. En Supabase → Authentication → URL Configuration, añade la URL de producción como Site URL y Redirect URL.
 5. Configura Resend (opcional) y `SUPABASE_SERVICE_ROLE_KEY`.
 6. Si cambia el proyecto Supabase, actualiza `next.config.ts` (`images.remotePatterns`) con el nuevo hostname.
-7. Tras el primer despliegue: cambia la contraseña del administrador y revisa los advisors de Supabase.
+7. Tras cada despliegue: revisa que la home, la carta, el asistente de reserva y el panel privado funcionen contra Supabase.
 
-La app completa necesita servidor (Route Handlers, Server Actions, Supabase Auth y RLS); **GitHub Pages no puede ejecutarla**. Vercel es el destino adecuado para reservas reales, panel privado y datos en vivo.
-
-### 8.2 Demo estática en GitHub Pages
-
-- **URL:** https://matt31101.github.io/casa-umbria/
-- **Qué incluye:** portada rediseñada (mesa giratoria interactiva, historia, experiencia, platos destacados, chef, galería con lightbox, ambiente, visita y contacto), carta completa con los 29 platos y 11 apartados (filtros, búsqueda, etiquetas, modal y enlace profundo `?plato=slug`), páginas informativas de reservas/panel/legal y 404. Lleva un distintivo **DEMO** en la cabecera y un aviso antes del footer.
-- **Qué no incluye:** reservas reales, disponibilidad en vivo, login, panel de administración ni escrituras en Supabase. Los botones de reserva y el acceso del equipo explican dónde funciona la app completa y enlazan al repositorio.
-- **Arquitectura:** `site-demo/` es una app mínima de Next.js con `output: "export"`, `basePath: "/casa-umbria"` y `trailingSlash: true`. Reutiliza los componentes reales de `src/` (`HomeContent`, `Hero`, `CartaHero`, `MenuExplorer`, `DishModal`, `GalleryGrid`, `Navbar`, `Footer`…) y lee una instantánea estática en `site-demo/data/site-data.json`. El loader propio `site-demo/lib/image-loader.ts` antepone el `basePath` a las imágenes locales.
-- **Publicación (`gh-pages`):** GitHub Pages está configurado con origen en la rama **`gh-pages`** (carpeta `/`). Esa rama contiene únicamente el resultado estático de `site-demo/out` (incluido `.nojekyll`), sin código de servidor. `npm run deploy:pages` construye la demo, ejecuta la verificación completa con Playwright y, solo si todo pasa, publica el contenido en `origin/gh-pages` (force-push de un commit huérfano con la fecha de despliegue). No requiere workflows ni permisos adicionales de GitHub Actions.
-- **Actualizar la demo:** tras cambiar la portada, la carta o los estilos en `src/`, ejecuta `npm run deploy:pages` para reconstruir y publicar. Los cambios hechos desde el panel de administración se reflejan al instante en la app completa, pero la demo estática usa una instantánea: para refrescar los datos (platos, precios, horarios, ajustes), ejecuta `npm run demo:data`, revisa el diff de `site-demo/data/site-data.json`, haz commit y ejecuta `npm run deploy:pages`. El script de datos usa la clave pública de Supabase en `.env.local` y solo lee datos públicos.
-- **Probar en local:** `npm run build:pages && npm run verify:pages`. La salida queda en `site-demo/out` (ignorada por Git). En Windows, `scripts/build-pages.mjs` normaliza los archivos de prefetch de Next para que los nombres coincidan con los que pide el cliente; en Linux ya se generan planos.
-- **Cambiar de repositorio o dominio:** si el repositorio deja de llamarse `casa-umbria` o se usa un dominio propio, define `NEXT_PUBLIC_BASE_PATH` (por ejemplo `/` o `/nuevo-repo`) al ejecutar `npm run build:pages`/`deploy:pages` y actualiza `DEMO_SITE_URL` en `site-demo/lib/demo-config.ts`. Sin variable, el valor por defecto es `/casa-umbria`.
+La app completa necesita servidor (Route Handlers, Server Actions, Supabase Auth y RLS), por lo que se despliega en Vercel y no en GitHub Pages.
 
 ---
 

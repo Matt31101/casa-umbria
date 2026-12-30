@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -131,18 +131,6 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
     setQuery("");
     setActiveTags([]);
   }
-
-  // En la demo estática (exportada sin servidor) el plato inicial llega por la URL
-  // después de hidratar; en la app el servidor ya lo entrega en `initialSlug`.
-  useEffect(() => {
-    if (initialSlug || typeof window === "undefined") return;
-    const slug = new URLSearchParams(window.location.search).get("plato");
-    if (!slug) return;
-    const found = items.find((item) => item.slug === slug);
-    if (!found) return;
-    const timer = window.setTimeout(() => setSelectedItem(found), 0);
-    return () => window.clearTimeout(timer);
-  }, [initialSlug, items]);
 
   function syncUrl(slug: string | null) {
     if (typeof window === "undefined") return;

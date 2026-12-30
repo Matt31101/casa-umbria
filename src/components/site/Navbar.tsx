@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { label: "Visita", href: "/#visita" },
 ];
 
-export function Navbar({ settings, badge }: { settings: RestaurantSettings; badge?: string }) {
+export function Navbar({ settings }: { settings: RestaurantSettings }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -42,14 +42,7 @@ export function Navbar({ settings, badge }: { settings: RestaurantSettings; badg
         )}
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-6 md:h-[84px]">
-          <div className="flex min-w-0 items-center gap-3">
-            <Logo name={settings.name} logoUrl={settings.logo_url} variant="light" size="sm" />
-            {badge && (
-              <span className="inline-flex shrink-0 rounded-full border border-[#c9a66f]/40 bg-[#c9a66f]/10 px-2.5 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#dcc198]">
-                {badge}
-              </span>
-            )}
-          </div>
+          <Logo name={settings.name} logoUrl={settings.logo_url} variant="light" size="sm" />
 
           <nav aria-label="Navegación principal" className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => {
