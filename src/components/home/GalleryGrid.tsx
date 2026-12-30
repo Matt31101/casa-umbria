@@ -71,14 +71,14 @@ export function GalleryGrid() {
 
   return (
     <>
-      <div className="mt-12 grid auto-rows-[128px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[160px] md:auto-rows-[185px] md:grid-cols-12 lg:auto-rows-[210px]">
+      <div className="mt-12 grid auto-rows-[156px] grid-flow-dense grid-cols-2 gap-4 sm:auto-rows-[166px] md:auto-rows-[185px] md:grid-cols-12 lg:auto-rows-[210px]">
         {ITEMS.map((item, index) => (
           <button
             key={item.src}
             type="button"
             onClick={() => setActive(item)}
             className={cn(
-              "group relative overflow-hidden rounded-[2px] bg-forest-soft text-left focus-visible:outline-offset-4",
+              "group relative overflow-hidden rounded-[24px] bg-[#141d17] text-left ring-1 ring-inset ring-white/[0.06] focus-visible:outline-offset-4",
               item.className,
             )}
             aria-label={`Ampliar imagen: ${item.caption}`}
@@ -91,12 +91,12 @@ export function GalleryGrid() {
               className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
               priority={index === 0}
             />
-            <span className="absolute inset-0 bg-gradient-to-t from-forest-deep/70 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95" />
+            <span className="absolute inset-0 bg-gradient-to-t from-[#050908]/85 via-[#050908]/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-5">
-              <span className="translate-y-1 font-display text-lg leading-tight text-cream opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 md:text-xl">
+              <span className="line-clamp-2 translate-y-1 font-display text-[0.98rem] leading-[1.15] text-[#f2ecdf] opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:text-lg md:text-xl">
                 {item.caption}
               </span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cream/35 bg-forest-deep/35 text-cream opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
+              <span className="flex h-9 w-9 shrink-0 translate-y-1 items-center justify-center rounded-full bg-[#f2ecdf] text-[#0d1411] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 <Expand className="h-3.5 w-3.5" aria-hidden />
               </span>
             </span>
@@ -106,13 +106,13 @@ export function GalleryGrid() {
 
       <Dialog.Root open={!!active} onOpenChange={(open) => !open && setActive(null)}>
         <Dialog.Portal>
-          <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[100] bg-forest-deep/92 backdrop-blur-sm" />
+          <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[100] bg-[#050908]/94 backdrop-blur-md" />
           <Dialog.Content className="dialog-content fixed left-1/2 top-1/2 z-[110] w-[calc(100vw-1.5rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 focus:outline-none">
             <Dialog.Title className="sr-only">{active?.caption || "Galería"}</Dialog.Title>
             <Dialog.Description className="sr-only">{active?.alt || "Imagen ampliada"}</Dialog.Description>
             {active && (
               <div>
-                <div className="relative aspect-[4/3] max-h-[74dvh] w-full overflow-hidden rounded-[3px] bg-forest-deep">
+                <div className="relative aspect-[4/3] max-h-[74dvh] w-full overflow-hidden rounded-[26px] bg-[#0d1411] ring-1 ring-inset ring-white/10">
                   <Image
                     src={active.src}
                     alt={active.alt}
@@ -121,10 +121,10 @@ export function GalleryGrid() {
                     className="object-contain"
                   />
                 </div>
-                <div className="mt-4 flex items-center justify-between gap-4 text-cream">
-                  <p className="font-display text-xl md:text-2xl">{active.caption}</p>
+                <div className="mt-4 flex items-center justify-between gap-4 px-1 text-[#f2ecdf]">
+                  <p className="font-display text-xl italic md:text-2xl">{active.caption}</p>
                   <Dialog.Close
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:bg-cream/10"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#f2ecdf]/25 text-[#f2ecdf] transition-colors hover:bg-[#f2ecdf]/10"
                     aria-label="Cerrar imagen"
                   >
                     <X className="h-5 w-5" aria-hidden />

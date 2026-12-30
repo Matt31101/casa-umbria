@@ -454,6 +454,52 @@
     display: none;
   }
 
+  /* Mesa giratoria de la portada (estética editorial oscura) */
+  .lazy-susan {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    border: 1px solid rgba(242, 236, 223, 0.1);
+    background:
+      radial-gradient(circle at 50% 46%, rgba(201, 166, 111, 0.12) 0%, rgba(13, 20, 17, 0.6) 46%, rgba(7, 11, 9, 0.94) 78%);
+    box-shadow:
+      inset 0 0 80px rgba(0, 0, 0, 0.55),
+      0 46px 110px -46px rgba(0, 0, 0, 0.95);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .lazy-susan[data-dragging="true"] {
+    cursor: grabbing;
+  }
+
+  .lazy-arm {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: transform 950ms var(--ease-out-expo);
+    will-change: transform;
+  }
+
+  .lazy-plate {
+    position: absolute;
+    left: 50%;
+    top: 3.5%;
+    width: 25%;
+    aspect-ratio: 1;
+    margin-left: -12.5%;
+    transition: transform 950ms var(--ease-out-expo);
+    will-change: transform;
+  }
+
+  .lazy-susan[data-dragging="true"] .lazy-arm,
+  .lazy-susan[data-dragging="true"] .lazy-plate {
+    transition: none;
+  }
+
   /* -------------------------------------------------------------------------- */
   /* Surfaces & details                                                         */
   /* -------------------------------------------------------------------------- */
