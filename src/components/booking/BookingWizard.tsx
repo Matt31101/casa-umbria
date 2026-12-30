@@ -97,7 +97,7 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
     (focusHeading = true) => {
       requestAnimationFrame(() => {
         topRef.current?.scrollIntoView({
-          behavior: reduce ? "auto" : "smooth",
+          behavior: "auto",
           block: "start",
         });
         if (focusHeading) {
@@ -105,7 +105,7 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
         }
       });
     },
-    [reduce],
+    [],
   );
 
   useEffect(() => {

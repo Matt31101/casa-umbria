@@ -353,7 +353,7 @@ export function SettingsForm({ settings, initialPeriods, tablesSummary }: Settin
     const validationError = validate();
     if (validationError) {
       setError(validationError);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
 
@@ -445,7 +445,7 @@ export function SettingsForm({ settings, initialPeriods, tablesSummary }: Settin
       router.refresh();
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "No se pudo guardar la configuración.");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
       try {
         await fetchFresh();
       } catch {

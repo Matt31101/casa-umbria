@@ -41,11 +41,7 @@ export const viewport: Viewport = {
 
 export default function PagesRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="es"
-      data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${fraunces.variable}`}
-    >
+    <html lang="es" className={`${manrope.variable} ${fraunces.variable}`}>
       <body>
         <a
           href="#contenido"
