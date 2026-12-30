@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
+import { FxButton } from "@/components/ui/FxButton";
 import { pluralize } from "@/lib/utils";
 import type { RestaurantSettings } from "@/lib/types";
 
@@ -68,12 +69,14 @@ export function CartaHero({ settings, itemCount, categoryCount }: CartaHeroProps
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2">
-              <a
+              <FxButton
                 href="#carta-explorar"
-                className="inline-flex items-center rounded-none border border-[#efe7db] bg-[#efe7db] px-4 py-2 text-[0.78rem] font-semibold tracking-[0.01em] text-[#0e0c0a] transition-colors hover:bg-white"
+                magnetPadding={10}
+                magnetStrength={12}
+                className="border border-[#efe7db] bg-[#efe7db] px-4 py-2 text-[0.78rem] font-semibold normal-case tracking-[0.01em] text-[#0e0c0a] hover:bg-white"
               >
                 La carta
-              </a>
+              </FxButton>
               {HERO_PILLS.map((pill) => (
                 <a
                   key={pill.href}
@@ -83,13 +86,18 @@ export function CartaHero({ settings, itemCount, categoryCount }: CartaHeroProps
                   {pill.label}
                 </a>
               ))}
-              <Link
+              <FxButton
                 href="/reservar"
-                className="inline-flex items-center gap-1.5 rounded-none border border-[#e2684d]/50 px-4 py-2 text-[0.78rem] font-semibold tracking-[0.01em] text-[#e2684d] transition-colors hover:border-[#e2684d] hover:bg-[#e2684d]/10"
+                magnetPadding={12}
+                magnetStrength={14}
+                className="border border-[#e2684d]/50 px-4 py-2 text-[0.78rem] font-semibold normal-case tracking-[0.01em] text-[#e2684d] hover:border-[#e2684d] hover:bg-[#e2684d]/10"
               >
                 Reservar mesa
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-              </Link>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              </FxButton>
             </div>
 
             <p className="mt-6 text-[0.74rem] tracking-[0.01em] text-[#efe7db]/45">

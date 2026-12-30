@@ -4,8 +4,8 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ParticleRays from "@/components/backgrounds/ParticleRays/ParticleRays";
-import Magnet from "@/components/reactbits/Magnet/Magnet";
 import BlurText from "@/components/reactbits/BlurText/BlurText";
+import { FxButton } from "@/components/ui/FxButton";
 import type { OpeningPeriod, RestaurantSettings } from "@/lib/types";
 import { formatTimeRange } from "@/lib/utils";
 
@@ -117,26 +117,19 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
           </div>
 
           <div className="flex flex-col items-start gap-3 md:col-span-5 md:items-end">
-            <Magnet
-              padding={26}
+            <FxButton
+              href="#reserva"
+              fullWidth
+              magnetPadding={26}
               magnetStrength={22}
-              maxOffset={9}
-              tilt={5}
-              scale={1.025}
-              wrapperClassName="w-full sm:w-auto"
-              innerClassName="w-full"
+              className="justify-between gap-8 bg-[#d9472b] px-6 py-4 tracking-[0.2em] text-[#fff7ef] hover:bg-[#c13e25]"
             >
-              <a
-                href="#reserva"
-                className="group inline-flex w-full items-center justify-between gap-8 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#fff7ef] transition-colors duration-300 hover:bg-[#c13e25] sm:w-auto sm:min-w-[280px]"
-              >
-                Reservar mesa
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden
-                />
-              </a>
-            </Magnet>
+              Reservar mesa
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden
+              />
+            </FxButton>
             <p className="text-[0.7rem] leading-relaxed text-[#efe7db]/55 md:text-right">
               {todayPeriods.length > 0 ? (
                 <>

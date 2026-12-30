@@ -14,9 +14,10 @@ import { GalleryGrid } from "@/components/home/GalleryGrid";
 import { HomeMenu } from "@/components/home/HomeMenu";
 import { MetricsBand } from "@/components/home/MetricsBand";
 import { BookingWizard } from "@/components/booking/BookingWizard";
-import Magnet from "@/components/reactbits/Magnet/Magnet";
 import SpotlightCard from "@/components/reactbits/SpotlightCard/SpotlightCard";
 import BlurText from "@/components/reactbits/BlurText/BlurText";
+import RippleGrid from "@/components/reactbits/RippleGrid/RippleGrid";
+import { FxButton } from "@/components/ui/FxButton";
 import { MapIllustration } from "@/components/site/MapIllustration";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { getTodayPeriods, getWeeklyHours, type SiteData } from "@/lib/data/public";
@@ -161,6 +162,24 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
         {/* 01 — Reserva (primero en la página) */}
         <section id="reserva" className="relative scroll-mt-[72px] md:scroll-mt-[84px] bg-[#0e0c0a]">
           <div className="relative overflow-hidden bg-[#d9472b] text-[#0e0c0a]">
+            <div className="pointer-events-none absolute inset-0 opacity-80" aria-hidden>
+              <RippleGrid
+                color="#5c1609"
+                variant="lines"
+                cellSize={38}
+                lineWidth={1}
+                glow={0.5}
+                rippleStrength={0.8}
+                rippleSpeed={0.78}
+                rippleSize={1.2}
+                autoRipple="none"
+                mouseInteraction
+                clickRipple
+                intro
+                fade={0.92}
+                opacity={0.68}
+              />
+            </div>
             <div
               className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border border-[#0e0c0a]/15"
               aria-hidden
@@ -286,19 +305,27 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                 )}
                 <Reveal delay={0.2}>
                   <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <a
+                    <FxButton
                       href="#reserva"
-                      className="inline-flex items-center gap-2 bg-[#d9472b] px-5 py-3 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
+                      magnetPadding={16}
+                      magnetStrength={16}
+                      className="bg-[#d9472b] px-5 py-3 text-[#fff7ef] hover:bg-[#c13e25]"
                     >
                       Reservar una mesa
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                    </a>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </FxButton>
                     <Link
                       href="/carta"
-                      className="inline-flex items-center gap-2 border-b border-[#efe7db]/35 pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
+                      className="group inline-flex items-center gap-2 border-b border-[#efe7db]/35 pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
                     >
                       La carta completa
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
                     </Link>
                   </div>
                 </Reveal>
@@ -455,13 +482,18 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
 
             <Reveal delay={0.12}>
               <div className="mt-12 flex justify-center">
-                <a
+                <FxButton
                   href="#reserva"
-                  className="inline-flex items-center gap-2 bg-[#efe7db] px-6 py-3.5 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#0e0c0a] transition-colors hover:bg-[#d9472b] hover:text-[#fff7ef]"
+                  magnetPadding={20}
+                  magnetStrength={18}
+                  className="bg-[#efe7db] px-6 py-3.5 text-[#0e0c0a] hover:bg-[#d9472b] hover:text-[#fff7ef]"
                 >
                   Elegir mi mesa en el plano
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                </a>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden
+                  />
+                </FxButton>
               </div>
             </Reveal>
           </div>
@@ -555,15 +587,21 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                     )}
                   </ul>
                   {settings.maps_url && (
-                    <a
-                      href={settings.maps_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-8 inline-flex items-center gap-2 border border-[#efe7db]/30 px-5 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef]"
-                    >
-                      Abrir en Google Maps
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                    </a>
+                    <div className="mt-8">
+                      <FxButton
+                        href={settings.maps_url}
+                        external
+                        magnetPadding={16}
+                        magnetStrength={16}
+                        className="border border-[#efe7db]/30 px-5 py-3 text-[#efe7db] hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef]"
+                      >
+                        Abrir en Google Maps
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden
+                        />
+                      </FxButton>
+                    </div>
                   )}
                 </Reveal>
 
@@ -645,13 +683,21 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                     </p>
                   )}
 
-                  <a
-                    href="#reserva"
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
-                  >
-                    Reservar una mesa
-                    <ArrowUpRight className="h-4 w-4" aria-hidden />
-                  </a>
+                  <div className="mt-6">
+                    <FxButton
+                      href="#reserva"
+                      fullWidth
+                      magnetPadding={18}
+                      magnetStrength={18}
+                      className="bg-[#d9472b] px-6 py-4 text-[#fff7ef] hover:bg-[#c13e25]"
+                    >
+                      Reservar una mesa
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </FxButton>
+                  </div>
                 </Reveal>
               </div>
             </div>
@@ -663,6 +709,24 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
           id="contacto"
           className="relative scroll-mt-[72px] md:scroll-mt-[84px] overflow-hidden border-t border-[#efe7db]/10 bg-[#0e0c0a] py-20 text-[#efe7db] md:py-28"
         >
+          <div className="pointer-events-none absolute inset-0" aria-hidden>
+            <RippleGrid
+              color="#e2684d"
+              variant="cross"
+              cellSize={46}
+              lineWidth={1}
+              glow={0.5}
+              rippleStrength={0.75}
+              rippleSpeed={0.8}
+              rippleSize={1.15}
+              autoRipple="none"
+              mouseInteraction
+              clickRipple
+              intro
+              fade={0.92}
+              opacity={0.42}
+            />
+          </div>
           <div
             className="pointer-events-none absolute -right-32 -top-40 h-[500px] w-[500px] rounded-full border border-[#efe7db]/[0.06]"
             aria-hidden
@@ -695,26 +759,18 @@ export function HomeContent({ data, siteUrl: siteUrlProp }: HomeContentProps) {
                   className="mt-7 max-w-xl text-[0.96rem] leading-[1.85] text-[#efe7db]/60"
                 />
                 <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <Magnet
-                    padding={22}
+                  <FxButton
+                    href="#reserva"
+                    magnetPadding={22}
                     magnetStrength={20}
-                    maxOffset={8}
-                    tilt={4}
-                    scale={1.02}
-                    wrapperClassName="inline-block"
-                    innerClassName="inline-block"
+                    className="bg-[#d9472b] px-6 py-4 text-[#fff7ef] hover:bg-[#c13e25]"
                   >
-                    <a
-                      href="#reserva"
-                      className="group inline-flex items-center gap-2 bg-[#d9472b] px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#fff7ef] transition-colors hover:bg-[#c13e25]"
-                    >
-                      Reservar una mesa
-                      <ArrowUpRight
-                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden
-                      />
-                    </a>
-                  </Magnet>
+                    Reservar una mesa
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden
+                    />
+                  </FxButton>
                   {settings.phone && (
                     <a
                       href={`tel:${settings.phone.replace(/\s/g, "")}`}

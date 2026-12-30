@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { FxButton } from "@/components/ui/FxButton";
 import { TAG_LABELS } from "@/lib/constants";
 import { formatPrice, pluralize } from "@/lib/utils";
 import type { MenuCategory, MenuItem } from "@/lib/types";
@@ -71,16 +72,20 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
               Producto de temporada, brasa de encina y obrador propio. Abra cualquier plato para
               consultar sus ingredientes, alérgenos declarados y disponibilidad.
             </p>
-            <Link
-              href="/carta"
-              className="group mt-5 inline-flex items-center gap-2 border-b border-[#efe7db]/35 pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[#efe7db] transition-colors hover:border-[#d9472b] hover:text-[#e2684d]"
-            >
-              Ver la carta completa
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden
-              />
-            </Link>
+            <div className="mt-5">
+              <FxButton
+                href="/carta"
+                magnetPadding={14}
+                magnetStrength={15}
+                className="border border-[#efe7db]/30 px-5 py-3 text-[#efe7db] hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef]"
+              >
+                Ver la carta completa
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              </FxButton>
+            </div>
           </div>
         </div>
 

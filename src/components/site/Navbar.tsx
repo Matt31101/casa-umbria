@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
+import { FxButton } from "@/components/ui/FxButton";
 import { cn } from "@/lib/utils";
 import type { RestaurantSettings } from "@/lib/types";
 
@@ -112,12 +113,14 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
                 {settings.phone}
               </a>
             )}
-            <Link
+            <FxButton
               href="/#reserva"
-              className="inline-flex items-center justify-center border border-[#efe7db]/35 px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors duration-300 hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef] sm:px-5 sm:text-[0.68rem]"
+              magnetPadding={12}
+              magnetStrength={12}
+              className="border border-[#efe7db]/35 px-4 py-2.5 text-[0.62rem] text-[#efe7db] hover:border-[#d9472b] hover:bg-[#d9472b] hover:text-[#fff7ef] sm:px-5 sm:text-[0.68rem]"
             >
               Reservar
-            </Link>
+            </FxButton>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -177,14 +180,16 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
                 <p className="mt-2 font-display text-[1.8rem] leading-[1.05]">
                   Elija su mesa en el plano real del salón.
                 </p>
-                <Link
+                <FxButton
                   href="/#reserva"
+                  fullWidth
+                  magnetic={false}
                   onClick={() => setOpen(false)}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-[#0e0c0a] px-5 py-3.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:bg-[#1c1713]"
+                  className="mt-5 bg-[#0e0c0a] px-5 py-3.5 text-[#efe7db] hover:bg-[#1c1713]"
                 >
                   Reservar una mesa
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </Link>
+                </FxButton>
               </div>
 
               <div className="mt-8 space-y-2 text-sm text-[#efe7db]/65">

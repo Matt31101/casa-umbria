@@ -7,6 +7,9 @@
 /.next/
 /out/
 next-env.d.ts
+/site-pages/.next/
+/site-pages/out/
+/site-pages/next-env.d.ts
 
 # production
 /build

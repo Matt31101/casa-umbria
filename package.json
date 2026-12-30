@@ -11,7 +11,11 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "pages:data": "node scripts/export-pages-data.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "verify:pages": "node scripts/check-pages.mjs",
+    "deploy:pages": "node scripts/deploy-pages.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "7.1.0",

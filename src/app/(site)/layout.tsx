@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { SmoothScroll } from "@/components/site/SmoothScroll";
 import ClickSpark from "@/components/reactbits/ClickSpark/ClickSpark";
 import { getSiteData } from "@/lib/data/public";
 
@@ -22,7 +21,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       glow={0.32}
       ring={false}
     >
-      <SmoothScroll />
       <div className="flex min-h-[100svh] flex-col">
         <Navbar settings={settings} />
         <div id="contenido" className="flex-1">

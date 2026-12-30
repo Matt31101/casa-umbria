@@ -1,12 +1,12 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeftRight, ArrowUpRight, Search, SearchX, X } from "lucide-react";
 import { DishModal } from "@/components/menu/DishModal";
 import { TagIcon } from "@/components/ui/TagIcon";
+import { FxButton } from "@/components/ui/FxButton";
 import { MENU_TAGS, TAG_LABELS, TAG_SHORT_LABELS } from "@/lib/constants";
 import { cn, formatPrice, pluralize } from "@/lib/utils";
 import type { MenuCategory, MenuItem, MenuTag } from "@/lib/types";
@@ -131,6 +131,19 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
     setQuery("");
     setActiveTags([]);
   }
+
+  // En la exportación estática (GitHub Pages) el plato inicial llega por la URL
+  // después de hidratar; en la app con servidor ya viene en `initialSlug`.
+  useEffect(() => {
+    if (initialSlug || process.env.NEXT_PUBLIC_STATIC_BOOKING !== "1") return;
+    if (typeof window === "undefined") return;
+    const slug = new URLSearchParams(window.location.search).get("plato");
+    if (!slug) return;
+    const found = items.find((item) => item.slug === slug);
+    if (!found) return;
+    const timer = window.setTimeout(() => setSelectedItem(found), 0);
+    return () => window.clearTimeout(timer);
+  }, [initialSlug, items]);
 
   function syncUrl(slug: string | null) {
     if (typeof window === "undefined") return;
@@ -483,13 +496,19 @@ function MenuReserveBanner() {
         </div>
         <div className="md:col-span-4 md:flex md:justify-end">
           <div className="flex w-full flex-col gap-3 sm:w-auto">
-            <Link
+            <FxButton
               href="/#reserva"
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 bg-[#0e0c0a] px-7 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db] transition-colors hover:bg-[#1c1713]"
+              fullWidth
+              magnetPadding={18}
+              magnetStrength={18}
+              className="min-h-[3.25rem] bg-[#0e0c0a] px-7 text-[#efe7db] hover:bg-[#1c1713]"
             >
               Reservar una mesa
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </Link>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden
+              />
+            </FxButton>
             <span className="text-center text-[0.7rem] text-[#0e0c0a]/65 md:text-right">
               Confirmación inmediata · Sin tarjeta
             </span>

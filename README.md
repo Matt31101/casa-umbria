@@ -2,8 +2,9 @@
 
 Experiencia web completa para un restaurante de alta cocina: identidad editorial propia, carta digital administrable, **reserva real con plano interactivo del salón** y panel privado de gestión. Construida con Next.js 16, React 19, TypeScript, Tailwind CSS v4, Radix UI, Motion (Framer Motion) y Supabase (PostgreSQL + Auth + Storage + RLS).
 
-> **Estado:** aplicación funcional, compilada y verificada con 16 pruebas E2E reales (escritorio y móvil), con la portada y la carta rediseñadas. Las integraciones que requieren credenciales externas (envío de correo con Resend y trazabilidad del envío con `service_role`) están implementadas y quedan pendientes de activar con claves.
+> **Estado:** aplicación funcional, compilada y verificada con 16 pruebas E2E reales (escritorio y móvil). La web pública está publicada en **GitHub Pages** con carta, disponibilidad, plano interactivo y **reservas reales** mediante las RPC públicas de Supabase; el panel privado y el envío de correo con Resend quedan en la app con servidor.
 
+- **Web pública (GitHub Pages):** https://matt31101.github.io/casa-umbria/
 - **Repositorio:** https://github.com/Matt31101/casa-umbria
 
 ---
@@ -26,6 +27,12 @@ npm run typecheck   # TypeScript estricto
 npm run build       # build de producción
 npm run start       # servidor de producción
 npm run test:e2e    # 16 pruebas Playwright (requiere build previo)
+
+# Web pública estática para GitHub Pages
+npm run pages:data    # actualiza site-pages/data/site-data.json desde Supabase (solo lectura pública)
+npm run build:pages   # exporta la web pública en site-pages/out (basePath /casa-umbria)
+npm run verify:pages  # verifica la exportación en local, incluida la reserva real vía RPC
+npm run deploy:pages  # construye, verifica y publica site-pages/out en la rama gh-pages
 ```
 
 ### Variables de entorno
@@ -67,7 +74,7 @@ on conflict (user_id) do nothing;
 
 ### Experiencia pública
 
-- **Home con reserva primero** (`/`): entrada editorial inspirada en la estética de la plantilla Nagi (tinta cálida `#0E0C0A`, crema `#EFE7DB` y bermellón `#D9472B`), con portada de pantalla completa (`100svh`) sobre un fondo gastronómico oscuro (plato y copas), **ParticleRays** de React Bits (haces de luz y partículas WebGL que reaccionan al puntero) y el nombre “Casa Umbría” en el centro. Cada sección ocupa su propio bloque con barra de índice, borde y fondo propios, sin mezclarse con la anterior; los enlaces internos usan un **desplazamiento suave con easing** (SmoothScroll) que alinea la sección justo bajo la cabecera fija y respeta `prefers-reduced-motion`. Interacciones de React Bits añadidas: **ClickSpark** (chispas al pulsar), **Magnet** en los CTA principales, **SpotlightCard** en las tarjetas de espacios, **BlurText** en subtítulos y **CountUp** en las métricas. El **asistente de reserva real de 7 pasos** está integrado en la propia home (`#reserva`) con el mismo lenguaje visual: calendario, horarios, comensales, **plano interactivo del salón**, resumen, datos y confirmación. Solo después de la reserva aparecen la carta (`#carta`, con pestañas por categoría animadas, precios, etiquetas y enlaces a la ficha de cada plato), una franja central de métricas con conteo animado (56 plazas, 4 espacios, 29 platos y 11 apartados), la historia de la casa (`#historia`), el chef (`#chef`), los espacios (`#ambiente`), la galería con lightbox (`#galeria`), la visita con horarios y mapa (`#visita`) y el cierre de contacto (`#contacto`). Los encabezados de sección usan una barra de índice consistente que se simplifica en móvil para evitar cortes y saltos de línea. Al confirmar la reserva se ofrecen accesos directos a la carta y a la historia. Respeta `prefers-reduced-motion` y se adapta a móvil sin desbordamientos.
+- **Home con reserva primero** (`/`): entrada editorial inspirada en la estética de la plantilla Nagi (tinta cálida `#0E0C0A`, crema `#EFE7DB` y bermellón `#D9472B`), con portada de pantalla completa (`100svh`) sobre un fondo gastronómico oscuro (plato y copas), **ParticleRays** de React Bits (haces de luz y partículas WebGL que reaccionan al puntero) y el nombre “Casa Umbría” en el centro. Cada sección ocupa su propio bloque con barra de índice, borde y fondo propios, sin mezclarse con la anterior; los enlaces internos usan el desplazamiento nativo del navegador con `scroll-margin-top` para quedar alineados bajo la cabecera fija. Efectos e interacciones de React Bits: **ParticleRays** en la portada, **RippleGrid** como fondo interactivo en la reserva y el contacto (reacciona al puntero y al clic), **ClickSpark** (chispas al pulsar), **GlareHover + Magnet** en los botones CTA, **SpotlightCard** en las tarjetas de espacios, **BlurText** en subtítulos y **CountUp** en las métricas. El **asistente de reserva real de 7 pasos** está integrado en la propia home (`#reserva`) con el mismo lenguaje visual: calendario, horarios, comensales, **plano interactivo del salón**, resumen, datos y confirmación. Solo después de la reserva aparecen la carta (`#carta`, con pestañas por categoría animadas, precios, etiquetas y enlaces a la ficha de cada plato), una franja central de métricas con conteo animado (56 plazas, 4 espacios, 29 platos y 11 apartados), la historia de la casa (`#historia`), el chef (`#chef`), los espacios (`#ambiente`), la galería con lightbox (`#galeria`), la visita con horarios y mapa (`#visita`) y el cierre de contacto (`#contacto`). Los encabezados de sección usan una barra de índice consistente que se simplifica en móvil para evitar cortes y saltos de línea. Al confirmar la reserva se ofrecen accesos directos a la carta y a la historia. Respeta `prefers-reduced-motion` y se adapta a móvil sin desbordamientos.
 - **Carta digital** (`/carta`): 29 platos en 11 categorías con fotografía, descripción, ingredientes, precio, etiquetas y disponibilidad. Búsqueda por nombre/ingrediente/etiqueta, filtros por categoría y etiquetas, ficha modal accesible con enlace profundo (`/carta?plato=slug`). Los alérgenos solo se muestran si el restaurante los ha declarado; no se han inventado. Comparte la dirección visual de la home (tinta cálida, crema y bermellón, esquinas rectas, titulares serif de gran escala, listas editoriales para vinos y cócteles, banner bermellón de reserva y modal oscuro).
 - **Reserva con plano interactivo** (`/reservar`): flujo de 7 pasos + resultado, con plano SVG real construido por código (muros, ventanas, puertas, pasillos, zonas, cocina/barra, mesas y sillas). Cada mesa es un elemento enfocable y seleccionable; las sillas dibujadas coinciden exactamente con `capacity`. Filtros por comensales, zona, tipo de mesa y ambiente. Zoom, desplazamiento táctil y ficha lateral. En móvil se usan accesos táctiles de selección además del plano. La página `/reservar` conserva el mismo asistente y tema oscuro/cálido que la home.
 - **SEO**: metadatos, Open Graph/Twitter, `sitemap.xml`, `robots.txt`, JSON-LD `Restaurant` + `ReserveAction`, páginas legales (`/legal/aviso-legal`, `/legal/privacidad`, `/legal/cookies`).
@@ -115,7 +122,7 @@ src/
     floor/                  geometría del plano, SVG y plano público con zoom
     home/, menu/, site/, brand/, ui/
     backgrounds/ParticleRays/  fondo WebGL de haces de luz y partículas (React Bits)
-    reactbits/                ClickSpark, Magnet, SpotlightCard, BlurText y CountUp (React Bits)
+    reactbits/                ClickSpark, Magnet, GlareHover, SpotlightCard, BlurText, CountUp y RippleGrid (React Bits)
   lib/
     supabase/               clientes browser/server/public/proxy
     data/public.ts          lectura pública cacheada por petición
@@ -123,6 +130,15 @@ src/
     email.ts                confirmación con Resend + outbox
     constants.ts, types.ts, utils.ts, admin-data.ts, ...
   proxy.ts                  refresco de sesión y protección de /admin/*
+site-pages/                 app mínima de Next.js para exportar la web pública a GitHub Pages
+  app/                      portada, carta, reservar, admin (aviso), legal y 404
+  data/site-data.json       instantánea pública de ajustes, horarios, zonas, categorías y platos
+  lib/                      loader de imágenes con basePath y datos estáticos
+scripts/
+  export-pages-data.mjs     regenera la instantánea pública de site-pages
+  build-pages.mjs           exporta site-pages/out, copia imágenes y normaliza prefetch en Windows
+  check-pages.mjs           verificación Playwright del sitio exportado bajo /casa-umbria/
+  deploy-pages.mjs          construye, verifica y publica site-pages/out en la rama gh-pages
 supabase/migrations/        esquema, seed y migraciones incrementales
 tests/e2e/                  Playwright: pública, reservas, admin, móvil
 ```
@@ -195,6 +211,7 @@ Tablas principales: `restaurant_settings`, `opening_periods`, `restaurant_areas`
 | `npm run typecheck` | 0 errores |
 | `npm run build` | Correcto (Next.js 16.5.3, Turbopack) |
 | `npx playwright test` | **16/16 pruebas superadas** (Chromium escritorio 1440×1000 + Pixel 7 emulado) |
+| `npm run build:pages` + `npm run verify:pages` | **Correcto**: web pública exportada y verificada bajo `/casa-umbria/` (portada, scroll suave, disponibilidad y plano reales vía RPC de Supabase, carta, modal, enlaces, páginas legales/aviso de panel, 404 y móvil) |
 
 Cobertura E2E (`tests/e2e/`):
 
@@ -220,15 +237,25 @@ Cobertura E2E (`tests/e2e/`):
 
 ## 8. Despliegue
 
-1. El repositorio ya está en GitHub (`https://github.com/Matt31101/casa-umbria`); conéctalo a Vercel o importa la URL.
-2. Importa en Vercel; framework Next.js detectado automáticamente (`npm run build`).
-3. Configura las variables de entorno de la tabla anterior; usa la URL de producción en `NEXT_PUBLIC_SITE_URL`.
-4. En Supabase → Authentication → URL Configuration, añade la URL de producción como Site URL y Redirect URL.
-5. Configura Resend (opcional) y `SUPABASE_SERVICE_ROLE_KEY`.
-6. Si cambia el proyecto Supabase, actualiza `next.config.ts` (`images.remotePatterns`) con el nuevo hostname.
-7. Tras cada despliegue: revisa que la home, la carta, el asistente de reserva y el panel privado funcionen contra Supabase.
+### 8.1 GitHub Pages · web pública con reservas reales (activo)
 
-La app completa necesita servidor (Route Handlers, Server Actions, Supabase Auth y RLS), por lo que se despliega en Vercel y no en GitHub Pages.
+- **URL:** https://matt31101.github.io/casa-umbria/
+- **Qué incluye:** portada con ParticleRays y RippleGrid interactivo, carta completa con filtros/búsqueda/modal y enlace profundo (`/carta/?plato=slug`), página `/reservar`, y el asistente de reserva de 7 pasos integrado en la home. **Las reservas son reales:** la disponibilidad (`get_booking_slots`), el plano (`get_floor_availability`) y la creación de la reserva (`create_reservation`) se llaman desde el navegador a las RPC públicas de Supabase con la clave anon, las mismas que usa la app con servidor, manteniendo validaciones, aforo y prevención de dobles reservas en PostgreSQL.
+- **Qué no incluye:** el panel privado `/admin` (necesita servidor con Supabase Auth, cookies y Server Actions; en Pages muestra una página informativa) ni el envío de correo con Resend. La reserva sí queda registrada junto con su aviso en `notification_outbox` (estado pendiente).
+- **Arquitectura:** `site-pages/` es una app mínima de Next.js con `output: "export"`, `basePath: "/casa-umbria"` y `trailingSlash: true` que reutiliza los componentes reales de `src/` (HomeContent, BookingWizard, MenuExplorer, CartaHero, Navbar, Footer, etc.). `NEXT_PUBLIC_STATIC_BOOKING=1` activa en `src/lib/booking-client.ts` las llamadas directas a Supabase en lugar de `/api/*`. Los datos de ajustes, horarios, zonas, carta y platos se guardan en `site-pages/data/site-data.json`; las imágenes locales se copian a `site-pages/out/images` y un loader propio antepone el `basePath`.
+- **Publicar/actualizar:** `npm run deploy:pages` construye, ejecuta `verify:pages` y publica `site-pages/out` en la rama `gh-pages` (origen configurado en GitHub Pages, carpeta `/`). Si cambias platos, precios, horarios o ajustes desde el panel, ejecuta `npm run pages:data` para refrescar la instantánea, haz commit y vuelve a ejecutar `npm run deploy:pages`. La disponibilidad y las reservas siempre son en vivo.
+- **Probar en local:** `npm run pages:data && npm run build:pages && npm run verify:pages`. En Windows, `scripts/build-pages.mjs` normaliza los nombres de los archivos de prefetch de Next para que coincidan con los que pide el cliente.
+
+### 8.2 App completa con servidor (opcional, Vercel)
+
+1. Importa el repositorio en Vercel; framework Next.js detectado automáticamente (`npm run build`).
+2. Configura las variables de entorno de la tabla anterior; usa la URL de producción en `NEXT_PUBLIC_SITE_URL`.
+3. En Supabase → Authentication → URL Configuration, añade la URL de producción como Site URL y Redirect URL.
+4. Configura Resend (opcional) y `SUPABASE_SERVICE_ROLE_KEY` si quieres envío real de correos.
+5. Si cambia el proyecto Supabase, actualiza `next.config.ts` (`images.remotePatterns`) y `site-pages/next.config.ts` no necesita cambios mientras las imágenes sean locales.
+6. Esta versión sí incluye `/admin`, login, Route Handlers (`/api/*`) y el envío de confirmaciones.
+
+La app completa con panel privado necesita servidor; GitHub Pages cubre la web pública y las reservas reales mediante RPC públicas de Supabase.
 
 ---
 
@@ -254,4 +281,4 @@ También se consultó la skill base `find-skills` para localizar el catálogo. S
 - Código, textos, identidad “Casa Umbría”, plano SVG y datos de ejemplo: elaboración propia para este proyecto.
 - Fotografías: Unsplash (uso permitido por la licencia de Unsplash). Los identificadores de cada imagen están en [CREDITS.md](CREDITS.md).
 - Iconos: Lucide (ISC). Tipografías: Fraunces y Manrope vía Google Fonts (SIL Open Font License).
-- Componentes animados de [React Bits](https://reactbits.dev/get-started/index) (David Haz, licencia MIT + Commons Clause), obtenidos del registro público y usados con la paleta bermellón/ámbar de Casa Umbría: **ParticleRays** (fondo WebGL de la portada), **ClickSpark** (chispas al hacer clic), **Magnet** (botones CTA magnéticos), **SpotlightCard** (foco de luz que sigue al puntero en las tarjetas de espacios), **BlurText** (subtítulos que se enfocan palabra a palabra) y **CountUp** (contador animado de las métricas). Todos respetan `prefers-reduced-motion`.
+- Componentes animados de [React Bits](https://reactbits.dev/get-started/index) (David Haz, licencia MIT + Commons Clause), obtenidos del registro público y usados con la paleta bermellón/ámbar de Casa Umbría: **ParticleRays** (fondo WebGL de la portada), **RippleGrid** (fondo interactivo de rejilla y ondas en la reserva y el contacto), **ClickSpark** (chispas al hacer clic), **Magnet** y **GlareHover** (botones CTA magnéticos con brillo al pasar el cursor), **SpotlightCard** (foco de luz que sigue al puntero en las tarjetas de espacios), **BlurText** (subtítulos que se enfocan palabra a palabra) y **CountUp** (contador animado de las métricas). Todos respetan `prefers-reduced-motion`.

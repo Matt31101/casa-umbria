@@ -24,6 +24,12 @@ import {
   type StepNumber,
   type TableFilters,
 } from "./booking-shared";
+import {
+  BookingRequestError,
+  requestAvailability,
+  requestFloorPlan,
+  submitReservationRequest,
+} from "@/lib/booking-client";
 import { addDaysISO, getTodayInTimeZone } from "@/lib/utils";
 import type {
   BookingSlotsResponse,
@@ -118,18 +124,11 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
     setSlotsLoading(true);
     setSlotsError(null);
     try {
-      const response = await fetch(
-        `/api/availability?date=${encodeURIComponent(d)}&party=${encodeURIComponent(String(p))}`,
-        { cache: "no-store" },
-      );
-      const payload = await response.json().catch(() => null);
-      if (!response.ok || !payload) {
-        throw new Error(payload?.error?.message || "No hemos podido consultar la disponibilidad.");
-      }
+      const payload = await requestAvailability(d, p);
       if (requestId === slotsReqRef.current) {
-        setSlots(payload as BookingSlotsResponse);
+        setSlots(payload);
       }
-      return payload as BookingSlotsResponse;
+      return payload;
     } catch (error) {
       if (requestId === slotsReqRef.current) {
         setSlots(null);
@@ -151,18 +150,11 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
       setFloor(null);
       setSelectedTableId(null);
       try {
-        const response = await fetch(
-          `/api/floor-plan?date=${encodeURIComponent(d)}&time=${encodeURIComponent(t)}&party=${encodeURIComponent(String(p))}`,
-          { cache: "no-store" },
-        );
-        const payload = await response.json().catch(() => null);
-        if (!response.ok || !payload) {
-          throw new Error(payload?.error?.message || "No hemos podido cargar el plano del salón.");
-        }
+        const payload = await requestFloorPlan(d, t, p);
         if (requestId === floorReqRef.current) {
-          setFloor(payload as FloorAvailabilityResponse);
+          setFloor(payload);
         }
-        return payload as FloorAvailabilityResponse;
+        return payload;
       } catch (error) {
         if (requestId === floorReqRef.current) {
           setFloor(null);
@@ -394,41 +386,31 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const response = await fetch("/api/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          date,
-          time,
-          tableId: selectedTable.id,
-          partySize,
-          firstName: customer.firstName.trim(),
-          lastName: customer.lastName.trim(),
-          email: customer.email.trim(),
-          phone: customer.phone.trim(),
-          specialRequests: customer.specialRequests.trim(),
-          occasion: customer.occasion.trim(),
-        }),
+      const result = await submitReservationRequest({
+        date,
+        time,
+        tableId: selectedTable.id,
+        partySize,
+        firstName: customer.firstName.trim(),
+        lastName: customer.lastName.trim(),
+        email: customer.email.trim(),
+        phone: customer.phone.trim(),
+        specialRequests: customer.specialRequests.trim(),
+        occasion: customer.occasion.trim(),
       });
-      const payload = await response.json().catch(() => null);
-      if (!response.ok || !payload?.reservation) {
-        setSubmitError({
-          code: payload?.error?.code || "INTERNAL_ERROR",
-          message:
-            payload?.error?.message ||
-            "No hemos podido guardar tu reserva. Inténtalo de nuevo en unos instantes.",
-        });
-        return;
-      }
-      setConfirmation(payload.reservation as ReservationConfirmation);
-      setEmailStatus(payload.email?.status ?? null);
+      setConfirmation(result.reservation);
+      setEmailStatus(result.emailStatus);
       scrollToTop();
-    } catch {
-      setSubmitError({
-        code: "NETWORK_ERROR",
-        message:
-          "No hemos podido conectar con el restaurante. Comprueba tu conexión e inténtalo de nuevo.",
-      });
+    } catch (error) {
+      if (error instanceof BookingRequestError) {
+        setSubmitError({ code: error.code, message: error.message });
+      } else {
+        setSubmitError({
+          code: "NETWORK_ERROR",
+          message:
+            "No hemos podido conectar con el restaurante. Comprueba tu conexión e inténtalo de nuevo.",
+        });
+      }
     } finally {
       setSubmitting(false);
     }
