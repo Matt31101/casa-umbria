@@ -1,13 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /**
- * Entrada editorial suave: solo funde opacidad y desenfoca, sin desplazar el
- * contenido ni alterar el layout. Respeta prefers-reduced-motion.
+ * Entrada editorial suave: funde la opacidad al entrar en pantalla, sin
+ * desplazar el contenido ni alterar el layout. Es progresiva (el HTML inicial
+ * siempre es visible) y respeta prefers-reduced-motion.
  */
 export function Reveal({
   children,
@@ -19,25 +17,45 @@ export function Reveal({
   delay?: number;
   y?: number;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
 
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rect = el.getBoundingClientRect();
+    const alreadyVisible = rect.top < window.innerHeight * 0.94 && rect.bottom > 0;
+    if (alreadyVisible) return;
+
+    el.classList.add("reveal-pending");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            el.classList.remove("reveal-pending");
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.12, margin: "0px 0px -6% 0px" }}
-      transition={{
-        duration: 0.68,
-        ease: EASE,
-        delay: Math.min(Math.max(delay, 0), 0.28),
-      }}
+    <div
+      ref={ref}
+      className={className ? `motion-reveal ${className}` : "motion-reveal"}
+      style={
+        {
+          "--reveal-delay": `${Math.min(Math.max(delay, 0), 0.28) * 1000}ms`,
+        } as CSSProperties
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -699,6 +699,15 @@
     animation: swap-in 360ms var(--ease-silk);
   }
 
+  .motion-reveal {
+    transition: opacity 680ms var(--ease-silk);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .motion-reveal.reveal-pending {
+    opacity: 0;
+  }
+
   @keyframes selected-halo {
     0%,
     100% {
