@@ -33,3 +33,20 @@ export function tagChipClass(tag: MenuTag) {
       return "bg-cream text-forest border-line";
   }
 }
+
+/** Variante oscura para la carta inspirada en la estética cinematográfica de Palazzo. */
+export function darkTagChipClass(tag: MenuTag) {
+  switch (tag) {
+    case "chef":
+      return "border-[#f2ecdf]/25 bg-[#f2ecdf] text-[#0d1411]";
+    case "vegetarian":
+    case "vegan":
+      return "border-[#9eab8d]/35 bg-[#66745a]/25 text-[#cbd6bc]";
+    case "house_special":
+      return "border-[#c9a66f]/45 bg-[#c9a66f]/12 text-[#e2c391]";
+    case "gluten_free":
+      return "border-[#f2ecdf]/25 bg-transparent text-[#f2ecdf]/80";
+    default:
+      return "border-[#f2ecdf]/20 bg-white/[0.04] text-[#f2ecdf]/75";
+  }
+}

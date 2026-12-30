@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Info, XCircle } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
-import { TagIcon, tagChipClass } from "@/components/ui/TagIcon";
+import { TagIcon, darkTagChipClass } from "@/components/ui/TagIcon";
 import { TAG_LABELS } from "@/lib/constants";
 import { formatPrice } from "@/lib/utils";
 import type { MenuCategory, MenuItem } from "@/lib/types";
@@ -28,76 +28,81 @@ export function DishModal({ item, category, currency, onClose }: DishModalProps)
       size="lg"
       hideHeader
       closeLabel="Cerrar detalle del plato"
+      className="rounded-[22px] border-[#f2ecdf]/12 bg-[#0d1411] text-[#f2ecdf]"
       bodyClassName="p-0"
     >
       {item && (
-        <div className="relative grid md:grid-cols-[45%_55%]">
-          <div className="relative h-56 w-full overflow-hidden bg-cream-dark sm:h-72 md:h-auto md:min-h-[600px]">
+        <div className="relative grid md:grid-cols-[44%_56%]">
+          <div className="relative h-60 w-full overflow-hidden bg-[#141d17] sm:h-76 md:h-auto md:min-h-[620px]">
             {item.image_url && (
               <Image
                 src={item.image_url}
                 alt={item.name}
                 fill
-                sizes="(min-width: 768px) 45vw, 100vw"
-                className={`object-cover ${!item.is_available ? "grayscale-[0.45]" : ""}`}
+                sizes="(min-width: 768px) 44vw, 100vw"
+                className={`object-cover ${!item.is_available ? "grayscale-[0.6]" : ""}`}
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/35 via-transparent to-transparent md:bg-gradient-to-r" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1411]/65 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#0d1411]/35" />
             {!item.is_available && (
-              <span className="absolute left-5 top-5 rounded-full bg-forest-deep/85 px-3.5 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream backdrop-blur-sm">
+              <span className="absolute left-5 top-5 rounded-full border border-[#f2ecdf]/15 bg-[#0d1411]/80 px-3.5 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#f2ecdf] backdrop-blur-sm">
                 Agotado hoy
               </span>
             )}
+            <span className="pointer-events-none absolute bottom-5 left-5 hidden font-display text-[1.35rem] italic text-[#f2ecdf]/80 md:block">
+              {category?.name || "Carta"}
+            </span>
           </div>
 
-          <div className="flex flex-col px-6 py-7 sm:px-8 md:max-h-[80dvh] md:overflow-y-auto md:px-9 md:py-9">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="eyebrow text-gold-deep">{category?.name || "Carta"}</p>
+          <div className="flex flex-col bg-[#0d1411] px-6 py-7 sm:px-8 md:max-h-[82dvh] md:overflow-y-auto md:px-10 md:py-10">
+            <div className="flex flex-wrap items-center justify-between gap-3 pr-12">
+              <p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#c9a66f]">
+                {category?.name || "Carta"}
+              </p>
               {item.is_available ? (
-                <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-semibold text-[#2f6148]">
+                <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-semibold text-[#a9c7a2]">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
                   Disponible
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-semibold text-[#8a4a42]">
+                <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-semibold text-[#e0a69a]">
                   <XCircle className="h-3.5 w-3.5" aria-hidden />
                   No disponible hoy
                 </span>
               )}
             </div>
 
-            <h2 className="mt-3 font-display text-[2.1rem] leading-[1.05] text-forest sm:text-[2.6rem]">
+            <h2 className="mt-3 pr-6 font-display text-[clamp(2.15rem,3.8vw,3.2rem)] leading-[0.98] tracking-[-0.03em] text-[#f4eee1]">
               {item.name}
             </h2>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {item.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className={`pill border ${tagChipClass(tag)}`}
-                >
-                  <TagIcon tag={tag} className="h-3 w-3" />
-                  {TAG_LABELS[tag]}
-                </span>
-              ))}
-            </div>
+            {item.tags.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {item.tags.map((tag) => (
+                  <span key={tag} className={`pill border ${darkTagChipClass(tag)}`}>
+                    <TagIcon tag={tag} className="h-3 w-3" />
+                    {TAG_LABELS[tag]}
+                  </span>
+                ))}
+              </div>
+            )}
 
-            <p className="mt-5 text-[0.96rem] leading-[1.8] text-[#4d4c45]">{item.description}</p>
+            <p className="mt-5 text-[0.97rem] leading-[1.85] text-[#f2ecdf]/68">{item.description}</p>
 
-            <p className="mt-6 font-display text-[2rem] leading-none text-forest">
+            <p className="mt-6 font-display text-[2.35rem] leading-none tracking-[-0.02em] text-[#f2ecdf]">
               {formatPrice(item.price_cents, currency)}
             </p>
 
             {item.ingredients.length > 0 && (
-              <div className="mt-7 border-t border-line pt-6">
-                <h3 className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-forest">
+              <div className="mt-7 border-t border-[#f2ecdf]/10 pt-6">
+                <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[#c9a66f]">
                   Ingredientes
                 </h3>
-                <ul className="mt-3.5 flex flex-wrap gap-2">
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {item.ingredients.map((ingredient) => (
                     <li
                       key={ingredient}
-                      className="rounded-full border border-line bg-cream/70 px-3 py-1 text-xs text-[#4d4c45]"
+                      className="rounded-full border border-[#f2ecdf]/12 bg-white/[0.035] px-3 py-1.5 text-xs leading-none text-[#f2ecdf]/72"
                     >
                       {ingredient}
                     </li>
@@ -107,19 +112,19 @@ export function DishModal({ item, category, currency, onClose }: DishModalProps)
             )}
 
             {item.allergens.length > 0 && (
-              <div className="mt-6 rounded-[3px] border border-[#e2cda9] bg-[#f7efe1] p-4">
-                <div className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#765a2e]">
+              <div className="mt-6 rounded-[16px] border border-[#c9a66f]/30 bg-[#c9a66f]/10 p-4">
+                <div className="flex items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-[#e2c391]">
                   <AlertCircle className="h-4 w-4" aria-hidden />
                   Alérgenos declarados por el restaurante
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#5f4a28]">
+                <p className="mt-2 text-sm leading-relaxed text-[#e8dcc4]/80">
                   {item.allergens.join(", ")}
                 </p>
               </div>
             )}
 
-            <div className="mt-7 flex items-start gap-2.5 rounded-[3px] bg-cream/70 px-4 py-3 text-xs leading-relaxed text-muted">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-olive" aria-hidden />
+            <div className="mt-7 flex items-start gap-2.5 rounded-[16px] border border-[#f2ecdf]/8 bg-white/[0.03] px-4 py-3.5 text-xs leading-relaxed text-[#f2ecdf]/52">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#c9a66f]" aria-hidden />
               <p>
                 Si tienes alguna alergia o intolerancia, consúltanos antes de pedir y
                 adaptaremos el plato siempre que sea posible. Precio con IVA incluido.
@@ -128,11 +133,18 @@ export function DishModal({ item, category, currency, onClose }: DishModalProps)
 
             <div className="mt-7">
               {item.is_available ? (
-                <Link href="/reservar" className="btn btn-forest w-full">
+                <Link
+                  href="/reservar"
+                  className="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full bg-[#f2ecdf] px-7 text-[0.82rem] font-semibold tracking-[0.02em] text-[#0d1411] transition-colors duration-300 hover:bg-white"
+                >
                   Reservar una mesa
                 </Link>
               ) : (
-                <button type="button" className="btn btn-forest w-full" disabled>
+                <button
+                  type="button"
+                  className="inline-flex min-h-[3.25rem] w-full cursor-not-allowed items-center justify-center rounded-full border border-[#f2ecdf]/10 bg-white/[0.05] px-7 text-[0.82rem] font-semibold tracking-[0.02em] text-[#f2ecdf]/35"
+                  disabled
+                >
                   No disponible hoy
                 </button>
               )}
