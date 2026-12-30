@@ -424,6 +424,7 @@ export function FloorPlanSvg({
             )}
             {!isSelected && isHovered && interactive && (
               <rect
+                className="plan-hover-halo"
                 x={box.x - 8}
                 y={box.y - 8}
                 width={box.width + 16}

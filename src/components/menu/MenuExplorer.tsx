@@ -265,7 +265,10 @@ export function MenuExplorer({ categories, items, currency, initialSlug }: MenuE
           </div>
         </div>
 
-        <div className="container-x pb-20 pt-11 md:pb-28 md:pt-14">
+        <div
+          key={`${activeCategory}|${activeTags.join(",")}`}
+          className="fx-swap container-x pb-20 pt-11 md:pb-28 md:pt-14"
+        >
           <div className="mb-10 flex flex-wrap items-center justify-between gap-3 md:mb-12" aria-live="polite">
             <p className="text-sm text-[#efe7db]/48">
               {groupedView ? (

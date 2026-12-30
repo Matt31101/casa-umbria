@@ -964,7 +964,7 @@ export function StepTable({
 
           <div>
             {selectedTable ? (
-              <div className="overflow-hidden border border-line bg-warmwhite">
+              <div className="fx-swap overflow-hidden border border-line bg-warmwhite">
                 <div className="h-1 w-full bg-gold" aria-hidden />
                 <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,1fr)_300px] md:items-start md:p-6">
                   <div>
@@ -1044,7 +1044,7 @@ export function StepTable({
                 </div>
               </div>
             ) : (
-              <div className="border border-dashed border-line bg-cream/45 p-6">
+              <div className="fx-swap border border-dashed border-line bg-cream/45 p-6">
                 <div className="grid gap-6 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-8">
                   <div>
                     <div className="flex items-center gap-3">

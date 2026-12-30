@@ -18,7 +18,7 @@ interface CartaHeroProps {
 
 export function CartaHero({ settings, itemCount, categoryCount }: CartaHeroProps) {
   return (
-    <section className="grain relative overflow-hidden border-b border-[#efe7db]/10 bg-[#0e0c0a] text-[#efe7db]">
+    <section className="fx-swap grain relative overflow-hidden border-b border-[#efe7db]/10 bg-[#0e0c0a] text-[#efe7db]">
       <div
         className="pointer-events-none absolute inset-0"
         style={{

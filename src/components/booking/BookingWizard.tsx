@@ -583,12 +583,14 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
           </h2>
 
           {confirmation ? (
-            <ConfirmationResult
-              confirmation={confirmation}
-              emailStatus={emailStatus}
-              onReset={handleReset}
-              mode={mode}
-            />
+            <div className="fx-swap">
+              <ConfirmationResult
+                confirmation={confirmation}
+                emailStatus={emailStatus}
+                onReset={handleReset}
+                mode={mode}
+              />
+            </div>
           ) : (
             <div className="grid gap-8 lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[276px_minmax(0,1fr)]">
               <div className="hidden lg:block">
@@ -598,7 +600,9 @@ export function BookingWizard({ settings, periods, mode = "page" }: BookingWizar
               <div className="min-w-0">
                 <MobileProgress step={step} />
                 <div className="rounded-[5px] border border-line bg-warmwhite p-5 shadow-[0_26px_70px_-52px_rgba(20,40,32,0.5)] sm:p-8 md:p-10">
-                  <div key={step}>{stepContent}</div>
+                  <div key={step} className="fx-swap">
+                    {stepContent}
+                  </div>
                 </div>
 
                 <p className="mt-5 text-center text-xs leading-relaxed text-muted">

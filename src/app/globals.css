@@ -27,6 +27,7 @@
   --shadow-lift: 0 34px 90px -42px rgba(12, 26, 20, 0.45);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -555,7 +556,45 @@
 
   .plan-table-group {
     cursor: pointer;
-    transition: opacity 200ms ease;
+    transition: opacity 260ms var(--ease-silk);
+  }
+
+  .plan-table-group ellipse,
+  .plan-table-group rect,
+  .plan-table-group circle,
+  .plan-table-group text {
+    transition:
+      fill 240ms var(--ease-silk),
+      stroke 240ms var(--ease-silk),
+      opacity 240ms var(--ease-silk);
+  }
+
+  .plan-hover-halo {
+    animation: halo-in 180ms var(--ease-silk) both;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 2px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition:
+      transform 360ms var(--ease-silk),
+      opacity 360ms var(--ease-silk);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(0);
   }
 
   .plan-table-group:focus {
@@ -636,6 +675,30 @@
     animation: spin 0.9s linear infinite;
   }
 
+  @keyframes halo-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes swap-in {
+    from {
+      opacity: 0;
+      filter: blur(5px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  .fx-swap {
+    animation: swap-in 360ms var(--ease-silk);
+  }
+
   @keyframes selected-halo {
     0%,
     100% {
@@ -647,7 +710,7 @@
   }
 
   .selected-halo {
-    animation: selected-halo 2.6s ease-in-out infinite;
+    animation: selected-halo 2.8s ease-in-out infinite;
   }
 
   /* Radix dialog + overlay animations */
@@ -672,11 +735,13 @@
   @keyframes dialog-in {
     from {
       opacity: 0;
-      scale: 0.97;
+      scale: 0.985;
+      filter: blur(6px);
     }
     to {
       opacity: 1;
       scale: 1;
+      filter: blur(0);
     }
   }
 
@@ -692,23 +757,23 @@
   }
 
   .dialog-overlay[data-state="open"] {
-    animation: overlay-in 200ms ease both;
+    animation: overlay-in 240ms var(--ease-silk) both;
   }
 
   .dialog-overlay[data-state="closed"] {
-    animation: overlay-out 160ms ease both;
+    animation: overlay-out 180ms var(--ease-silk) both;
   }
 
   .dialog-content[data-state="open"] {
-    animation: dialog-in 260ms var(--ease-out-expo) both;
+    animation: dialog-in 340ms var(--ease-silk) both;
   }
 
   .dialog-content[data-state="closed"] {
-    animation: overlay-out 150ms ease both;
+    animation: overlay-out 160ms var(--ease-silk) both;
   }
 
   .sheet-content[data-state="open"] {
-    animation: overlay-in 200ms ease both;
+    animation: overlay-in 260ms var(--ease-silk) both;
   }
 
   /* Reduced motion */

@@ -9,7 +9,7 @@ import { FxButton } from "@/components/ui/FxButton";
 import type { OpeningPeriod, RestaurantSettings } from "@/lib/types";
 import { formatTimeRange } from "@/lib/utils";
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface HeroProps {
   settings: RestaurantSettings;
@@ -81,7 +81,7 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
           <motion.h1
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: reduce ? 0 : 0.9, ease: EASE, delay: 0.12 }}
+            transition={{ duration: reduce ? 0 : 1.1, ease: EASE, delay: 0.08 }}
             className="text-center font-display text-[clamp(4rem,13.2vw,13rem)] font-normal leading-[0.84] tracking-[-0.045em] text-[#f5eee3] [text-shadow:0_6px_46px_rgba(0,0,0,0.65)]"
           >
             {settings.name}
@@ -91,7 +91,7 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
         <motion.div
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: reduce ? 0 : 0.8, ease: EASE, delay: 0.24 }}
+          transition={{ duration: reduce ? 0 : 0.95, ease: EASE, delay: 0.28 }}
           className="grid items-end gap-7 border-t border-[#efe7db]/15 pt-6 md:grid-cols-12 md:gap-8"
         >
           <div className="md:col-span-7">
@@ -152,10 +152,15 @@ export function Hero({ settings, todayPeriods }: HeroProps) {
           </div>
         </motion.div>
 
-        <div className="mt-6 flex items-center justify-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-[#efe7db]/35">
+        <motion.div
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduce ? 0 : 0.9, ease: EASE, delay: 0.62 }}
+          className="mt-6 flex items-center justify-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-[#efe7db]/35"
+        >
           <ArrowDown className="h-3 w-3" aria-hidden />
           Deslice para reservar
-        </div>
+        </motion.div>
       </div>
     </section>
   );

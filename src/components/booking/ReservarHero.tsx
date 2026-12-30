@@ -14,7 +14,7 @@ interface ReservarHeroProps {
 
 export function ReservarHero({ settings }: ReservarHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#d9472b] text-[#0e0c0a]">
+    <section className="fx-swap relative overflow-hidden bg-[#d9472b] text-[#0e0c0a]">
       <div
         className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border border-[#0e0c0a]/15"
         aria-hidden

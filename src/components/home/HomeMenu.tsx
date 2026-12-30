@@ -113,7 +113,10 @@ export function HomeMenu({ categories, items, currency }: HomeMenuProps) {
           })}
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div
+          key={activeGroup.category.id}
+          className="fx-swap mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12"
+        >
             <div className="lg:col-span-4">
             <h3 className="font-display text-[clamp(2.7rem,4.2vw,3.8rem)] font-normal leading-[0.92] tracking-[-0.04em] text-[#efe7db]">
               {activeGroup.category.name}

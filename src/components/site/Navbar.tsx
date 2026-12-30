@@ -45,7 +45,7 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           solid
             ? "border-b border-[#efe7db]/10 bg-[#0e0c0a]/95 text-[#efe7db] backdrop-blur-md"
             : "border-b border-transparent bg-gradient-to-b from-[#0e0c0a]/75 via-[#0e0c0a]/20 to-transparent text-[#efe7db]",
@@ -90,8 +90,9 @@ export function Navbar({ settings }: { settings: RestaurantSettings }) {
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative py-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db]/72 transition-colors hover:text-[#efe7db]",
+                    "nav-link relative py-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#efe7db]/72 transition-colors duration-300 hover:text-[#efe7db]",
                     active && "text-[#efe7db]",
                   )}
                 >
